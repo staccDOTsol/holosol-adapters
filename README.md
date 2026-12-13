@@ -7,6 +7,21 @@ Every adapter supports **both** payment rails across all **14 chains** (`solana`
 1. **Zero-SDK Plain URL**: send native gas, `USDC`, `USDT`, or `USDG` on any of the 14 chains, call `POST https://holosol.xyz/x402/claim`, and drop the returned plain URL (`https://holosol.xyz/s/<token>` or `https://holosol.xyz/s/<token>/evm/<chain>`) into any unmodified RPC client.
 2. **x402 v2 Per-Call Auto-Pay (`0 SOL` gas)**: automatic `HTTP 402 PAYMENT-REQUIRED` -> PayAI / Kobaru / Ultravioleta USDC signing (with Bazaar echo + `X-Holosol-Session` reuse).
 
+## Zero-Install Quickstart (Node 20+, No `npm install`)
+
+```bash
+# Local x402 RPC bridge (Solana 127.0.0.1:8899 + 13 EVM chains 127.0.0.1:8545/<chain>):
+curl -fsSL https://holosol.xyz/proxy.mjs | node
+
+# Hosted ESM fetch drop-in for @solana/web3.js, viem, and ethers:
+# import { createHolosolFetch } from "https://holosol.xyz/fetch.mjs"
+
+# Live x402 v2 Solana mainnet compact snapshots (range-streamable from holosol-chi-1):
+# GET https://chi1.holosol.xyz/genesis.tar.bz2
+# GET https://chi1.holosol.xyz/snapshot.tar.bz2
+# GET https://chi1.holosol.xyz/incremental-snapshot.tar.bz2
+```
+
 ## All 14 Drop-In Adapters
 
 | Adapter | Path | Target Stack | Quickstart |

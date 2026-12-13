@@ -1,0 +1,32 @@
+meta {
+  name: Claim EVM Deposit / Top-Up (POST /x402/claim)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/x402/claim
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "chain": "{{evmChain}}",
+    "txHash": "{{evmTxHash}}",
+    "topUpToken": "{{sessionToken}}"
+  }
+}
+
+vars:post-response {
+  sessionToken: res.body.token
+}
+
+docs {
+  Verify a confirmed EVM native gas or USDC/USDT/USDG/NOFLOWERS transfer on any of the 13 EVM chains. Omit topUpToken to mint a fresh session token, or include topUpToken to add credits to an existing hs_... session.
+}

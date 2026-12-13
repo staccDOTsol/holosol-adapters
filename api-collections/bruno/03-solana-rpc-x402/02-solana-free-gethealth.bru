@@ -1,0 +1,28 @@
+meta {
+  name: Solana Free Probe (getHealth)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/rpc
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getHealth"
+  }
+}
+
+docs {
+  Free 0-credit Solana health probe returning HTTP 200.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: FTL Broadcast Signed Transaction (POST /api/composer/send)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/send
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "transaction": "{{signedTxBase64}}"
+  }
+}
+
+docs {
+  Submit a client-signed base64 v0 transaction with preflight checks enabled via Holosol RPC.
+}

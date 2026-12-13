@@ -1,0 +1,19 @@
+meta {
+  name: Get Claim Treasuries & Schema (GET /x402/claim)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/x402/claim
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch 14-chain treasury addresses, allowlisted stablecoins/native assets, and POST /x402/claim request schema.
+}

@@ -1,0 +1,2430 @@
+{
+  "info": {
+    "_postman_id": "7f402a14-1414-4c02-9b19-000000000019",
+    "name": "Holosol SuperRPC & FTL Composer",
+    "description": "Complete API collection for Holosol SuperRPC (https://holosol.xyz: 14 chains, 100x+ auto-chunked limits, x402 v2 per-call payment, Zero-SDK /x402/claim -> /s/:token plain URLs, Official MCP xyz.holosol/superrpc, /api/funnel telemetry) and FTL (https://ftl.holosol.xyz: 37 Solana LP DEXs + mainnet lp-zap v4 Atomic Composer ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://holosol.xyz",
+      "type": "string"
+    },
+    {
+      "key": "ftlBaseUrl",
+      "value": "https://ftl.holosol.xyz",
+      "type": "string"
+    },
+    {
+      "key": "sessionToken",
+      "value": "hs_replace_with_claimed_token",
+      "type": "string"
+    },
+    {
+      "key": "paymentSignature",
+      "value": "replace_with_base64_x402_v2_payment_signature",
+      "type": "string"
+    },
+    {
+      "key": "evmChain",
+      "value": "base",
+      "type": "string"
+    },
+    {
+      "key": "solanaTxSig",
+      "value": "5VERv8NMvzbJMEkV8xnrLkEaWRtSz9CosKDYjCJjBRnbJLgp8uirBgmQpjKhoR4tjF3ZpRzrFmBV6UjKdiSZkQUW",
+      "type": "string"
+    },
+    {
+      "key": "evmTxHash",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "type": "string"
+    },
+    {
+      "key": "solanaPayer",
+      "value": "EimgziyPcdpPeQArPdAf1FBLh8G4Mtw8payWdEaXn7cv",
+      "type": "string"
+    },
+    {
+      "key": "solanaProgramId",
+      "value": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+      "type": "string"
+    },
+    {
+      "key": "idlInstruction",
+      "value": "swap",
+      "type": "string"
+    },
+    {
+      "key": "lpZapProgramId",
+      "value": "ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ",
+      "type": "string"
+    },
+    {
+      "key": "usdcMint",
+      "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "type": "string"
+    },
+    {
+      "key": "solMint",
+      "value": "So11111111111111111111111111111111111111112",
+      "type": "string"
+    },
+    {
+      "key": "signedTxBase64",
+      "value": "replace_with_signed_base64_v0_transaction",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Discovery & Telemetry",
+      "description": "Free HTTP 200 discovery manifests, dynamic pricing, fleet stats, and /api/funnel conversion telemetry.",
+      "item": [
+        {
+          "name": "Get x402 v2 Manifest",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/.well-known/x402.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ".well-known",
+                "x402.json"
+              ]
+            },
+            "description": "Fetch canonical x402 v2 manifest listing all 14 chains, facilitators, and Zero-SDK /x402/claim metadata."
+          },
+          "response": []
+        },
+        {
+          "name": "Get MCP Manifest",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/.well-known/mcp.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ".well-known",
+                "mcp.json"
+              ]
+            },
+            "description": "Fetch Official MCP manifest for xyz.holosol/superrpc (streamable-http at /mcp)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get A2A Agent Card",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/.well-known/agent-card.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ".well-known",
+                "agent-card.json"
+              ]
+            },
+            "description": "Fetch A2A agent card advertising x402 v2 RPC and Zero-SDK session skills."
+          },
+          "response": []
+        },
+        {
+          "name": "Get OpenAPI 3.1 Spec",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/openapi.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "openapi.json"
+              ]
+            },
+            "description": "Fetch OpenAPI 3.1 schema covering all 14 chains, /x402/claim, /s/{token}, /mcp, and /api/funnel."
+          },
+          "response": []
+        },
+        {
+          "name": "Get llms.txt Guide",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/plain",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/llms.txt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "llms.txt"
+              ]
+            },
+            "description": "Fetch concise agent-readable guide for Holosol SuperRPC and FTL."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Real-Time Dynamic Pricing",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/x402/pricing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "x402",
+                "pricing"
+              ]
+            },
+            "description": "Fetch live break-even usdPerCredit rate, 3-tier bare-metal promotion progress, and per-method fees."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Fleet Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fleet-stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fleet-stats"
+              ]
+            },
+            "description": "Fetch live Holosol fleet telemetry (active backend, slot tip, bare-metal nodes, burn vs revenue)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Conversion Funnel (/api/funnel)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/funnel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "funnel"
+              ]
+            },
+            "description": "Fetch live x402 conversion funnel stages, structured drop-off reasons, rolling /hr PMF rates, and on-chain treasury settlement status."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Gateway Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check edge gateway health status."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Latest 10G Snapshot Manifest",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/snapshots/latest.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "snapshots",
+                "latest.json"
+              ]
+            },
+            "description": "Fetch latest compact Solana mainnet snapshot metadata served over bare-metal 10G."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02. Zero-SDK Plain URLs (/x402/claim & /s/:token)",
+      "description": "Deposit native gas or USDC/USDT/USDG on any of 14 chains, claim a universal session token via POST /x402/claim, and drop https://holosol.xyz/s/<token> or /s/<token>/evm/<chain> into unmodified web3.js, viem, ethers, solana-cli, cast, MetaMask, or Rabby.",
+      "item": [
+        {
+          "name": "Get Claim Treasuries & Schema (GET /x402/claim)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/x402/claim",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "x402",
+                "claim"
+              ]
+            },
+            "description": "Fetch 14-chain treasury addresses, allowlisted stablecoins/native assets, and POST /x402/claim request schema."
+          },
+          "response": []
+        },
+        {
+          "name": "Claim Solana Deposit (POST /x402/claim)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/x402/claim",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "x402",
+                "claim"
+              ]
+            },
+            "description": "Verify a confirmed Solana native SOL or USDC transfer to the Holosol treasury and mint universal plain URLs (/s/<token> + 13 EVM /s/<token>/evm/<chain> URLs). Replay-protected (HTTP 409 on duplicate).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chain\": \"solana\",\n  \"txSig\": \"{{solanaTxSig}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  if (data && typeof data.token === \"string\" && data.token.length > 0) {",
+                  "    pm.collectionVariables.set(\"sessionToken\", data.token);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Claim EVM Deposit / Top-Up (POST /x402/claim)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/x402/claim",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "x402",
+                "claim"
+              ]
+            },
+            "description": "Verify a confirmed EVM native gas or USDC/USDT/USDG/NOFLOWERS transfer on any of the 13 EVM chains. Omit topUpToken to mint a fresh session token, or include topUpToken to add credits to an existing hs_... session.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chain\": \"{{evmChain}}\",\n  \"txHash\": \"{{evmTxHash}}\",\n  \"topUpToken\": \"{{sessionToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  if (data && typeof data.token === \"string\" && data.token.length > 0) {",
+                  "    pm.collectionVariables.set(\"sessionToken\", data.token);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Solana RPC via Plain Session URL (/s/:token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/s/{{sessionToken}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "s",
+                "{{sessionToken}}"
+              ]
+            },
+            "description": "Execute standard Solana JSON-RPC through your plain Zero-SDK URL. Server automatically debits credits and returns X-Holosol-Credits-Remaining (HTTP 402 with top-up guidance when exhausted).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EVM RPC via Plain Session URL (/s/:token/evm/:chain)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/s/{{sessionToken}}/evm/{{evmChain}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "s",
+                "{{sessionToken}}",
+                "evm",
+                "{{evmChain}}"
+              ]
+            },
+            "description": "Execute standard EVM JSON-RPC on any of the 13 supported EVM chains (set evmChain to base, ethereum, arbitrum, optimism, polygon, avalanche, bnb, monad, sei, xlayer, hyperevm, elysium, or robinhood) using your universal session token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)",
+      "description": "Solana Mainnet JSON-RPC (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp) at POST /rpc. Free probes (getVersion, getHealth), 5 free first-contact reads/10m, x402 v2 per-call payment (PAYMENT-REQUIRED -> PAYMENT-SIGNATURE), and 100x+ auto-chunked methods.",
+      "item": [
+        {
+          "name": "Solana Free Probe (getVersion)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rpc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rpc"
+              ]
+            },
+            "description": "Free 0-credit Solana probe returning HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getVersion\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Solana Free Probe (getHealth)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rpc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rpc"
+              ]
+            },
+            "description": "Free 0-credit Solana health probe returning HTTP 200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getHealth\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Solana x402 v2 Challenge (Force 402)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Holosol-Force-402",
+                "value": "1",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rpc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rpc"
+              ]
+            },
+            "description": "Bypass the 5-call first-contact trial to immediately inspect HTTP 402 + base64 PAYMENT-REQUIRED header (PayAI, Kobaru, Ultravioleta, Dexter, Mogami, and Zero-SDK /x402/claim guidance).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Solana x402 v2 Paid Call (PAYMENT-SIGNATURE)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "PAYMENT-SIGNATURE",
+                "value": "{{paymentSignature}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rpc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rpc"
+              ]
+            },
+            "description": "Retry a paid Solana JSON-RPC call with base64 PAYMENT-SIGNATURE header after signing an x402 v2 quote. Returns HTTP 200 + PAYMENT-RESPONSE header.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Solana 100x Uncapped getMultipleAccounts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "PAYMENT-SIGNATURE",
+                "value": "{{paymentSignature}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rpc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rpc"
+              ]
+            },
+            "description": "Supports up to 10,000 pubkeys per request (100x standard 100-pubkey cap), automatically chunked and metered per chunk.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getMultipleAccounts\",\n  \"params\": [\n    [\n      \"{{usdcMint}}\",\n      \"{{solMint}}\",\n      \"{{lpZapProgramId}}\"\n    ],\n    {\n      \"encoding\": \"base64\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Solana 100x Uncapped getSignaturesForAddress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "PAYMENT-SIGNATURE",
+                "value": "{{paymentSignature}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rpc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rpc"
+              ]
+            },
+            "description": "Supports up to 10,000 signatures per call (10x standard 1,000 cap), auto-paginated across chunks.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSignaturesForAddress\",\n  \"params\": [\n    \"{{lpZapProgramId}}\",\n    {\n      \"limit\": 1000\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Solana 100x Uncapped JSON-RPC Batch (up to 500)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "PAYMENT-SIGNATURE",
+                "value": "{{paymentSignature}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rpc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rpc"
+              ]
+            },
+            "description": "Execute up to 500 JSON-RPC requests in a single HTTP batch call.",
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"jsonrpc\": \"2.0\",\n    \"id\": 1,\n    \"method\": \"getHealth\"\n  },\n  {\n    \"jsonrpc\": \"2.0\",\n    \"id\": 2,\n    \"method\": \"getVersion\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04. All 13 EVM Chains RPC (/evm/:chain)",
+      "description": "All 13 Holosol EVM chains (base, ethereum, arbitrum, optimism, polygon, avalanche, bnb, monad, sei, xlayer, hyperevm, elysium, robinhood) with free eth_chainId probes, 5 free reads/10m, x402 v2 payment, Zero-SDK /s/:token/evm/:chain URLs, and 500k auto-split eth_getLogs.",
+      "item": [
+        {
+          "name": "Base (base / 0x2105) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/base",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "base"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Base (eip155:8453, expected chainId 0x2105). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/base.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ethereum (ethereum / 0x1) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/ethereum",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "ethereum"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Ethereum (eip155:1, expected chainId 0x1). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/ethereum.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Arbitrum One (arbitrum / 0xa4b1) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/arbitrum",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "arbitrum"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Arbitrum One (eip155:42161, expected chainId 0xa4b1). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/arbitrum.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OP Mainnet (optimism / 0xa) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/optimism",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "optimism"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for OP Mainnet (eip155:10, expected chainId 0xa). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/optimism.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Polygon PoS (polygon / 0x89) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/polygon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "polygon"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Polygon PoS (eip155:137, expected chainId 0x89). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/polygon.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Avalanche C-Chain (avalanche / 0xa86a) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/avalanche",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "avalanche"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Avalanche C-Chain (eip155:43114, expected chainId 0xa86a). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/avalanche.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BNB Chain (bnb / 0x38) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/bnb",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "bnb"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for BNB Chain (eip155:56, expected chainId 0x38). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/bnb.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Monad (monad / 0x8f) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/monad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "monad"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Monad (eip155:143, expected chainId 0x8f). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/monad.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sei EVM (sei / 0x531) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/sei",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "sei"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Sei EVM (eip155:1329, expected chainId 0x531). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/sei.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "X Layer (xlayer / 0xc4) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/xlayer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "xlayer"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for X Layer (eip155:196, expected chainId 0xc4). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/xlayer.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HyperEVM (hyperevm / 0x3e7) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/hyperevm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "hyperevm"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for HyperEVM (eip155:999, expected chainId 0x3e7). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/hyperevm.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Elysium (elysium / 0x1863d) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/elysium",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "elysium"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Elysium (eip155:99901, expected chainId 0x1863d). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/elysium.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Robinhood Chain (robinhood / 0x1237) eth_chainId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/robinhood",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "robinhood"
+              ]
+            },
+            "description": "Free 0-credit eth_chainId probe for Robinhood Chain (eip155:4663, expected chainId 0x1237). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/robinhood.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EVM x402 v2 Challenge (Force 402)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Holosol-Force-402",
+                "value": "1",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/{{evmChain}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "{{evmChain}}"
+              ]
+            },
+            "description": "Force immediate HTTP 402 + base64 PAYMENT-REQUIRED challenge on any of the 13 EVM chains.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EVM x402 v2 Paid Call (PAYMENT-SIGNATURE)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "PAYMENT-SIGNATURE",
+                "value": "{{paymentSignature}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/{{evmChain}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "{{evmChain}}"
+              ]
+            },
+            "description": "Execute a paid EVM JSON-RPC request via x402 v2 PAYMENT-SIGNATURE header.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "EVM 100x Uncapped eth_getLogs (500k Range Auto-Split)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "PAYMENT-SIGNATURE",
+                "value": "{{paymentSignature}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/evm/base",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "evm",
+                "base"
+              ]
+            },
+            "description": "Query up to 500,000 blocks in a single eth_getLogs request (50x standard 10k cap) across all 13 EVM chains. Auto-split and paid per chunk via x402 v2 or /s/:token/evm/:chain.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_getLogs\",\n  \"params\": [\n    {\n      \"fromBlock\": \"0x186a000\",\n      \"toBlock\": \"0x18e4120\",\n      \"address\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05. Official MCP Server (/mcp · xyz.holosol/superrpc)",
+      "description": "Streamable HTTP MCP 2025-03-26 endpoint at https://holosol.xyz/mcp exposing 8 tools including holosol_claim_session, holosol_chains, holosol_quote, holosol_funnel, and holosol_rpc_call.",
+      "item": [
+        {
+          "name": "MCP Discovery Metadata (GET /mcp)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Fetch MCP streamable-http manifest metadata (HTTP 200)."
+          },
+          "response": []
+        },
+        {
+          "name": "MCP initialize",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Initialize MCP session with Holosol SuperRPC server (protocolVersion 2025-03-26).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {},\n    \"clientInfo\": {\n      \"name\": \"holosol-api-collections\",\n      \"version\": \"2.0.0\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP tools/list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "List all available Holosol MCP tools and their JSON input schemas.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP Tool: holosol_chains",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "List all 14 supported Solana + EVM chains with RPC/WSS/gRPC endpoints and uncapped methods.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_chains\",\n    \"arguments\": {}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP Tool: holosol_quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Compute an exact live dynamic x402 v2 USD/USDC/SOL fee quote for any Solana or EVM method.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_quote\",\n    \"arguments\": {\n      \"method\": \"getMultipleAccounts\",\n      \"params\": [\n        [\n          \"{{usdcMint}}\",\n          \"{{solMint}}\"\n        ]\n      ]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP Tool: holosol_funnel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Fetch live x402 conversion funnel stages, drop-off reasons, and rolling /hr PMF rates via MCP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_funnel\",\n    \"arguments\": {}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP Tool: holosol_rpc_call",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Execute free probe methods directly across any of the 14 chains or return a live x402 v2 quote for paid methods.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_rpc_call\",\n    \"arguments\": {\n      \"chain\": \"base\",\n      \"method\": \"eth_chainId\",\n      \"params\": []\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP Tool: holosol_pricing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Fetch live break-even pricing snapshot and per-method credit multipliers.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_pricing\",\n    \"arguments\": {}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP Tool: holosol_fleet_stats",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Fetch live fleet telemetry, bare-metal burn vs revenue, and promotion progress.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 8,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_fleet_stats\",\n    \"arguments\": {}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MCP Tool: holosol_claim_session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mcp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mcp"
+              ]
+            },
+            "description": "Verify a confirmed on-chain deposit and mint universal Zero-SDK /s/<token> & /s/<token>/evm/<chain> URLs directly from an MCP client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 9,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_claim_session\",\n    \"arguments\": {\n      \"chain\": \"solana\",\n      \"txSig\": \"{{solanaTxSig}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06. FTL Atomic Composer (/api/composer/* & Firehose)",
+      "description": "FTL (https://ftl.holosol.xyz): 37 Solana LP DEXs streaming live on Holosol + mainnet lp-zap v4 Atomic Composer (ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ, 1 bp fee, 0 custody). Every builder returns unsigned v0 transactions.",
+      "item": [
+        {
+          "name": "FTL Composer Health (GET /api/composer/health)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/health",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "health"
+              ]
+            },
+            "description": "Returns composer version (4.1.0), lp-zap v4 programId, feeBps (1), indexedPrograms (37), and recognizedPrograms map."
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Fetch Program IDL (GET /api/composer/idl/:program)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/idl/{{solanaProgramId}}",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "idl",
+                "{{solanaProgramId}}"
+              ]
+            },
+            "description": "Fetch shipped or on-chain Anchor IDL for a Solana program (default: Orca Whirlpool)."
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Instruction Account Requirements (GET /api/composer/idl/:program/requirements/:ix)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/idl/{{solanaProgramId}}/requirements/{{idlInstruction}}",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "idl",
+                "{{solanaProgramId}}",
+                "requirements",
+                "{{idlInstruction}}"
+              ]
+            },
+            "description": "Inspect auto-filled, PDA-derived, and caller-provided accounts plus args for a specific IDL instruction."
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Program PDA Recipes (GET /api/composer/recipes/:program)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/recipes/{{solanaProgramId}}",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "recipes",
+                "{{solanaProgramId}}"
+              ]
+            },
+            "description": "Fetch derivable PDA seed recipes extracted from the program IDL."
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Greedy On-Chain Researcher (POST /api/composer/learn/:program)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/learn/{{solanaProgramId}}",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "learn",
+                "{{solanaProgramId}}"
+              ]
+            },
+            "description": "Run parallel on-chain program research: IDL inflate, ProgramData inspection, recent mainnet tx sampling, constant accounts, CPI callees, and mints.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Greedy Research by Body (POST /api/composer/research)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/research",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "research"
+              ]
+            },
+            "description": "Body-parameterized alias of /api/composer/learn/:program.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programId\": \"{{solanaProgramId}}\",\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Optimistic Intent Planner (POST /api/composer/intent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/intent",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "intent"
+              ]
+            },
+            "description": "Plan candidate unsigned v0 transactions from natural-language intent and rank them via live mainnet simulateTransaction.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"intent\": \"swap 0.01 SOL to {{usdcMint}}\",\n  \"payer\": \"{{solanaPayer}}\",\n  \"maxPlans\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Multi-Attempt Build+Simulate Loop (POST /api/composer/yolo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/yolo",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "yolo"
+              ]
+            },
+            "description": "Run multi-attempt build+simulate loop and return winning unsigned v0 transaction with fresh blockhash, builtAtMs, expiresAtMs, and simulation logs.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"intent\": \"swap 0.01 SOL to {{usdcMint}}\",\n  \"payer\": \"{{solanaPayer}}\",\n  \"maxPlans\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Build Single Instruction (POST /api/composer/tx/build)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/tx/build",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "tx",
+                "build"
+              ]
+            },
+            "description": "Build and simulate an unsigned v0 transaction for a single native or IDL-backed Solana instruction.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payer\": \"{{solanaPayer}}\",\n  \"programId\": \"native\",\n  \"instruction\": \"memo\",\n  \"args\": {\n    \"message\": \"holosol-ftl-composer-v4\"\n  },\n  \"options\": {\n    \"simulate\": true,\n    \"computeUnitLimit\": 400000\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Build & Diagnose Instruction (POST /api/composer/diagnose)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/diagnose",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "diagnose"
+              ]
+            },
+            "description": "Build, simulate, and return structured account/verdict diagnostics.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payer\": \"{{solanaPayer}}\",\n  \"programId\": \"native\",\n  \"instruction\": \"memo\",\n  \"args\": {\n    \"message\": \"holosol-ftl-diagnose\"\n  },\n  \"options\": {\n    \"simulate\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Atomic Batch Compose via lp-zap v4 (POST /api/composer/tx/batch)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/tx/batch",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "tx",
+                "batch"
+              ]
+            },
+            "description": "Wrap up to 8 instructions atomically through mainnet lp-zap v4 (ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ, 1 bp fee). Self-composition of lp-zap is rejected with HTTP 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payer\": \"{{solanaPayer}}\",\n  \"instructions\": [\n    {\n      \"programId\": \"native\",\n      \"instruction\": \"memo\",\n      \"args\": {\n        \"message\": \"holosol-lp-zap-v4-step-1\"\n      }\n    }\n  ],\n  \"compose\": {},\n  \"options\": {\n    \"simulate\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Broadcast Signed Transaction (POST /api/composer/send)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/composer/send",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "composer",
+                "send"
+              ]
+            },
+            "description": "Submit a client-signed base64 v0 transaction with preflight checks enabled via Holosol RPC.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transaction\": \"{{signedTxBase64}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Firehose Status (GET /api/status)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/status",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "status"
+              ]
+            },
+            "description": "Fetch live lanes, Solana slot tip, and rolling hourly firehose event rates."
+          },
+          "response": []
+        },
+        {
+          "name": "FTL 37 Indexed Solana LP Venues (GET /api/venues/solana)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/venues/solana",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "venues",
+                "solana"
+              ]
+            },
+            "description": "List all 37 indexed Solana LP DEX program IDs."
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Live Solana LP Feed (GET /api/feed)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/feed?chain=solana&limit=20",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "feed"
+              ],
+              "query": [
+                {
+                  "key": "chain",
+                  "value": "solana"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Fetch recent live Solana LP events across all 37 indexed venues."
+          },
+          "response": []
+        },
+        {
+          "name": "FTL Solana LP Wallet Leaderboard (GET /api/leaderboard/wallets)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ftlBaseUrl}}/api/leaderboard/wallets?chain=solana",
+              "host": [
+                "{{ftlBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leaderboard",
+                "wallets"
+              ],
+              "query": [
+                {
+                  "key": "chain",
+                  "value": "solana"
+                }
+              ]
+            },
+            "description": "Fetch active Solana LP wallets ranked by live activity."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

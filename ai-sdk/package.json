@@ -1,0 +1,53 @@
+{
+  "name": "@holosol/ai-sdk",
+  "version": "0.1.0",
+  "description": "Drop-in Holosol SuperRPC (14 chains, 10k gMA, 500k eth_getLogs, x402 v2 & Zero-SDK /x402/claim) and FTL 37-DEX feed tools for Vercel AI SDK and OpenAI Agents SDK.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://holosol.xyz",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "test:bun": "bun test"
+  },
+  "keywords": [
+    "holosol",
+    "x402",
+    "solana",
+    "evm",
+    "rpc",
+    "vercel-ai-sdk",
+    "openai-agents",
+    "ai-tools",
+    "ftl",
+    "dex"
+  ],
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "peerDependencies": {
+    "ai": ">=4.0.0",
+    "@openai/agents": ">=0.1.0",
+    "zod": ">=3.25.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "@openai/agents": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Solana 100x Uncapped JSON-RPC Batch (up to 500)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/rpc
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  ~PAYMENT-SIGNATURE: {{paymentSignature}}
+}
+
+body:json {
+  [
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getHealth"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "getVersion"
+    }
+  ]
+}
+
+docs {
+  Execute up to 500 JSON-RPC requests in a single HTTP batch call.
+}

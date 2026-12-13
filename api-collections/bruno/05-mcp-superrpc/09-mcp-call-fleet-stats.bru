@@ -1,0 +1,32 @@
+meta {
+  name: MCP Tool: holosol_fleet_stats
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+      "name": "holosol_fleet_stats",
+      "arguments": {}
+    }
+  }
+}
+
+docs {
+  Fetch live fleet telemetry, bare-metal burn vs revenue, and promotion progress.
+}

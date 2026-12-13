@@ -1,0 +1,19 @@
+meta {
+  name: FTL Composer Health (GET /api/composer/health)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ftlBaseUrl}}/api/composer/health
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Returns composer version (4.1.0), lp-zap v4 programId, feeBps (1), indexedPrograms (37), and recognizedPrograms map.
+}

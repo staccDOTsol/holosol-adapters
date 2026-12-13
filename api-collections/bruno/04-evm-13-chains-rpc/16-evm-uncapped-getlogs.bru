@@ -1,0 +1,36 @@
+meta {
+  name: EVM 100x Uncapped eth_getLogs (500k Range Auto-Split)
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/evm/base
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  ~PAYMENT-SIGNATURE: {{paymentSignature}}
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_getLogs",
+    "params": [
+      {
+        "fromBlock": "0x186a000",
+        "toBlock": "0x18e4120",
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      }
+    ]
+  }
+}
+
+docs {
+  Query up to 500,000 blocks in a single eth_getLogs request (50x standard 10k cap) across all 13 EVM chains. Auto-split and paid per chunk via x402 v2 or /s/:token/evm/:chain.
+}

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "holosol-superrpc": {
+      "url": "https://holosol.xyz/mcp",
+      "type": "streamableHttp",
+      "disabled": false,
+      "autoApprove": [
+        "holosol_chains",
+        "holosol_quote",
+        "holosol_pricing",
+        "holosol_funnel",
+        "holosol_fleet_stats"
+      ]
+    }
+  }
+}

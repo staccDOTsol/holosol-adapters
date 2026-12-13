@@ -1,0 +1,29 @@
+meta {
+  name: HyperEVM (hyperevm / 0x3e7) eth_chainId
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/evm/hyperevm
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_chainId",
+    "params": []
+  }
+}
+
+docs {
+  Free 0-credit eth_chainId probe for HyperEVM (eip155:999, expected chainId 0x3e7). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/hyperevm.
+}

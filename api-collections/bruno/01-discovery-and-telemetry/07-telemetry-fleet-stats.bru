@@ -1,0 +1,19 @@
+meta {
+  name: Get Fleet Stats
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/fleet-stats
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch live Holosol fleet telemetry (active backend, slot tip, bare-metal nodes, burn vs revenue).
+}

@@ -1,0 +1,35 @@
+meta {
+  name: FTL Build Single Instruction (POST /api/composer/tx/build)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/tx/build
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "payer": "{{solanaPayer}}",
+    "programId": "native",
+    "instruction": "memo",
+    "args": {
+      "message": "holosol-ftl-composer-v4"
+    },
+    "options": {
+      "simulate": true,
+      "computeUnitLimit": 400000
+    }
+  }
+}
+
+docs {
+  Build and simulate an unsigned v0 transaction for a single native or IDL-backed Solana instruction.
+}

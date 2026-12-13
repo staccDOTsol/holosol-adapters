@@ -1,0 +1,30 @@
+meta {
+  name: Solana x402 v2 Challenge (Force 402)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/rpc
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  X-Holosol-Force-402: 1
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getSlot",
+    "params": []
+  }
+}
+
+docs {
+  Bypass the 5-call first-contact trial to immediately inspect HTTP 402 + base64 PAYMENT-REQUIRED header (PayAI, Kobaru, Ultravioleta, Dexter, Mogami, and Zero-SDK /x402/claim guidance).
+}

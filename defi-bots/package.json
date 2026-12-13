@@ -1,0 +1,42 @@
+{
+  "name": "@holosol/defi-bots-adapter",
+  "version": "1.0.0",
+  "description": "Drop-in Holosol SuperRPC (14 chains, x402 v2 + Zero-SDK /x402/claim -> /s/<token>) and FTL /api/composer atomic lp-zap v4 adapters replacing Helius and QuickNode in Jupiter, Meteora DLMM, and Orca Whirlpool bots.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./chains": "./src/chains.mjs",
+    "./transport": "./src/holosol-transport.mjs",
+    "./jupiter": "./src/jupiter-bot.mjs",
+    "./meteora": "./src/meteora-dlmm-keeper.mjs",
+    "./orca": "./src/orca-whirlpool-bot.mjs",
+    "./ftl": "./src/ftl-composer.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:live": "HOLOSOL_LIVE_SMOKE=1 node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "holosol",
+    "x402",
+    "solana",
+    "evm",
+    "jupiter",
+    "meteora",
+    "orca",
+    "whirlpools",
+    "dlmm",
+    "lp-zap",
+    "ftl",
+    "defi-bot"
+  ],
+  "license": "MIT"
+}

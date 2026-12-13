@@ -1,0 +1,19 @@
+meta {
+  name: Get x402 v2 Manifest
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/.well-known/x402.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch canonical x402 v2 manifest listing all 14 chains, facilitators, and Zero-SDK /x402/claim metadata.
+}

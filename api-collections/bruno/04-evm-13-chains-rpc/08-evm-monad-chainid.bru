@@ -1,0 +1,29 @@
+meta {
+  name: Monad (monad / 0x8f) eth_chainId
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/evm/monad
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_chainId",
+    "params": []
+  }
+}
+
+docs {
+  Free 0-credit eth_chainId probe for Monad (eip155:143, expected chainId 0x8f). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/monad.
+}

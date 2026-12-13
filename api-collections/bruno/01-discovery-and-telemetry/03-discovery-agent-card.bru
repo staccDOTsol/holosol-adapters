@@ -1,0 +1,19 @@
+meta {
+  name: Get A2A Agent Card
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/.well-known/agent-card.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch A2A agent card advertising x402 v2 RPC and Zero-SDK session skills.
+}

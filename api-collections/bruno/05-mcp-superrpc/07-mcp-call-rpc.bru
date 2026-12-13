@@ -1,0 +1,36 @@
+meta {
+  name: MCP Tool: holosol_rpc_call
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+      "name": "holosol_rpc_call",
+      "arguments": {
+        "chain": "base",
+        "method": "eth_chainId",
+        "params": []
+      }
+    }
+  }
+}
+
+docs {
+  Execute free probe methods directly across any of the 14 chains or return a live x402 v2 quote for paid methods.
+}

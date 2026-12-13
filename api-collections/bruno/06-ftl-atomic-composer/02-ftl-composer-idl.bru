@@ -1,0 +1,19 @@
+meta {
+  name: FTL Fetch Program IDL (GET /api/composer/idl/:program)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ftlBaseUrl}}/api/composer/idl/{{solanaProgramId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch shipped or on-chain Anchor IDL for a Solana program (default: Orca Whirlpool).
+}

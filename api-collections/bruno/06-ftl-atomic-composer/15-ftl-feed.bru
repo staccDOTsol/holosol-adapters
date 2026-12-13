@@ -1,0 +1,24 @@
+meta {
+  name: FTL Live Solana LP Feed (GET /api/feed)
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{ftlBaseUrl}}/api/feed?chain=solana&limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  chain: solana
+  limit: 20
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch recent live Solana LP events across all 37 indexed venues.
+}

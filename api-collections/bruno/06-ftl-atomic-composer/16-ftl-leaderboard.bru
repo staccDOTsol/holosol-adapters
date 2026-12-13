@@ -1,0 +1,23 @@
+meta {
+  name: FTL Solana LP Wallet Leaderboard (GET /api/leaderboard/wallets)
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{ftlBaseUrl}}/api/leaderboard/wallets?chain=solana
+  body: none
+  auth: none
+}
+
+params:query {
+  chain: solana
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch active Solana LP wallets ranked by live activity.
+}

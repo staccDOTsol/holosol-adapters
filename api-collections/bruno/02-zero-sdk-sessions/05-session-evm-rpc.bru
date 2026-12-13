@@ -1,0 +1,29 @@
+meta {
+  name: EVM RPC via Plain Session URL (/s/:token/evm/:chain)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/s/{{sessionToken}}/evm/{{evmChain}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_blockNumber",
+    "params": []
+  }
+}
+
+docs {
+  Execute standard EVM JSON-RPC on any of the 13 supported EVM chains (set evmChain to base, ethereum, arbitrum, optimism, polygon, avalanche, bnb, monad, sei, xlayer, hyperevm, elysium, or robinhood) using your universal session token.
+}

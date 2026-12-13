@@ -1,0 +1,35 @@
+meta {
+  name: Solana 100x Uncapped getSignaturesForAddress
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/rpc
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  ~PAYMENT-SIGNATURE: {{paymentSignature}}
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getSignaturesForAddress",
+    "params": [
+      "{{lpZapProgramId}}",
+      {
+        "limit": 1000
+      }
+    ]
+  }
+}
+
+docs {
+  Supports up to 10,000 signatures per call (10x standard 1,000 cap), auto-paginated across chunks.
+}

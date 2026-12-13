@@ -1,0 +1,19 @@
+meta {
+  name: Get Conversion Funnel (/api/funnel)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/funnel
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch live x402 conversion funnel stages, structured drop-off reasons, rolling /hr PMF rates, and on-chain treasury settlement status.
+}

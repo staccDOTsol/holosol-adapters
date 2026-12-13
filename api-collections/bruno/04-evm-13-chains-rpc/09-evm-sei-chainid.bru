@@ -1,0 +1,29 @@
+meta {
+  name: Sei EVM (sei / 0x531) eth_chainId
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/evm/sei
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_chainId",
+    "params": []
+  }
+}
+
+docs {
+  Free 0-credit eth_chainId probe for Sei EVM (eip155:1329, expected chainId 0x531). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/sei.
+}

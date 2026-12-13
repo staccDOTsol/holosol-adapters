@@ -1,0 +1,202 @@
+{
+  "registryId": "xyz.holosol/superrpc",
+  "mcpEndpoint": "https://holosol.xyz/mcp",
+  "x402Manifest": "https://holosol.xyz/.well-known/x402.json",
+  "zeroSdkClaim": {
+    "claimEndpoint": "https://holosol.xyz/x402/claim",
+    "sessionMcpTemplate": "https://holosol.xyz/s/{token}/mcp",
+    "sessionHeader": "X-Holosol-Session",
+    "solanaSessionRpcTemplate": "https://holosol.xyz/s/{token}/rpc",
+    "evmSessionRpcTemplate": "https://holosol.xyz/s/{token}/evm/{slug}"
+  },
+  "count": 14,
+  "chains": [
+    {
+      "slug": "solana",
+      "name": "Solana Mainnet",
+      "family": "solana",
+      "caip2": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "rpcEndpoint": "https://holosol.xyz/rpc",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/rpc",
+      "wsEndpoint": "wss://rpc.holosol.xyz/ws",
+      "grpcEndpoint": "https://grpc.holosol.xyz:443",
+      "freeProbeMethod": "getVersion",
+      "uncappedMethods": [
+        "getMultipleAccounts",
+        "getSignatureStatuses",
+        "getSignaturesForAddress",
+        "getBlocks",
+        "batch(500)"
+      ]
+    },
+    {
+      "slug": "base",
+      "name": "Base",
+      "family": "evm",
+      "caip2": "eip155:8453",
+      "chainIdHex": "0x2105",
+      "rpcEndpoint": "https://holosol.xyz/evm/base",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/base",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "ethereum",
+      "name": "Ethereum",
+      "family": "evm",
+      "caip2": "eip155:1",
+      "chainIdHex": "0x1",
+      "rpcEndpoint": "https://holosol.xyz/evm/ethereum",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/ethereum",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "arbitrum",
+      "name": "Arbitrum One",
+      "family": "evm",
+      "caip2": "eip155:42161",
+      "chainIdHex": "0xa4b1",
+      "rpcEndpoint": "https://holosol.xyz/evm/arbitrum",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/arbitrum",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "optimism",
+      "name": "OP Mainnet",
+      "family": "evm",
+      "caip2": "eip155:10",
+      "chainIdHex": "0xa",
+      "rpcEndpoint": "https://holosol.xyz/evm/optimism",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/optimism",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "polygon",
+      "name": "Polygon PoS",
+      "family": "evm",
+      "caip2": "eip155:137",
+      "chainIdHex": "0x89",
+      "rpcEndpoint": "https://holosol.xyz/evm/polygon",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/polygon",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "avalanche",
+      "name": "Avalanche C-Chain",
+      "family": "evm",
+      "caip2": "eip155:43114",
+      "chainIdHex": "0xa86a",
+      "rpcEndpoint": "https://holosol.xyz/evm/avalanche",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/avalanche",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "bnb",
+      "name": "BNB Chain",
+      "family": "evm",
+      "caip2": "eip155:56",
+      "chainIdHex": "0x38",
+      "rpcEndpoint": "https://holosol.xyz/evm/bnb",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/bnb",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "monad",
+      "name": "Monad",
+      "family": "evm",
+      "caip2": "eip155:143",
+      "chainIdHex": "0x8f",
+      "rpcEndpoint": "https://holosol.xyz/evm/monad",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/monad",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "sei",
+      "name": "Sei",
+      "family": "evm",
+      "caip2": "eip155:1329",
+      "chainIdHex": "0x531",
+      "rpcEndpoint": "https://holosol.xyz/evm/sei",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/sei",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "xlayer",
+      "name": "X Layer",
+      "family": "evm",
+      "caip2": "eip155:196",
+      "chainIdHex": "0xc4",
+      "rpcEndpoint": "https://holosol.xyz/evm/xlayer",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/xlayer",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "hyperevm",
+      "name": "HyperEVM",
+      "family": "evm",
+      "caip2": "eip155:999",
+      "chainIdHex": "0x3e7",
+      "rpcEndpoint": "https://holosol.xyz/evm/hyperevm",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/hyperevm",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "elysium",
+      "name": "Elysium",
+      "family": "evm",
+      "caip2": "eip155:99901",
+      "chainIdHex": "0x1863d",
+      "rpcEndpoint": "https://holosol.xyz/evm/elysium",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/elysium",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    },
+    {
+      "slug": "robinhood",
+      "name": "Robinhood Chain",
+      "family": "evm",
+      "caip2": "eip155:4663",
+      "chainIdHex": "0x1237",
+      "rpcEndpoint": "https://holosol.xyz/evm/robinhood",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/evm/robinhood",
+      "freeProbeMethod": "eth_chainId",
+      "uncappedMethods": [
+        "eth_getLogs(500k)"
+      ]
+    }
+  ]
+}

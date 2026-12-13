@@ -1,0 +1,68 @@
+{
+  "name": "@holosol/anchor-adapter",
+  "version": "0.1.0",
+  "description": "Drop-in Anchor TypeScript provider (createHolosolAnchorProvider) + Anchor.toml Zero-SDK /s/<token> and x402 v2 helper for Solana programs and all 14 Holosol SuperRPC chains",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./chains": {
+      "types": "./src/chains.d.ts",
+      "import": "./src/chains.mjs"
+    },
+    "./x402": {
+      "types": "./src/x402.d.ts",
+      "import": "./src/x402.mjs"
+    },
+    "./anchor-toml": {
+      "types": "./src/anchor-toml.d.ts",
+      "import": "./src/anchor-toml.mjs"
+    },
+    "./provider": {
+      "types": "./src/provider.d.ts",
+      "import": "./src/provider.mjs"
+    },
+    "./solana-tx": {
+      "types": "./src/solana-tx.d.ts",
+      "import": "./src/solana-tx.mjs"
+    }
+  },
+  "bin": {
+    "holosol-anchor": "./bin/holosol-anchor.mjs"
+  },
+  "peerDependencies": {
+    "@coral-xyz/anchor": ">=0.29.0",
+    "@solana/web3.js": "^1.95.0"
+  },
+  "peerDependenciesMeta": {
+    "@coral-xyz/anchor": {
+      "optional": true
+    },
+    "@solana/web3.js": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test ./test/*.test.mjs"
+  },
+  "keywords": [
+    "anchor",
+    "solana",
+    "holosol",
+    "superrpc",
+    "x402",
+    "x402-v2",
+    "zero-sdk",
+    "rpc",
+    "evm",
+    "web3.js"
+  ]
+}

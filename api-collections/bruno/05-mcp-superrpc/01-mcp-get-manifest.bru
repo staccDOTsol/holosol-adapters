@@ -1,0 +1,19 @@
+meta {
+  name: MCP Discovery Metadata (GET /mcp)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/mcp
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch MCP streamable-http manifest metadata (HTTP 200).
+}

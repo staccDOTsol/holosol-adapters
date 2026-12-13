@@ -1,0 +1,19 @@
+meta {
+  name: Get llms.txt Guide
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/llms.txt
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: text/plain
+}
+
+docs {
+  Fetch concise agent-readable guide for Holosol SuperRPC and FTL.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: FTL Program PDA Recipes (GET /api/composer/recipes/:program)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{ftlBaseUrl}}/api/composer/recipes/{{solanaProgramId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch derivable PDA seed recipes extracted from the program IDL.
+}

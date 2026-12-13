@@ -1,0 +1,32 @@
+meta {
+  name: MCP Tool: holosol_pricing
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+      "name": "holosol_pricing",
+      "arguments": {}
+    }
+  }
+}
+
+docs {
+  Fetch live break-even pricing snapshot and per-method credit multipliers.
+}

@@ -1,0 +1,32 @@
+meta {
+  name: MCP Tool: holosol_funnel
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+      "name": "holosol_funnel",
+      "arguments": {}
+    }
+  }
+}
+
+docs {
+  Fetch live x402 conversion funnel stages, drop-off reasons, and rolling /hr PMF rates via MCP.
+}

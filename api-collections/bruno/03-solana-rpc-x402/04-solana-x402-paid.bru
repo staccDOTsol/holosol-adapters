@@ -1,0 +1,30 @@
+meta {
+  name: Solana x402 v2 Paid Call (PAYMENT-SIGNATURE)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/rpc
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  PAYMENT-SIGNATURE: {{paymentSignature}}
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getSlot",
+    "params": []
+  }
+}
+
+docs {
+  Retry a paid Solana JSON-RPC call with base64 PAYMENT-SIGNATURE header after signing an x402 v2 quote. Returns HTTP 200 + PAYMENT-RESPONSE header.
+}

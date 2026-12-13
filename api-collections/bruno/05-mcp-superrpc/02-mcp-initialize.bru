@@ -1,0 +1,36 @@
+meta {
+  name: MCP initialize
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-03-26",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "holosol-api-collections",
+        "version": "2.0.0"
+      }
+    }
+  }
+}
+
+docs {
+  Initialize MCP session with Holosol SuperRPC server (protocolVersion 2025-03-26).
+}

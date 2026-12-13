@@ -1,0 +1,55 @@
+{
+  "name": "solana-agent-kit-holosol",
+  "version": "1.0.0",
+  "description": "Drop-in plugin for sendaifun/solana-agent-kit exposing Holosol SuperRPC (14 chains, 10k getMultipleAccounts, x402 v2 + Zero-SDK /x402/claim -> /s/<token>) and FTL /api/composer atomic lp-zap (ETZVHjJs..., 37 Solana DEXs).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./constants": "./src/constants.mjs",
+    "./x402": "./src/x402.mjs",
+    "./holosol": "./src/holosol.mjs",
+    "./ftl": "./src/ftl.mjs",
+    "./actions": "./src/actions.mjs"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "solana-agent-kit",
+    "solana",
+    "holosol",
+    "x402",
+    "superrpc",
+    "ftl",
+    "lp-zap",
+    "defi",
+    "evm",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "peerDependencies": {
+    "solana-agent-kit": "^2.0.0",
+    "zod": "^3.23.0"
+  },
+  "peerDependenciesMeta": {
+    "solana-agent-kit": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  }
+}

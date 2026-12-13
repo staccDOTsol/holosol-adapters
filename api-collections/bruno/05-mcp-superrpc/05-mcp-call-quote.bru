@@ -1,0 +1,40 @@
+meta {
+  name: MCP Tool: holosol_quote
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+      "name": "holosol_quote",
+      "arguments": {
+        "method": "getMultipleAccounts",
+        "params": [
+          [
+            "{{usdcMint}}",
+            "{{solMint}}"
+          ]
+        ]
+      }
+    }
+  }
+}
+
+docs {
+  Compute an exact live dynamic x402 v2 USD/USDC/SOL fee quote for any Solana or EVM method.
+}

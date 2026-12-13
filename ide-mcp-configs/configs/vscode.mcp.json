@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "holosol-superrpc": {
+      "type": "http",
+      "url": "https://holosol.xyz/mcp"
+    }
+  }
+}

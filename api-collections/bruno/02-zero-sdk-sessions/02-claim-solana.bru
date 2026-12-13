@@ -1,0 +1,31 @@
+meta {
+  name: Claim Solana Deposit (POST /x402/claim)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/x402/claim
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "chain": "solana",
+    "txSig": "{{solanaTxSig}}"
+  }
+}
+
+vars:post-response {
+  sessionToken: res.body.token
+}
+
+docs {
+  Verify a confirmed Solana native SOL or USDC transfer to the Holosol treasury and mint universal plain URLs (/s/<token> + 13 EVM /s/<token>/evm/<chain> URLs). Replay-protected (HTTP 409 on duplicate).
+}

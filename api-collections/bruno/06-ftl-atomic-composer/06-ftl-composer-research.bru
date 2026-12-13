@@ -1,0 +1,27 @@
+meta {
+  name: FTL Greedy Research by Body (POST /api/composer/research)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/research
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "programId": "{{solanaProgramId}}",
+    "limit": 10
+  }
+}
+
+docs {
+  Body-parameterized alias of /api/composer/learn/:program.
+}

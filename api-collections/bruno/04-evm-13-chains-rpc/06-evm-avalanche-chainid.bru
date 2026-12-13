@@ -1,0 +1,29 @@
+meta {
+  name: Avalanche C-Chain (avalanche / 0xa86a) eth_chainId
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/evm/avalanche
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_chainId",
+    "params": []
+  }
+}
+
+docs {
+  Free 0-credit eth_chainId probe for Avalanche C-Chain (eip155:43114, expected chainId 0xa86a). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/avalanche.
+}

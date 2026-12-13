@@ -1,0 +1,32 @@
+meta {
+  name: MCP Tool: holosol_chains
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "holosol_chains",
+      "arguments": {}
+    }
+  }
+}
+
+docs {
+  List all 14 supported Solana + EVM chains with RPC/WSS/gRPC endpoints and uncapped methods.
+}

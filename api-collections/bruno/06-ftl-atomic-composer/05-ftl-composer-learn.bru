@@ -1,0 +1,26 @@
+meta {
+  name: FTL Greedy On-Chain Researcher (POST /api/composer/learn/:program)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/learn/{{solanaProgramId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "limit": 10
+  }
+}
+
+docs {
+  Run parallel on-chain program research: IDL inflate, ProgramData inspection, recent mainnet tx sampling, constant accounts, CPI callees, and mints.
+}

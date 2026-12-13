@@ -1,0 +1,28 @@
+meta {
+  name: FTL Multi-Attempt Build+Simulate Loop (POST /api/composer/yolo)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/yolo
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "intent": "swap 0.01 SOL to {{usdcMint}}",
+    "payer": "{{solanaPayer}}",
+    "maxPlans": 3
+  }
+}
+
+docs {
+  Run multi-attempt build+simulate loop and return winning unsigned v0 transaction with fresh blockhash, builtAtMs, expiresAtMs, and simulation logs.
+}

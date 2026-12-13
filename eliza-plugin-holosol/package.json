@@ -1,0 +1,51 @@
+{
+  "name": "@holosol/plugin-eliza",
+  "version": "1.0.0",
+  "description": "Drop-in ElizaOS plugin for 14-chain Holosol x402 v2 SuperRPC, Zero-SDK /x402/claim plain URLs, and the FTL 37-DEX Solana LP firehose.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./chains": "./src/chains.mjs",
+    "./x402": "./src/x402.mjs",
+    "./client": "./src/holosol-client.mjs",
+    "./ftl": "./src/ftl-client.mjs"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "elizaos",
+    "eliza-plugin",
+    "holosol",
+    "x402",
+    "rpc",
+    "solana",
+    "evm",
+    "ftl",
+    "defi",
+    "lp"
+  ],
+  "peerDependencies": {
+    "@elizaos/core": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@elizaos/core": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "homepage": "https://holosol.xyz"
+}

@@ -1,0 +1,30 @@
+meta {
+  name: EVM x402 v2 Paid Call (PAYMENT-SIGNATURE)
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/evm/{{evmChain}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  PAYMENT-SIGNATURE: {{paymentSignature}}
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_blockNumber",
+    "params": []
+  }
+}
+
+docs {
+  Execute a paid EVM JSON-RPC request via x402 v2 PAYMENT-SIGNATURE header.
+}

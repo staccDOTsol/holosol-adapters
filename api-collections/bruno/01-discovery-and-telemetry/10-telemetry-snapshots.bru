@@ -1,0 +1,19 @@
+meta {
+  name: Get Latest 10G Snapshot Manifest
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/snapshots/latest.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch latest compact Solana mainnet snapshot metadata served over bare-metal 10G.
+}

@@ -1,0 +1,1753 @@
+{
+  "meta": {
+    "format": "httpie",
+    "version": "1.0.0",
+    "contentType": "collection",
+    "schema": "https://schema.httpie.io/1.0.0.json"
+  },
+  "entry": {
+    "name": "Holosol SuperRPC & FTL Composer",
+    "auth": {
+      "type": "none"
+    },
+    "icon": {
+      "name": "bolt",
+      "color": "green"
+    },
+    "requests": [
+      {
+        "name": "[01. Discovery & Telemetry] Get x402 v2 Manifest",
+        "url": "{{baseUrl}}/.well-known/x402.json",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get MCP Manifest",
+        "url": "{{baseUrl}}/.well-known/mcp.json",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get A2A Agent Card",
+        "url": "{{baseUrl}}/.well-known/agent-card.json",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get OpenAPI 3.1 Spec",
+        "url": "{{baseUrl}}/openapi.json",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get llms.txt Guide",
+        "url": "{{baseUrl}}/llms.txt",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "text/plain",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get Real-Time Dynamic Pricing",
+        "url": "{{baseUrl}}/x402/pricing",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get Fleet Stats",
+        "url": "{{baseUrl}}/api/fleet-stats",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get Conversion Funnel (/api/funnel)",
+        "url": "{{baseUrl}}/api/funnel",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get Gateway Health",
+        "url": "{{baseUrl}}/health",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[01. Discovery & Telemetry] Get Latest 10G Snapshot Manifest",
+        "url": "{{baseUrl}}/snapshots/latest.json",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[02. Zero-SDK Plain URLs (/x402/claim & /s/:token)] Get Claim Treasuries & Schema (GET /x402/claim)",
+        "url": "{{baseUrl}}/x402/claim",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[02. Zero-SDK Plain URLs (/x402/claim & /s/:token)] Claim Solana Deposit (POST /x402/claim)",
+        "url": "{{baseUrl}}/x402/claim",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"chain\": \"solana\",\n  \"txSig\": \"{{solanaTxSig}}\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[02. Zero-SDK Plain URLs (/x402/claim & /s/:token)] Claim EVM Deposit / Top-Up (POST /x402/claim)",
+        "url": "{{baseUrl}}/x402/claim",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"chain\": \"{{evmChain}}\",\n  \"txHash\": \"{{evmTxHash}}\",\n  \"topUpToken\": \"{{sessionToken}}\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[02. Zero-SDK Plain URLs (/x402/claim & /s/:token)] Solana RPC via Plain Session URL (/s/:token)",
+        "url": "{{baseUrl}}/s/{{sessionToken}}",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[02. Zero-SDK Plain URLs (/x402/claim & /s/:token)] EVM RPC via Plain Session URL (/s/:token/evm/:chain)",
+        "url": "{{baseUrl}}/s/{{sessionToken}}/evm/{{evmChain}}",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)] Solana Free Probe (getVersion)",
+        "url": "{{baseUrl}}/rpc",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getVersion\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)] Solana Free Probe (getHealth)",
+        "url": "{{baseUrl}}/rpc",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getHealth\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)] Solana x402 v2 Challenge (Force 402)",
+        "url": "{{baseUrl}}/rpc",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "X-Holosol-Force-402",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)] Solana x402 v2 Paid Call (PAYMENT-SIGNATURE)",
+        "url": "{{baseUrl}}/rpc",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "value": "{{paymentSignature}}",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)] Solana 100x Uncapped getMultipleAccounts",
+        "url": "{{baseUrl}}/rpc",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "value": "{{paymentSignature}}",
+            "enabled": false
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getMultipleAccounts\",\n  \"params\": [\n    [\n      \"{{usdcMint}}\",\n      \"{{solMint}}\",\n      \"{{lpZapProgramId}}\"\n    ],\n    {\n      \"encoding\": \"base64\"\n    }\n  ]\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)] Solana 100x Uncapped getSignaturesForAddress",
+        "url": "{{baseUrl}}/rpc",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "value": "{{paymentSignature}}",
+            "enabled": false
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSignaturesForAddress\",\n  \"params\": [\n    \"{{lpZapProgramId}}\",\n    {\n      \"limit\": 1000\n    }\n  ]\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)] Solana 100x Uncapped JSON-RPC Batch (up to 500)",
+        "url": "{{baseUrl}}/rpc",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "value": "{{paymentSignature}}",
+            "enabled": false
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "[\n  {\n    \"jsonrpc\": \"2.0\",\n    \"id\": 1,\n    \"method\": \"getHealth\"\n  },\n  {\n    \"jsonrpc\": \"2.0\",\n    \"id\": 2,\n    \"method\": \"getVersion\"\n  }\n]",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Base (base / 0x2105) eth_chainId",
+        "url": "{{baseUrl}}/evm/base",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Ethereum (ethereum / 0x1) eth_chainId",
+        "url": "{{baseUrl}}/evm/ethereum",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Arbitrum One (arbitrum / 0xa4b1) eth_chainId",
+        "url": "{{baseUrl}}/evm/arbitrum",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] OP Mainnet (optimism / 0xa) eth_chainId",
+        "url": "{{baseUrl}}/evm/optimism",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Polygon PoS (polygon / 0x89) eth_chainId",
+        "url": "{{baseUrl}}/evm/polygon",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Avalanche C-Chain (avalanche / 0xa86a) eth_chainId",
+        "url": "{{baseUrl}}/evm/avalanche",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] BNB Chain (bnb / 0x38) eth_chainId",
+        "url": "{{baseUrl}}/evm/bnb",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Monad (monad / 0x8f) eth_chainId",
+        "url": "{{baseUrl}}/evm/monad",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Sei EVM (sei / 0x531) eth_chainId",
+        "url": "{{baseUrl}}/evm/sei",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] X Layer (xlayer / 0xc4) eth_chainId",
+        "url": "{{baseUrl}}/evm/xlayer",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] HyperEVM (hyperevm / 0x3e7) eth_chainId",
+        "url": "{{baseUrl}}/evm/hyperevm",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Elysium (elysium / 0x1863d) eth_chainId",
+        "url": "{{baseUrl}}/evm/elysium",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] Robinhood Chain (robinhood / 0x1237) eth_chainId",
+        "url": "{{baseUrl}}/evm/robinhood",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] EVM x402 v2 Challenge (Force 402)",
+        "url": "{{baseUrl}}/evm/{{evmChain}}",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "X-Holosol-Force-402",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] EVM x402 v2 Paid Call (PAYMENT-SIGNATURE)",
+        "url": "{{baseUrl}}/evm/{{evmChain}}",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "value": "{{paymentSignature}}",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[04. All 13 EVM Chains RPC (/evm/:chain)] EVM 100x Uncapped eth_getLogs (500k Range Auto-Split)",
+        "url": "{{baseUrl}}/evm/base",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "value": "{{paymentSignature}}",
+            "enabled": false
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_getLogs\",\n  \"params\": [\n    {\n      \"fromBlock\": \"0x186a000\",\n      \"toBlock\": \"0x18e4120\",\n      \"address\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"\n    }\n  ]\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Discovery Metadata (GET /mcp)",
+        "url": "{{baseUrl}}/mcp",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP initialize",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {},\n    \"clientInfo\": {\n      \"name\": \"holosol-api-collections\",\n      \"version\": \"2.0.0\"\n    }\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP tools/list",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Tool: holosol_chains",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_chains\",\n    \"arguments\": {}\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Tool: holosol_quote",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_quote\",\n    \"arguments\": {\n      \"method\": \"getMultipleAccounts\",\n      \"params\": [\n        [\n          \"{{usdcMint}}\",\n          \"{{solMint}}\"\n        ]\n      ]\n    }\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Tool: holosol_funnel",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_funnel\",\n    \"arguments\": {}\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Tool: holosol_rpc_call",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_rpc_call\",\n    \"arguments\": {\n      \"chain\": \"base\",\n      \"method\": \"eth_chainId\",\n      \"params\": []\n    }\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Tool: holosol_pricing",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_pricing\",\n    \"arguments\": {}\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Tool: holosol_fleet_stats",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 8,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_fleet_stats\",\n    \"arguments\": {}\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[05. Official MCP Server (/mcp · xyz.holosol/superrpc)] MCP Tool: holosol_claim_session",
+        "url": "{{baseUrl}}/mcp",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 9,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_claim_session\",\n    \"arguments\": {\n      \"chain\": \"solana\",\n      \"txSig\": \"{{solanaTxSig}}\"\n    }\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Composer Health (GET /api/composer/health)",
+        "url": "{{ftlBaseUrl}}/api/composer/health",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Fetch Program IDL (GET /api/composer/idl/:program)",
+        "url": "{{ftlBaseUrl}}/api/composer/idl/{{solanaProgramId}}",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Instruction Account Requirements (GET /api/composer/idl/:program/requirements/:ix)",
+        "url": "{{ftlBaseUrl}}/api/composer/idl/{{solanaProgramId}}/requirements/{{idlInstruction}}",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Program PDA Recipes (GET /api/composer/recipes/:program)",
+        "url": "{{ftlBaseUrl}}/api/composer/recipes/{{solanaProgramId}}",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Greedy On-Chain Researcher (POST /api/composer/learn/:program)",
+        "url": "{{ftlBaseUrl}}/api/composer/learn/{{solanaProgramId}}",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"limit\": 10\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Greedy Research by Body (POST /api/composer/research)",
+        "url": "{{ftlBaseUrl}}/api/composer/research",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"programId\": \"{{solanaProgramId}}\",\n  \"limit\": 10\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Optimistic Intent Planner (POST /api/composer/intent)",
+        "url": "{{ftlBaseUrl}}/api/composer/intent",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"intent\": \"swap 0.01 SOL to {{usdcMint}}\",\n  \"payer\": \"{{solanaPayer}}\",\n  \"maxPlans\": 3\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Multi-Attempt Build+Simulate Loop (POST /api/composer/yolo)",
+        "url": "{{ftlBaseUrl}}/api/composer/yolo",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"intent\": \"swap 0.01 SOL to {{usdcMint}}\",\n  \"payer\": \"{{solanaPayer}}\",\n  \"maxPlans\": 3\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Build Single Instruction (POST /api/composer/tx/build)",
+        "url": "{{ftlBaseUrl}}/api/composer/tx/build",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"payer\": \"{{solanaPayer}}\",\n  \"programId\": \"native\",\n  \"instruction\": \"memo\",\n  \"args\": {\n    \"message\": \"holosol-ftl-composer-v4\"\n  },\n  \"options\": {\n    \"simulate\": true,\n    \"computeUnitLimit\": 400000\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Build & Diagnose Instruction (POST /api/composer/diagnose)",
+        "url": "{{ftlBaseUrl}}/api/composer/diagnose",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"payer\": \"{{solanaPayer}}\",\n  \"programId\": \"native\",\n  \"instruction\": \"memo\",\n  \"args\": {\n    \"message\": \"holosol-ftl-diagnose\"\n  },\n  \"options\": {\n    \"simulate\": true\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Atomic Batch Compose via lp-zap v4 (POST /api/composer/tx/batch)",
+        "url": "{{ftlBaseUrl}}/api/composer/tx/batch",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"payer\": \"{{solanaPayer}}\",\n  \"instructions\": [\n    {\n      \"programId\": \"native\",\n      \"instruction\": \"memo\",\n      \"args\": {\n        \"message\": \"holosol-lp-zap-v4-step-1\"\n      }\n    }\n  ],\n  \"compose\": {},\n  \"options\": {\n    \"simulate\": true\n  }\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Broadcast Signed Transaction (POST /api/composer/send)",
+        "url": "{{ftlBaseUrl}}/api/composer/send",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "value": "{\n  \"transaction\": \"{{signedTxBase64}}\"\n}",
+            "format": "application/json"
+          }
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Firehose Status (GET /api/status)",
+        "url": "{{ftlBaseUrl}}/api/status",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL 37 Indexed Solana LP Venues (GET /api/venues/solana)",
+        "url": "{{ftlBaseUrl}}/api/venues/solana",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Live Solana LP Feed (GET /api/feed)",
+        "url": "{{ftlBaseUrl}}/api/feed",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "chain",
+            "value": "solana",
+            "enabled": true
+          },
+          {
+            "name": "limit",
+            "value": "20",
+            "enabled": true
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[06. FTL Atomic Composer (/api/composer/* & Firehose)] FTL Solana LP Wallet Leaderboard (GET /api/leaderboard/wallets)",
+        "url": "{{ftlBaseUrl}}/api/leaderboard/wallets",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "chain",
+            "value": "solana",
+            "enabled": true
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "inherited"
+        },
+        "body": {
+          "type": "none"
+        }
+      }
+    ]
+  }
+}

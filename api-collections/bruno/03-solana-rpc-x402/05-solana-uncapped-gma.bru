@@ -1,0 +1,39 @@
+meta {
+  name: Solana 100x Uncapped getMultipleAccounts
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/rpc
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  ~PAYMENT-SIGNATURE: {{paymentSignature}}
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getMultipleAccounts",
+    "params": [
+      [
+        "{{usdcMint}}",
+        "{{solMint}}",
+        "{{lpZapProgramId}}"
+      ],
+      {
+        "encoding": "base64"
+      }
+    ]
+  }
+}
+
+docs {
+  Supports up to 10,000 pubkeys per request (100x standard 100-pubkey cap), automatically chunked and metered per chunk.
+}

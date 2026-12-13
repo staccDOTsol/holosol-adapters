@@ -1,0 +1,56 @@
+{
+  "name": "@holosol/wagmi",
+  "version": "0.1.0",
+  "description": "Drop-in Wagmi v2 and viem v2 transport for Holosol SuperRPC across all 13 EVM chains (including Robinhood 4663) with x402 v2 auto-pay and Zero-SDK /x402/claim plain-URL sessions.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./chains": {
+      "types": "./src/index.d.ts",
+      "import": "./src/chains.mjs"
+    },
+    "./x402": {
+      "types": "./src/index.d.ts",
+      "import": "./src/x402.mjs"
+    }
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "peerDependencies": {
+    "viem": ">=2.0.0",
+    "wagmi": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "viem": {
+      "optional": true
+    },
+    "wagmi": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "wagmi",
+    "viem",
+    "holosol",
+    "x402",
+    "rpc",
+    "evm",
+    "robinhood-chain",
+    "superrpc"
+  ],
+  "license": "MIT",
+  "homepage": "https://holosol.xyz"
+}

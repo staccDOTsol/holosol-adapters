@@ -1,0 +1,19 @@
+meta {
+  name: FTL Firehose Status (GET /api/status)
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{ftlBaseUrl}}/api/status
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch live lanes, Solana slot tip, and rolling hourly firehose event rates.
+}

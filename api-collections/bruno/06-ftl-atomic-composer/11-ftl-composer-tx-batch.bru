@@ -1,0 +1,39 @@
+meta {
+  name: FTL Atomic Batch Compose via lp-zap v4 (POST /api/composer/tx/batch)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/tx/batch
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "payer": "{{solanaPayer}}",
+    "instructions": [
+      {
+        "programId": "native",
+        "instruction": "memo",
+        "args": {
+          "message": "holosol-lp-zap-v4-step-1"
+        }
+      }
+    ],
+    "compose": {},
+    "options": {
+      "simulate": true
+    }
+  }
+}
+
+docs {
+  Wrap up to 8 instructions atomically through mainnet lp-zap v4 (ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ, 1 bp fee). Self-composition of lp-zap is rejected with HTTP 400.
+}

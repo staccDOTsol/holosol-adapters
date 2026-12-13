@@ -1,0 +1,40 @@
+{
+  "name": "@holosol/cli-kit",
+  "version": "1.0.0",
+  "description": "1-liner CLI kit for solana-cli, cast, forge, anvil, and agave on Holosol SuperRPC (all 14 chains via Zero-SDK /x402/claim -> /s/<token> plain URLs and x402 v2)",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://holosol.xyz",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "holosol-env": "./holosol-env.sh",
+    "holosol-claim": "./holosol-claim.mjs"
+  },
+  "exports": {
+    ".": "./holosol-claim.mjs"
+  },
+  "files": [
+    "holosol-env.sh",
+    "holosol-claim.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/holosol-claim.test.mjs && bash test/holosol-env.test.sh",
+    "test:node": "node --test test/holosol-claim.test.mjs",
+    "test:shell": "bash test/holosol-env.test.sh"
+  },
+  "keywords": [
+    "holosol",
+    "x402",
+    "rpc",
+    "solana-cli",
+    "agave",
+    "foundry",
+    "cast",
+    "forge",
+    "anvil",
+    "evm"
+  ]
+}

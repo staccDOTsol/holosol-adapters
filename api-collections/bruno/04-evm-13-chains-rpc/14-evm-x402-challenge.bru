@@ -1,0 +1,30 @@
+meta {
+  name: EVM x402 v2 Challenge (Force 402)
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/evm/{{evmChain}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+  X-Holosol-Force-402: 1
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_blockNumber",
+    "params": []
+  }
+}
+
+docs {
+  Force immediate HTTP 402 + base64 PAYMENT-REQUIRED challenge on any of the 13 EVM chains.
+}

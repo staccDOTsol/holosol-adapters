@@ -1,0 +1,47 @@
+{
+  "name": "@holosol/langchain",
+  "version": "0.1.0",
+  "description": "TypeScript and Python LangChain / LangGraph tools for Holosol 14-chain x402 v2 SuperRPC, Zero-SDK /x402/claim sessions, Holosol MCP, and FTL 37-DEX Solana LP firehose.",
+  "type": "module",
+  "main": "./ts/index.ts",
+  "exports": {
+    ".": "./ts/index.ts",
+    "./chains": "./ts/chains.ts",
+    "./x402": "./ts/x402.ts",
+    "./rpc": "./ts/rpc_tool.ts",
+    "./claim": "./ts/claim_tool.ts",
+    "./mcp": "./ts/mcp_loader.ts",
+    "./ftl": "./ts/ftl_tool.ts"
+  },
+  "scripts": {
+    "test": "node --test ./ts/tests/langchain.test.ts",
+    "test:bun": "bun test ./ts/tests/langchain.test.ts",
+    "test:python": "python3 -m unittest discover -s ./python/tests -v",
+    "test:all": "npm run test && npm run test:python"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.2.0",
+    "@langchain/langgraph": ">=0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@langchain/core": {
+      "optional": true
+    },
+    "@langchain/langgraph": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "holosol",
+    "x402",
+    "langchain",
+    "langgraph",
+    "mcp",
+    "solana",
+    "evm",
+    "rpc",
+    "ftl",
+    "defi"
+  ],
+  "license": "MIT"
+}

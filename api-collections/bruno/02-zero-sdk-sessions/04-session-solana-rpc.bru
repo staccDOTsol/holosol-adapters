@@ -1,0 +1,29 @@
+meta {
+  name: Solana RPC via Plain Session URL (/s/:token)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/s/{{sessionToken}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getSlot",
+    "params": []
+  }
+}
+
+docs {
+  Execute standard Solana JSON-RPC through your plain Zero-SDK URL. Server automatically debits credits and returns X-Holosol-Credits-Remaining (HTTP 402 with top-up guidance when exhausted).
+}

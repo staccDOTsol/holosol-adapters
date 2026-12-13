@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holosol-a2a-crewai"
+version = "0.1.0"
+description = "Python A2A Agent Card auto-discovery client plus CrewAI and AutoGen tools for Holosol 14-chain SuperRPC (x402 v2 and Zero-SDK /x402/claim sessions)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["holosol", "a2a", "agent-card", "x402", "crewai", "autogen", "solana", "evm", "rpc"]
+dependencies = []
+
+[project.optional-dependencies]
+crewai = ["crewai>=0.80.0", "pydantic>=2.0.0"]
+autogen = ["autogen-core>=0.4.0"]
+ag2 = ["pyautogen>=0.2.0"]
+
+[tool.setuptools.packages.find]
+include = ["holosol_a2a*"]

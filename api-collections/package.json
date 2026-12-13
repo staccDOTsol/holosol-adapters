@@ -1,0 +1,26 @@
+{
+  "name": "@holosol/api-collections",
+  "version": "1.0.0",
+  "description": "Validated Postman v2.1, Bruno, Insomnia v4, and HTTPie API collections for Holosol SuperRPC (14 chains, x402 v2, Zero-SDK /x402/claim -> /s/:token, MCP, /api/funnel) and FTL Atomic Composer (/api/composer/*).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test test/validate.test.mjs",
+    "test:live": "LIVE=1 node --test test/validate.test.mjs test/live-smoke.test.mjs"
+  },
+  "keywords": [
+    "holosol",
+    "x402",
+    "solana",
+    "evm",
+    "rpc",
+    "mcp",
+    "ftl",
+    "postman",
+    "bruno",
+    "insomnia",
+    "httpie"
+  ],
+  "license": "MIT"
+}

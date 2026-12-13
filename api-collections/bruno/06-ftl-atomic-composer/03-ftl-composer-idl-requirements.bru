@@ -1,0 +1,19 @@
+meta {
+  name: FTL Instruction Account Requirements (GET /api/composer/idl/:program/requirements/:ix)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{ftlBaseUrl}}/api/composer/idl/{{solanaProgramId}}/requirements/{{idlInstruction}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Inspect auto-filled, PDA-derived, and caller-provided accounts plus args for a specific IDL instruction.
+}

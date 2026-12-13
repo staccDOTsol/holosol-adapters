@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "holosol-superrpc": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://holosol.xyz/mcp"
+      ]
+    }
+  }
+}

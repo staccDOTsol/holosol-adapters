@@ -1,0 +1,44 @@
+# Holosol SuperRPC Adapters & Ecosystem Integrations
+
+Drop-in adapters, CLI kits, agent plugins, IDE MCP configs, and API collections for **[Holosol SuperRPC](https://holosol.xyz)**: zero-signup 14-chain Solana + EVM JSON-RPC with 100x+ auto-chunked limits (`10k gMA`, `10k gSFA`, `5M getBlocks`, `500k eth_getLogs`, `500` batch).
+
+Every adapter supports **both** payment rails across all **14 chains** (`solana` + `ethereum`, `base`, `arbitrum`, `optimism`, `polygon`, `avalanche`, `bnb`, `monad`, `sei`, `xlayer`, `hyperevm`, `elysium`, `robinhood` / `4663`):
+
+1. **Zero-SDK Plain URL**: send native gas, `USDC`, `USDT`, or `USDG` on any of the 14 chains, call `POST https://holosol.xyz/x402/claim`, and drop the returned plain URL (`https://holosol.xyz/s/<token>` or `https://holosol.xyz/s/<token>/evm/<chain>`) into any unmodified RPC client.
+2. **x402 v2 Per-Call Auto-Pay (`0 SOL` gas)**: automatic `HTTP 402 PAYMENT-REQUIRED` -> PayAI / Kobaru / Ultravioleta USDC signing (with Bazaar echo + `X-Holosol-Session` reuse).
+
+## All 14 Drop-In Adapters
+
+| Adapter | Path | Target Stack | Quickstart |
+| --- | --- | --- | --- |
+| **Wagmi / Viem** | [`wagmi/`](./wagmi/) | Wagmi v2 + Viem (13 EVM chains incl. Robinhood `4663`) | `import { holosolTransport } from "./wagmi/src/index.mjs"` |
+| **Anchor (Solana)** | [`anchor/`](./anchor/) | `@coral-xyz/anchor` provider + `Anchor.toml` | `import { createHolosolAnchorProvider } from "./anchor/src/index.mjs"` |
+| **web3.py** | [`web3py/`](./web3py/) | Python `web3.py` (`HolosolHTTPProvider`, 500k `eth_getLogs`) | `from web3py.holosol_web3 import HolosolHTTPProvider` |
+| **solana-py / solders** | [`solana-py/`](./solana-py/) | Python sync/async `HolosolSolanaClient` (`10k gMA`) | `from holosol_solana import HolosolSolanaClient` |
+| **Go Clients** | [`go/`](./go/) | Zero-dep `net/http.RoundTripper` for `go-ethereum` & `solana-go` | `client := holosol.NewHTTPClient(holosol.Config{...})` |
+| **CLI Kit** | [`cli-kit/`](./cli-kit/) | `solana-cli`, `cast`, `forge`, `anvil`, `agave` | `eval "$(./cli-kit/holosol-env.sh claim solana <txSig>)"` |
+| **DeFi / MEV Bots** | [`defi-bots/`](./defi-bots/) | Jupiter, Meteora DLMM, Orca Whirlpool, FTL `lp-zap` | `import { createHolosolConnection } from "./defi-bots/src/index.mjs"` |
+| **LangChain / LangGraph** | [`langchain/`](./langchain/) | TS + Python `HolosolRpcTool`, `HolosolClaimTool`, `FtlFeedTool` | `import { createHolosolLangChainTools } from "./langchain/ts/src/index.mjs"` |
+| **Vercel AI SDK & OpenAI Agents** | [`ai-sdk/`](./ai-sdk/) | `holosolTools()` for `ai` + OpenAI Agents SDK | `import { holosolTools } from "./ai-sdk/src/index.ts"` |
+| **ElizaOS Plugin** | [`eliza-plugin-holosol/`](./eliza-plugin-holosol/) | ElizaOS agent plugin (`holosol` 14-chain RPC + FTL `lp-zap`) | `import { holosolPlugin } from "./eliza-plugin-holosol/src/index.mjs"` |
+| **Solana Agent Kit** | [`solana-agent-kit-holosol/`](./solana-agent-kit-holosol/) | SendAI Solana Agent Kit plugin (`10k gMA`, `/x402/claim`, FTL) | `import { holosolAgentKitPlugin } from "./solana-agent-kit-holosol/src/index.mjs"` |
+| **IDE MCP Configs** | [`ide-mcp-configs/`](./ide-mcp-configs/) | 1-click MCP (`https://holosol.xyz/mcp`) for Claude, Cursor, Windsurf, Cline, Zed, VS Code, OpenClaw | `./ide-mcp-configs/install-mcp.sh --list` |
+| **A2A + CrewAI / AutoGen** | [`a2a-crewai/`](./a2a-crewai/) | Python A2A Agent Card (`/.well-known/agent-card.json`) + CrewAI/AutoGen tools | `from holosol_a2a import HolosolA2AClient` |
+| **API Collections** | [`api-collections/`](./api-collections/) | Postman v2.1, Bruno, Insomnia, HTTPie for all 14 chains + `/x402/claim` + `/mcp` + FTL | Import from [`api-collections/`](./api-collections/) |
+
+## Public SDK Forks (Native x402 v2 SuperRPC Support)
+
+- **`@solana/web3.js` fork**: [staccDOTsol/solana-web3.js (`feat/holosol-x402-rpc`)](https://github.com/staccDOTsol/solana-web3.js/tree/feat/holosol-x402-rpc)
+- **`@solana/kit` fork**: [staccDOTsol/kit (`feat/holosol-x402-transport`)](https://github.com/staccDOTsol/kit/tree/feat/holosol-x402-transport)
+- **`viem` fork**: [staccDOTsol/viem (`feat/holosol-x402-transport`)](https://github.com/staccDOTsol/viem/tree/feat/holosol-x402-transport)
+- **`ethers.js` fork**: [staccDOTsol/ethers.js (`feat/holosol-x402-provider`)](https://github.com/staccDOTsol/ethers.js/tree/feat/holosol-x402-provider)
+
+## Core Infrastructure & Live Proof
+
+- **Holosol Core Gateway, Local Proxy & Multi-Language SDKs**: [staccDOTsol/holosol-iaas](https://github.com/staccDOTsol/holosol-iaas) (`sdks/holosol-proxy`, `sdks/js`, `sdks/python`, `sdks/rust`, `sdks/go`)
+- **FTL (37-DEX Solana LP Aggregator & Mainnet `lp-zap` Composer)**: [staccDOTsol/ftl](https://github.com/staccDOTsol/ftl) · Live at [https://ftl.holosol.xyz](https://ftl.holosol.xyz)
+- **Live Discovery**: [`/.well-known/x402.json`](https://holosol.xyz/.well-known/x402.json) · [`/mcp`](https://holosol.xyz/mcp) · [`/llms.txt`](https://holosol.xyz/llms.txt) · [`/openapi.json`](https://holosol.xyz/openapi.json)
+
+## License
+
+MIT. See [LICENSE](./LICENSE).

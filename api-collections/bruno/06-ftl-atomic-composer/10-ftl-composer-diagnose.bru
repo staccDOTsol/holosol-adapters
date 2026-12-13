@@ -1,0 +1,34 @@
+meta {
+  name: FTL Build & Diagnose Instruction (POST /api/composer/diagnose)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/diagnose
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "payer": "{{solanaPayer}}",
+    "programId": "native",
+    "instruction": "memo",
+    "args": {
+      "message": "holosol-ftl-diagnose"
+    },
+    "options": {
+      "simulate": true
+    }
+  }
+}
+
+docs {
+  Build, simulate, and return structured account/verdict diagnostics.
+}

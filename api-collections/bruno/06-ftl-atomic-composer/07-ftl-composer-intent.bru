@@ -1,0 +1,28 @@
+meta {
+  name: FTL Optimistic Intent Planner (POST /api/composer/intent)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{ftlBaseUrl}}/api/composer/intent
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "intent": "swap 0.01 SOL to {{usdcMint}}",
+    "payer": "{{solanaPayer}}",
+    "maxPlans": 3
+  }
+}
+
+docs {
+  Plan candidate unsigned v0 transactions from natural-language intent and rank them via live mainnet simulateTransaction.
+}

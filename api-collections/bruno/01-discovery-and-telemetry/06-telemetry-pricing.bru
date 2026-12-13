@@ -1,0 +1,19 @@
+meta {
+  name: Get Real-Time Dynamic Pricing
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/x402/pricing
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Fetch live break-even usdPerCredit rate, 3-tier bare-metal promotion progress, and per-method fees.
+}

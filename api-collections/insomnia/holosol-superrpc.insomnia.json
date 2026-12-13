@@ -1,0 +1,2445 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-13T00:00:00.000Z",
+  "__export_source": "holosol.api-collections:v2.0.0",
+  "resources": [
+    {
+      "_id": "wrk_holosol_superrpc",
+      "parentId": null,
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "Holosol SuperRPC & FTL Composer",
+      "description": "Complete API collection for Holosol SuperRPC (https://holosol.xyz: 14 chains, 100x+ auto-chunked limits, x402 v2 per-call payment, Zero-SDK /x402/claim -> /s/:token plain URLs, Official MCP xyz.holosol/superrpc, /api/funnel telemetry) and FTL (https://ftl.holosol.xyz: 37 Solana LP DEXs + mainnet lp-zap v4 Atomic Composer ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ).",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_holosol_base",
+      "parentId": "wrk_holosol_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "Base Environment",
+      "data": {
+        "baseUrl": "https://holosol.xyz",
+        "ftlBaseUrl": "https://ftl.holosol.xyz",
+        "sessionToken": "hs_replace_with_claimed_token",
+        "paymentSignature": "replace_with_base64_x402_v2_payment_signature",
+        "evmChain": "base",
+        "solanaTxSig": "5VERv8NMvzbJMEkV8xnrLkEaWRtSz9CosKDYjCJjBRnbJLgp8uirBgmQpjKhoR4tjF3ZpRzrFmBV6UjKdiSZkQUW",
+        "evmTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "solanaPayer": "EimgziyPcdpPeQArPdAf1FBLh8G4Mtw8payWdEaXn7cv",
+        "solanaProgramId": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+        "idlInstruction": "swap",
+        "lpZapProgramId": "ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ",
+        "usdcMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "solMint": "So11111111111111111111111111111111111111112",
+        "signedTxBase64": "replace_with_signed_base64_v0_transaction"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "baseUrl",
+          "ftlBaseUrl",
+          "sessionToken",
+          "paymentSignature",
+          "evmChain",
+          "solanaTxSig",
+          "evmTxHash",
+          "solanaPayer",
+          "solanaProgramId",
+          "idlInstruction",
+          "lpZapProgramId",
+          "usdcMint",
+          "solMint",
+          "signedTxBase64"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1797120000000,
+      "_type": "environment"
+    },
+    {
+      "_id": "env_holosol_prod",
+      "parentId": "env_holosol_base",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "Production (holosol.xyz + ftl.holosol.xyz)",
+      "data": {
+        "baseUrl": "https://holosol.xyz",
+        "ftlBaseUrl": "https://ftl.holosol.xyz",
+        "sessionToken": "hs_replace_with_claimed_token",
+        "paymentSignature": "replace_with_base64_x402_v2_payment_signature",
+        "evmChain": "base",
+        "solanaTxSig": "5VERv8NMvzbJMEkV8xnrLkEaWRtSz9CosKDYjCJjBRnbJLgp8uirBgmQpjKhoR4tjF3ZpRzrFmBV6UjKdiSZkQUW",
+        "evmTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "solanaPayer": "EimgziyPcdpPeQArPdAf1FBLh8G4Mtw8payWdEaXn7cv",
+        "solanaProgramId": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+        "idlInstruction": "swap",
+        "lpZapProgramId": "ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ",
+        "usdcMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "solMint": "So11111111111111111111111111111111111111112",
+        "signedTxBase64": "replace_with_signed_base64_v0_transaction"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "baseUrl",
+          "ftlBaseUrl",
+          "sessionToken",
+          "paymentSignature",
+          "evmChain",
+          "solanaTxSig",
+          "evmTxHash",
+          "solanaPayer",
+          "solanaProgramId",
+          "idlInstruction",
+          "lpZapProgramId",
+          "usdcMint",
+          "solMint",
+          "signedTxBase64"
+        ]
+      },
+      "color": "#14F195",
+      "isPrivate": false,
+      "metaSortKey": 1797120000001,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_01_discovery_and_telemetry",
+      "parentId": "wrk_holosol_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "01. Discovery & Telemetry",
+      "description": "Free HTTP 200 discovery manifests, dynamic pricing, fleet stats, and /api/funnel conversion telemetry.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -100000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_discovery_x402",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/.well-known/x402.json",
+      "name": "Get x402 v2 Manifest",
+      "description": "Fetch canonical x402 v2 manifest listing all 14 chains, facilitators, and Zero-SDK /x402/claim metadata.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99999,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_discovery_mcp",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/.well-known/mcp.json",
+      "name": "Get MCP Manifest",
+      "description": "Fetch Official MCP manifest for xyz.holosol/superrpc (streamable-http at /mcp).",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99998,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_discovery_agent_card",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/.well-known/agent-card.json",
+      "name": "Get A2A Agent Card",
+      "description": "Fetch A2A agent card advertising x402 v2 RPC and Zero-SDK session skills.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99997,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_discovery_openapi",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/openapi.json",
+      "name": "Get OpenAPI 3.1 Spec",
+      "description": "Fetch OpenAPI 3.1 schema covering all 14 chains, /x402/claim, /s/{token}, /mcp, and /api/funnel.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99996,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_discovery_llms",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/llms.txt",
+      "name": "Get llms.txt Guide",
+      "description": "Fetch concise agent-readable guide for Holosol SuperRPC and FTL.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "text/plain",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99995,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_telemetry_pricing",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/x402/pricing",
+      "name": "Get Real-Time Dynamic Pricing",
+      "description": "Fetch live break-even usdPerCredit rate, 3-tier bare-metal promotion progress, and per-method fees.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99994,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_telemetry_fleet_stats",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/api/fleet-stats",
+      "name": "Get Fleet Stats",
+      "description": "Fetch live Holosol fleet telemetry (active backend, slot tip, bare-metal nodes, burn vs revenue).",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99993,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_telemetry_funnel",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/api/funnel",
+      "name": "Get Conversion Funnel (/api/funnel)",
+      "description": "Fetch live x402 conversion funnel stages, structured drop-off reasons, rolling /hr PMF rates, and on-chain treasury settlement status.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99992,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_telemetry_health",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/health",
+      "name": "Get Gateway Health",
+      "description": "Check edge gateway health status.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99991,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_telemetry_snapshots",
+      "parentId": "fld_01_discovery_and_telemetry",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/snapshots/latest.json",
+      "name": "Get Latest 10G Snapshot Manifest",
+      "description": "Fetch latest compact Solana mainnet snapshot metadata served over bare-metal 10G.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -99990,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_02_zero_sdk_sessions",
+      "parentId": "wrk_holosol_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "02. Zero-SDK Plain URLs (/x402/claim & /s/:token)",
+      "description": "Deposit native gas or USDC/USDT/USDG on any of 14 chains, claim a universal session token via POST /x402/claim, and drop https://holosol.xyz/s/<token> or /s/<token>/evm/<chain> into unmodified web3.js, viem, ethers, solana-cli, cast, MetaMask, or Rabby.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -99000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_claim_schema",
+      "parentId": "fld_02_zero_sdk_sessions",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/x402/claim",
+      "name": "Get Claim Treasuries & Schema (GET /x402/claim)",
+      "description": "Fetch 14-chain treasury addresses, allowlisted stablecoins/native assets, and POST /x402/claim request schema.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -98999,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_claim_solana",
+      "parentId": "fld_02_zero_sdk_sessions",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/x402/claim",
+      "name": "Claim Solana Deposit (POST /x402/claim)",
+      "description": "Verify a confirmed Solana native SOL or USDC transfer to the Holosol treasury and mint universal plain URLs (/s/<token> + 13 EVM /s/<token>/evm/<chain> URLs). Replay-protected (HTTP 409 on duplicate).",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"chain\": \"solana\",\n  \"txSig\": \"{{ _.solanaTxSig }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -98998,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_claim_evm",
+      "parentId": "fld_02_zero_sdk_sessions",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/x402/claim",
+      "name": "Claim EVM Deposit / Top-Up (POST /x402/claim)",
+      "description": "Verify a confirmed EVM native gas or USDC/USDT/USDG/NOFLOWERS transfer on any of the 13 EVM chains. Omit topUpToken to mint a fresh session token, or include topUpToken to add credits to an existing hs_... session.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"chain\": \"{{ _.evmChain }}\",\n  \"txHash\": \"{{ _.evmTxHash }}\",\n  \"topUpToken\": \"{{ _.sessionToken }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -98997,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_session_solana_rpc",
+      "parentId": "fld_02_zero_sdk_sessions",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/s/{{ _.sessionToken }}",
+      "name": "Solana RPC via Plain Session URL (/s/:token)",
+      "description": "Execute standard Solana JSON-RPC through your plain Zero-SDK URL. Server automatically debits credits and returns X-Holosol-Credits-Remaining (HTTP 402 with top-up guidance when exhausted).",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -98996,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_session_evm_rpc",
+      "parentId": "fld_02_zero_sdk_sessions",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/s/{{ _.sessionToken }}/evm/{{ _.evmChain }}",
+      "name": "EVM RPC via Plain Session URL (/s/:token/evm/:chain)",
+      "description": "Execute standard EVM JSON-RPC on any of the 13 supported EVM chains (set evmChain to base, ethereum, arbitrum, optimism, polygon, avalanche, bnb, monad, sei, xlayer, hyperevm, elysium, or robinhood) using your universal session token.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -98995,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_03_solana_rpc_x402",
+      "parentId": "wrk_holosol_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "03. Solana Mainnet RPC (x402 v2 & 100x+ Limits)",
+      "description": "Solana Mainnet JSON-RPC (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp) at POST /rpc. Free probes (getVersion, getHealth), 5 free first-contact reads/10m, x402 v2 per-call payment (PAYMENT-REQUIRED -> PAYMENT-SIGNATURE), and 100x+ auto-chunked methods.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -98000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_solana_free_getversion",
+      "parentId": "fld_03_solana_rpc_x402",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/rpc",
+      "name": "Solana Free Probe (getVersion)",
+      "description": "Free 0-credit Solana probe returning HTTP 200.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getVersion\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -97999,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_solana_free_gethealth",
+      "parentId": "fld_03_solana_rpc_x402",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/rpc",
+      "name": "Solana Free Probe (getHealth)",
+      "description": "Free 0-credit Solana health probe returning HTTP 200.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getHealth\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -97998,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_solana_x402_challenge",
+      "parentId": "fld_03_solana_rpc_x402",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/rpc",
+      "name": "Solana x402 v2 Challenge (Force 402)",
+      "description": "Bypass the 5-call first-contact trial to immediately inspect HTTP 402 + base64 PAYMENT-REQUIRED header (PayAI, Kobaru, Ultravioleta, Dexter, Mogami, and Zero-SDK /x402/claim guidance).",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "X-Holosol-Force-402",
+          "value": "1",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -97997,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_solana_x402_paid",
+      "parentId": "fld_03_solana_rpc_x402",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/rpc",
+      "name": "Solana x402 v2 Paid Call (PAYMENT-SIGNATURE)",
+      "description": "Retry a paid Solana JSON-RPC call with base64 PAYMENT-SIGNATURE header after signing an x402 v2 quote. Returns HTTP 200 + PAYMENT-RESPONSE header.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSlot\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "value": "{{ _.paymentSignature }}",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -97996,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_solana_uncapped_gma",
+      "parentId": "fld_03_solana_rpc_x402",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/rpc",
+      "name": "Solana 100x Uncapped getMultipleAccounts",
+      "description": "Supports up to 10,000 pubkeys per request (100x standard 100-pubkey cap), automatically chunked and metered per chunk.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getMultipleAccounts\",\n  \"params\": [\n    [\n      \"{{ _.usdcMint }}\",\n      \"{{ _.solMint }}\",\n      \"{{ _.lpZapProgramId }}\"\n    ],\n    {\n      \"encoding\": \"base64\"\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "value": "{{ _.paymentSignature }}",
+          "disabled": true
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -97995,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_solana_uncapped_gsfa",
+      "parentId": "fld_03_solana_rpc_x402",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/rpc",
+      "name": "Solana 100x Uncapped getSignaturesForAddress",
+      "description": "Supports up to 10,000 signatures per call (10x standard 1,000 cap), auto-paginated across chunks.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"getSignaturesForAddress\",\n  \"params\": [\n    \"{{ _.lpZapProgramId }}\",\n    {\n      \"limit\": 1000\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "value": "{{ _.paymentSignature }}",
+          "disabled": true
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -97994,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_solana_uncapped_batch",
+      "parentId": "fld_03_solana_rpc_x402",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/rpc",
+      "name": "Solana 100x Uncapped JSON-RPC Batch (up to 500)",
+      "description": "Execute up to 500 JSON-RPC requests in a single HTTP batch call.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[\n  {\n    \"jsonrpc\": \"2.0\",\n    \"id\": 1,\n    \"method\": \"getHealth\"\n  },\n  {\n    \"jsonrpc\": \"2.0\",\n    \"id\": 2,\n    \"method\": \"getVersion\"\n  }\n]"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "value": "{{ _.paymentSignature }}",
+          "disabled": true
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -97993,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_04_evm_13_chains_rpc",
+      "parentId": "wrk_holosol_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "04. All 13 EVM Chains RPC (/evm/:chain)",
+      "description": "All 13 Holosol EVM chains (base, ethereum, arbitrum, optimism, polygon, avalanche, bnb, monad, sei, xlayer, hyperevm, elysium, robinhood) with free eth_chainId probes, 5 free reads/10m, x402 v2 payment, Zero-SDK /s/:token/evm/:chain URLs, and 500k auto-split eth_getLogs.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -97000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_evm_base_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/base",
+      "name": "Base (base / 0x2105) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Base (eip155:8453, expected chainId 0x2105). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/base.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96999,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_ethereum_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/ethereum",
+      "name": "Ethereum (ethereum / 0x1) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Ethereum (eip155:1, expected chainId 0x1). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/ethereum.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96998,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_arbitrum_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/arbitrum",
+      "name": "Arbitrum One (arbitrum / 0xa4b1) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Arbitrum One (eip155:42161, expected chainId 0xa4b1). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/arbitrum.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96997,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_optimism_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/optimism",
+      "name": "OP Mainnet (optimism / 0xa) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for OP Mainnet (eip155:10, expected chainId 0xa). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/optimism.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96996,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_polygon_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/polygon",
+      "name": "Polygon PoS (polygon / 0x89) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Polygon PoS (eip155:137, expected chainId 0x89). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/polygon.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96995,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_avalanche_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/avalanche",
+      "name": "Avalanche C-Chain (avalanche / 0xa86a) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Avalanche C-Chain (eip155:43114, expected chainId 0xa86a). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/avalanche.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96994,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_bnb_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/bnb",
+      "name": "BNB Chain (bnb / 0x38) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for BNB Chain (eip155:56, expected chainId 0x38). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/bnb.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96993,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_monad_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/monad",
+      "name": "Monad (monad / 0x8f) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Monad (eip155:143, expected chainId 0x8f). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/monad.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96992,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_sei_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/sei",
+      "name": "Sei EVM (sei / 0x531) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Sei EVM (eip155:1329, expected chainId 0x531). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/sei.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96991,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_xlayer_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/xlayer",
+      "name": "X Layer (xlayer / 0xc4) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for X Layer (eip155:196, expected chainId 0xc4). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/xlayer.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96990,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_hyperevm_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/hyperevm",
+      "name": "HyperEVM (hyperevm / 0x3e7) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for HyperEVM (eip155:999, expected chainId 0x3e7). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/hyperevm.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96989,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_elysium_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/elysium",
+      "name": "Elysium (elysium / 0x1863d) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Elysium (eip155:99901, expected chainId 0x1863d). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/elysium.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96988,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_robinhood_chainid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/robinhood",
+      "name": "Robinhood Chain (robinhood / 0x1237) eth_chainId",
+      "description": "Free 0-credit eth_chainId probe for Robinhood Chain (eip155:4663, expected chainId 0x1237). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/robinhood.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_chainId\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96987,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_x402_challenge",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/{{ _.evmChain }}",
+      "name": "EVM x402 v2 Challenge (Force 402)",
+      "description": "Force immediate HTTP 402 + base64 PAYMENT-REQUIRED challenge on any of the 13 EVM chains.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "X-Holosol-Force-402",
+          "value": "1",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96986,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_x402_paid",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/{{ _.evmChain }}",
+      "name": "EVM x402 v2 Paid Call (PAYMENT-SIGNATURE)",
+      "description": "Execute a paid EVM JSON-RPC request via x402 v2 PAYMENT-SIGNATURE header.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_blockNumber\",\n  \"params\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "value": "{{ _.paymentSignature }}",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96985,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_evm_uncapped_getlogs",
+      "parentId": "fld_04_evm_13_chains_rpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/evm/base",
+      "name": "EVM 100x Uncapped eth_getLogs (500k Range Auto-Split)",
+      "description": "Query up to 500,000 blocks in a single eth_getLogs request (50x standard 10k cap) across all 13 EVM chains. Auto-split and paid per chunk via x402 v2 or /s/:token/evm/:chain.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"eth_getLogs\",\n  \"params\": [\n    {\n      \"fromBlock\": \"0x186a000\",\n      \"toBlock\": \"0x18e4120\",\n      \"address\": \"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "value": "{{ _.paymentSignature }}",
+          "disabled": true
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -96984,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_05_mcp_superrpc",
+      "parentId": "wrk_holosol_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "05. Official MCP Server (/mcp · xyz.holosol/superrpc)",
+      "description": "Streamable HTTP MCP 2025-03-26 endpoint at https://holosol.xyz/mcp exposing 8 tools including holosol_claim_session, holosol_chains, holosol_quote, holosol_funnel, and holosol_rpc_call.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -96000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_mcp_get_manifest",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Discovery Metadata (GET /mcp)",
+      "description": "Fetch MCP streamable-http manifest metadata (HTTP 200).",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95999,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_initialize",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP initialize",
+      "description": "Initialize MCP session with Holosol SuperRPC server (protocolVersion 2025-03-26).",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {},\n    \"clientInfo\": {\n      \"name\": \"holosol-api-collections\",\n      \"version\": \"2.0.0\"\n    }\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95998,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_tools_list",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP tools/list",
+      "description": "List all available Holosol MCP tools and their JSON input schemas.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95997,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_call_chains",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Tool: holosol_chains",
+      "description": "List all 14 supported Solana + EVM chains with RPC/WSS/gRPC endpoints and uncapped methods.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_chains\",\n    \"arguments\": {}\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95996,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_call_quote",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Tool: holosol_quote",
+      "description": "Compute an exact live dynamic x402 v2 USD/USDC/SOL fee quote for any Solana or EVM method.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_quote\",\n    \"arguments\": {\n      \"method\": \"getMultipleAccounts\",\n      \"params\": [\n        [\n          \"{{ _.usdcMint }}\",\n          \"{{ _.solMint }}\"\n        ]\n      ]\n    }\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95995,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_call_funnel",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Tool: holosol_funnel",
+      "description": "Fetch live x402 conversion funnel stages, drop-off reasons, and rolling /hr PMF rates via MCP.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_funnel\",\n    \"arguments\": {}\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95994,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_call_rpc",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Tool: holosol_rpc_call",
+      "description": "Execute free probe methods directly across any of the 14 chains or return a live x402 v2 quote for paid methods.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_rpc_call\",\n    \"arguments\": {\n      \"chain\": \"base\",\n      \"method\": \"eth_chainId\",\n      \"params\": []\n    }\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95993,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_call_pricing",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Tool: holosol_pricing",
+      "description": "Fetch live break-even pricing snapshot and per-method credit multipliers.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_pricing\",\n    \"arguments\": {}\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95992,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_call_fleet_stats",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Tool: holosol_fleet_stats",
+      "description": "Fetch live fleet telemetry, bare-metal burn vs revenue, and promotion progress.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 8,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_fleet_stats\",\n    \"arguments\": {}\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95991,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_mcp_call_claim_session",
+      "parentId": "fld_05_mcp_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.baseUrl }}/mcp",
+      "name": "MCP Tool: holosol_claim_session",
+      "description": "Verify a confirmed on-chain deposit and mint universal Zero-SDK /s/<token> & /s/<token>/evm/<chain> URLs directly from an MCP client.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 9,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"holosol_claim_session\",\n    \"arguments\": {\n      \"chain\": \"solana\",\n      \"txSig\": \"{{ _.solanaTxSig }}\"\n    }\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -95990,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_06_ftl_atomic_composer",
+      "parentId": "wrk_holosol_superrpc",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "name": "06. FTL Atomic Composer (/api/composer/* & Firehose)",
+      "description": "FTL (https://ftl.holosol.xyz): 37 Solana LP DEXs streaming live on Holosol + mainnet lp-zap v4 Atomic Composer (ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ, 1 bp fee, 0 custody). Every builder returns unsigned v0 transactions.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -95000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_ftl_composer_health",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/health",
+      "name": "FTL Composer Health (GET /api/composer/health)",
+      "description": "Returns composer version (4.1.0), lp-zap v4 programId, feeBps (1), indexedPrograms (37), and recognizedPrograms map.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94999,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_idl",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/idl/{{ _.solanaProgramId }}",
+      "name": "FTL Fetch Program IDL (GET /api/composer/idl/:program)",
+      "description": "Fetch shipped or on-chain Anchor IDL for a Solana program (default: Orca Whirlpool).",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94998,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_idl_requirements",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/idl/{{ _.solanaProgramId }}/requirements/{{ _.idlInstruction }}",
+      "name": "FTL Instruction Account Requirements (GET /api/composer/idl/:program/requirements/:ix)",
+      "description": "Inspect auto-filled, PDA-derived, and caller-provided accounts plus args for a specific IDL instruction.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94997,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_recipes",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/recipes/{{ _.solanaProgramId }}",
+      "name": "FTL Program PDA Recipes (GET /api/composer/recipes/:program)",
+      "description": "Fetch derivable PDA seed recipes extracted from the program IDL.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94996,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_learn",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/learn/{{ _.solanaProgramId }}",
+      "name": "FTL Greedy On-Chain Researcher (POST /api/composer/learn/:program)",
+      "description": "Run parallel on-chain program research: IDL inflate, ProgramData inspection, recent mainnet tx sampling, constant accounts, CPI callees, and mints.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"limit\": 10\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94995,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_research",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/research",
+      "name": "FTL Greedy Research by Body (POST /api/composer/research)",
+      "description": "Body-parameterized alias of /api/composer/learn/:program.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"programId\": \"{{ _.solanaProgramId }}\",\n  \"limit\": 10\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94994,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_intent",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/intent",
+      "name": "FTL Optimistic Intent Planner (POST /api/composer/intent)",
+      "description": "Plan candidate unsigned v0 transactions from natural-language intent and rank them via live mainnet simulateTransaction.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"intent\": \"swap 0.01 SOL to {{ _.usdcMint }}\",\n  \"payer\": \"{{ _.solanaPayer }}\",\n  \"maxPlans\": 3\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94993,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_yolo",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/yolo",
+      "name": "FTL Multi-Attempt Build+Simulate Loop (POST /api/composer/yolo)",
+      "description": "Run multi-attempt build+simulate loop and return winning unsigned v0 transaction with fresh blockhash, builtAtMs, expiresAtMs, and simulation logs.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"intent\": \"swap 0.01 SOL to {{ _.usdcMint }}\",\n  \"payer\": \"{{ _.solanaPayer }}\",\n  \"maxPlans\": 3\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94992,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_tx_build",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/tx/build",
+      "name": "FTL Build Single Instruction (POST /api/composer/tx/build)",
+      "description": "Build and simulate an unsigned v0 transaction for a single native or IDL-backed Solana instruction.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"payer\": \"{{ _.solanaPayer }}\",\n  \"programId\": \"native\",\n  \"instruction\": \"memo\",\n  \"args\": {\n    \"message\": \"holosol-ftl-composer-v4\"\n  },\n  \"options\": {\n    \"simulate\": true,\n    \"computeUnitLimit\": 400000\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94991,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_diagnose",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/diagnose",
+      "name": "FTL Build & Diagnose Instruction (POST /api/composer/diagnose)",
+      "description": "Build, simulate, and return structured account/verdict diagnostics.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"payer\": \"{{ _.solanaPayer }}\",\n  \"programId\": \"native\",\n  \"instruction\": \"memo\",\n  \"args\": {\n    \"message\": \"holosol-ftl-diagnose\"\n  },\n  \"options\": {\n    \"simulate\": true\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94990,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_tx_batch",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/tx/batch",
+      "name": "FTL Atomic Batch Compose via lp-zap v4 (POST /api/composer/tx/batch)",
+      "description": "Wrap up to 8 instructions atomically through mainnet lp-zap v4 (ETZVHjJsKTN6xdByfuEmaNmxmYDzpp8LmiTzpNqX4AnQ, 1 bp fee). Self-composition of lp-zap is rejected with HTTP 400.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"payer\": \"{{ _.solanaPayer }}\",\n  \"instructions\": [\n    {\n      \"programId\": \"native\",\n      \"instruction\": \"memo\",\n      \"args\": {\n        \"message\": \"holosol-lp-zap-v4-step-1\"\n      }\n    }\n  ],\n  \"compose\": {},\n  \"options\": {\n    \"simulate\": true\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94989,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_composer_send",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/composer/send",
+      "name": "FTL Broadcast Signed Transaction (POST /api/composer/send)",
+      "description": "Submit a client-signed base64 v0 transaction with preflight checks enabled via Holosol RPC.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"transaction\": \"{{ _.signedTxBase64 }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94988,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_status",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/status",
+      "name": "FTL Firehose Status (GET /api/status)",
+      "description": "Fetch live lanes, Solana slot tip, and rolling hourly firehose event rates.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94987,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_venues_solana",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/venues/solana",
+      "name": "FTL 37 Indexed Solana LP Venues (GET /api/venues/solana)",
+      "description": "List all 37 indexed Solana LP DEX program IDs.",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94986,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_feed",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/feed",
+      "name": "FTL Live Solana LP Feed (GET /api/feed)",
+      "description": "Fetch recent live Solana LP events across all 37 indexed venues.",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "chain",
+          "value": "solana",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "20",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94985,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ftl_leaderboard",
+      "parentId": "fld_06_ftl_atomic_composer",
+      "modified": 1797120000000,
+      "created": 1797120000000,
+      "url": "{{ _.ftlBaseUrl }}/api/leaderboard/wallets",
+      "name": "FTL Solana LP Wallet Leaderboard (GET /api/leaderboard/wallets)",
+      "description": "Fetch active Solana LP wallets ranked by live activity.",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "chain",
+          "value": "solana",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json",
+          "disabled": false
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -94984,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    }
+  ]
+}

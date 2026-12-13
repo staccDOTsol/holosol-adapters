@@ -1,0 +1,29 @@
+meta {
+  name: Arbitrum One (arbitrum / 0xa4b1) eth_chainId
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/evm/arbitrum
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "eth_chainId",
+    "params": []
+  }
+}
+
+docs {
+  Free 0-credit eth_chainId probe for Arbitrum One (eip155:42161, expected chainId 0xa4b1). Uncapped: eth_getLogs(500k). Zero-SDK session URL: {{baseUrl}}/s/{{sessionToken}}/evm/arbitrum.
+}

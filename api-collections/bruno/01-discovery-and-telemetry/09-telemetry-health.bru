@@ -1,0 +1,19 @@
+meta {
+  name: Get Gateway Health
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+docs {
+  Check edge gateway health status.
+}

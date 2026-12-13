@@ -14,6 +14,12 @@ Drop-in Python `HolosolSolanaClient` and `AsyncHolosolSolanaClient` for [Holosol
 | Solana | `solana` (`sol`) | `https://holosol.xyz/rpc` | `https://holosol.xyz/s/<token>` |
 | EVM (13) | `ethereum` (`1`), `base` (`8453`), `arbitrum` (`42161`), `optimism` (`10`), `polygon` (`137`), `avalanche` (`43114`), `bnb` (`56`), `monad` (`143`), `sei` (`1329`), `xlayer` (`196`), `hyperevm` (`999`), `elysium` (`99901`), `robinhood` (`4663`) | `https://holosol.xyz/evm/<chain>` | `https://holosol.xyz/s/<token>/evm/<chain>` |
 
+## Install
+
+```bash
+pip install "git+https://github.com/staccDOTsol/holosol-adapters.git#subdirectory=solana-py"
+```
+
 ## Quickstart
 
 ### 1. Zero-SDK Plain URL (`/x402/claim` -> `/s/<token>`)
@@ -81,3 +87,8 @@ attach_to_solana_client(client, session_token="<token>", use_session_url=True)
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

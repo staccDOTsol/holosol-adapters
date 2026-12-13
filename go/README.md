@@ -8,6 +8,12 @@ Zero-dependency Go `net/http.RoundTripper` (`holosol.NewTransport()`) and client
 - **100x+ limits ready**: Buffers up to 16 MiB (configurable) for replay of 500-item JSON-RPC batches, 10k `getMultipleAccounts`, 10k `getSignaturesForAddress`, 5M-slot `getBlocks`, and 500k-block `eth_getLogs`.
 - **Concurrency and secret hygiene**: Safe for concurrent goroutines (`go test -race ./...`) and redacts `/s/<token>` in all error strings.
 
+## Install
+
+```bash
+go get github.com/staccDOTsol/holosol-adapters/go@main
+```
+
 ## Quickstart
 
 ### 1. Plug into `go-ethereum/ethclient` (all 13 EVM chains)
@@ -150,3 +156,8 @@ If a `/s/<token>` session runs out of credits later, configure `WithSessionRefre
 go test -v -race ./...
 go vet ./...
 ```
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

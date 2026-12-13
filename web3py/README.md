@@ -11,6 +11,12 @@ Drop-in Python `HolosolHTTPProvider` for `web3.py` targeting [Holosol SuperRPC](
 - **Free probes & dev trial**: `is_connected()` uses free 0-credit `eth_chainId` (`getVersion` on Solana); exposes `last_credits_remaining` (`X-Holosol-Credits-Remaining`) and `last_trial_remaining` (`X-Holosol-Trial-Remaining`).
 - **Secret-safe**: `repr()` and raised exceptions automatically redact `/s/<token>`, `hk_*`/`wst_*` session tokens, `Bearer` headers, and 64-hex / base58 keys.
 
+## Install
+
+```bash
+pip install "git+https://github.com/staccDOTsol/holosol-adapters.git#subdirectory=web3py"
+```
+
 ## Quick Start
 
 ### 1. Zero-SDK Plain-URL Session (No x402 Signer Needed)
@@ -101,3 +107,8 @@ python3 -m unittest discover -s tests -v
 ```
 
 Zero external packages are required to run the full test suite.
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

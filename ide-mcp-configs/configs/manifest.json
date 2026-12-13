@@ -17,10 +17,12 @@
       "manifest": "https://holosol.xyz/.well-known/x402.json"
     },
     "zeroSdkSession": {
-      "description": "Zero-SDK plain URL flow: POST /x402/claim to mint a session token, then point any client at /s/<token>/mcp or /s/<token>/rpc and /s/<token>/evm/<chain>.",
+      "description": "Zero-SDK plain URL flow: POST /x402/claim to mint a session token, then pass X-Holosol-Session on /mcp or point any RPC client at /s/<token> (Solana) and /s/<token>/evm/<chain> (13 EVM chains).",
       "claimEndpoint": "https://holosol.xyz/x402/claim",
-      "sessionUrlTemplate": "https://holosol.xyz/s/{token}/mcp",
-      "sessionHeader": "X-Holosol-Session"
+      "sessionMcpEndpoint": "https://holosol.xyz/mcp",
+      "sessionHeader": "X-Holosol-Session",
+      "solanaSessionRpcTemplate": "https://holosol.xyz/s/{token}",
+      "evmSessionRpcTemplate": "https://holosol.xyz/s/{token}/evm/{slug}"
     }
   },
   "deeplinks": {

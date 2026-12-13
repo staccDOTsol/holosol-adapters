@@ -10,6 +10,13 @@ Zero-dependency drop-in **Wagmi v2** and **viem v2** transport for [Holosol Supe
 - **x402 v2 Auto-Pay**: intercepts HTTP `402` + `PAYMENT-REQUIRED`, echoes `extensions.bazaar`, signs via a Wagmi/viem `WalletClient` (`EIP-3009 TransferWithAuthorization`) or custom async `signer`, retries with `PAYMENT-SIGNATURE`, decodes `PAYMENT-RESPONSE`, and caches reusable session tokens automatically.
 - **Zero runtime dependencies**: works in browsers, Node 20+, Bun, and Cloudflare Workers.
 
+## Install
+
+```bash
+git clone https://github.com/staccDOTsol/holosol-adapters.git
+npm install ./holosol-adapters/wagmi
+```
+
 ## Quickstart: Wagmi v2 (All 13 EVM Chains incl. Robinhood 4663)
 
 ```ts
@@ -116,3 +123,8 @@ const transport = holosolTransport({
 ```bash
 node --test test/*.test.mjs
 ```
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

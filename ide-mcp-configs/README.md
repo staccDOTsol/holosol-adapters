@@ -49,19 +49,24 @@ Holosol SuperRPC supports two payment paths across all 14 chains (Solana mainnet
 1. **x402 v2 (default, zero signup):** Point your IDE at `https://holosol.xyz/mcp`. Free discovery, pricing quotes, funnel telemetry, and probe calls (`getHealth`, `getVersion`, `eth_chainId`) return HTTP `200` immediately. Paid JSON-RPC calls return HTTP `402` with a base64 `PAYMENT-REQUIRED` header and settle via `PAYMENT-SIGNATURE`.
 2. **Zero-SDK Session URLs (`/x402/claim` -> `/s/<token>`):** Mint a prepaid session token via `POST https://holosol.xyz/x402/claim`, then pass it to `install-mcp.sh` with zero client-side x402 SDK required:
    ```bash
-   # Path mode (default): points MCP at https://holosol.xyz/s/<token>/mcp
+   # Header mode (default): keeps https://holosol.xyz/mcp and attaches X-Holosol-Session header
    ./install-mcp.sh --session-token "$HOLOSOL_SESSION_TOKEN" --detected
 
-   # Header mode: keeps https://holosol.xyz/mcp and attaches X-Holosol-Session header
-   ./install-mcp.sh --session-token "$HOLOSOL_SESSION_TOKEN" --session-mode header cursor vscode
+   # Optional path mode (for custom proxies supporting /s/<token>/mcp):
+   ./install-mcp.sh --session-token "$HOLOSOL_SESSION_TOKEN" --session-mode path cursor vscode
 
    # Print all 14 chain RPC URLs (both x402 v2 and /s/<token> plain URLs)
    ./install-mcp.sh --print-urls
    ```
 
 All 14 chains and both URL forms are cataloged in `configs/chains.json`:
-- **Solana:** `https://holosol.xyz/rpc` | Zero-SDK: `https://holosol.xyz/s/{token}/rpc` (10k `getMultipleAccounts`, 10k `getSignatureStatuses`, 10k `getSignaturesForAddress`, 5M `getBlocks`, 500-item batch)
+- **Solana:** `https://holosol.xyz/rpc` | Zero-SDK: `https://holosol.xyz/s/{token}` (10k `getMultipleAccounts`, 10k `getSignatureStatuses`, 10k `getSignaturesForAddress`, 5M `getBlocks`, 500-item batch)
 - **13 EVM Chains** (`base`, `ethereum`, `arbitrum`, `optimism`, `polygon`, `avalanche`, `bnb`, `monad`, `sei`, `xlayer`, `hyperevm`, `elysium`, `robinhood`): `https://holosol.xyz/evm/{slug}` | Zero-SDK: `https://holosol.xyz/s/{token}/evm/{slug}` (500k-block `eth_getLogs`)
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)
 
 ## MCP Tools Exposed by `https://holosol.xyz/mcp`
 

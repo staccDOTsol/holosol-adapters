@@ -11,6 +11,12 @@ Zero-dependency Python A2A Agent Card auto-discovery client plus drop-in CrewAI 
 - **100x+ Uncapped Methods & Live Cost Estimator**: Built-in helpers and credit/USD estimators for `getMultipleAccounts` (10k), `getSignatureStatuses` (10k), `getSignaturesForAddress` (10k), `getBlocks` (5M), `eth_getLogs` (500k across 13 EVM chains), and JSON-RPC batches (500 items).
 - **CrewAI + AutoGen Ready**: Uses native `crewai.tools.BaseTool` and `autogen_core.tools.FunctionTool` when installed, and degrades cleanly to zero-dependency shims when not installed.
 
+## Install
+
+```bash
+pip install "git+https://github.com/staccDOTsol/holosol-adapters.git#subdirectory=a2a-crewai"
+```
+
 ## Quickstart
 
 ### 1. A2A Agent Card Auto-Discovery + Zero-SDK `/x402/claim`
@@ -91,3 +97,8 @@ Optional live contract smoke test against `https://holosol.xyz`:
 ```bash
 HOLOSOL_LIVE_TESTS=1 python3 -m unittest discover -s tests -v
 ```
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

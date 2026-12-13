@@ -11,6 +11,13 @@ Drop-in Anchor TypeScript provider (`createHolosolAnchorProvider`) and `Anchor.t
 - **`Anchor.toml` Helper & CLI (`holosol-anchor`)**: Parse, inspect, and idempotently patch `[provider].cluster` and `[provider].wallet` without altering comments or `[programs.*]` sections.
 - **100x+ SuperRPC Limits**: Uncapped `getMultipleAccounts` (10,000 keys), `getSignatureStatuses` (10,000), `getSignaturesForAddress` (10,000), `getBlocks` (5M), JSON-RPC batches (500), and `eth_getLogs` (500k blocks across all 13 EVM chains).
 
+## Install
+
+```bash
+git clone https://github.com/staccDOTsol/holosol-adapters.git
+npm install ./holosol-adapters/anchor
+```
+
 ## Quick Start
 
 ### 1. Zero-SDK Plain URL in `Anchor.toml` (Works with Unmodified `anchor` CLI)
@@ -126,3 +133,8 @@ Requires Node.js >= 20 (zero `npm install` needed):
 ```bash
 node --test ./test/*.test.mjs
 ```
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

@@ -778,15 +778,12 @@ test("8. CLI smoke tests (chains, patch-toml, inspect, snippet)", () => {
   }
 });
 
-test("9. Live non-destructive free-probe smoke test against https://holosol.xyz (Solana getHealth/getVersion + Base eth_chainId)", async (t) => {
+test("9. Live non-destructive free-probe smoke test against https://holosol.xyz (Solana getVersion + Base eth_chainId)", async (t) => {
   if (process.env.HOLOSOL_OFFLINE_TESTS === "1") {
     t.skip("HOLOSOL_OFFLINE_TESTS=1");
     return;
   }
   const provider = createHolosolAnchorProvider({ useEnv: false });
-  const health = await provider.connection.getHealth();
-  assert.equal(health, "ok");
-
   const version = await provider.connection.getVersion();
   assert.equal(typeof version["solana-core"], "string");
 

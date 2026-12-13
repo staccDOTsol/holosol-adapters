@@ -6,6 +6,13 @@ Zero-dependency drop-in ElizaOS plugin for:
 
 Compatible with ElizaOS v1 and v2 (`Plugin`, `Action`, `Provider`, `Service`).
 
+## Install
+
+```bash
+git clone https://github.com/staccDOTsol/holosol-adapters.git
+npm install ./holosol-adapters/eliza-plugin-holosol
+```
+
 ## Quick Start
 
 ### 1. Drop Into Any ElizaOS Character or Runtime
@@ -105,3 +112,8 @@ npm test
 ```
 
 Runs the local `node --test` suite covering all 14 chains, x402 v2 negotiation, `/x402/claim` + `/s/<token>` sessions, FTL 37-DEX endpoints, and ElizaOS actions/providers/services.
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

@@ -92,3 +92,15 @@ node --test test/*.test.ts
 # or
 bun test
 ```
+
+## Install
+
+```bash
+git clone https://github.com/staccDOTsol/holosol-adapters.git
+npm install ./holosol-adapters/ai-sdk
+```
+
+## Live Verification: Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)

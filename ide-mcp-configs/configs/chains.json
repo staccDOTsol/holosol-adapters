@@ -4,9 +4,9 @@
   "x402Manifest": "https://holosol.xyz/.well-known/x402.json",
   "zeroSdkClaim": {
     "claimEndpoint": "https://holosol.xyz/x402/claim",
-    "sessionMcpTemplate": "https://holosol.xyz/s/{token}/mcp",
+    "sessionMcpEndpoint": "https://holosol.xyz/mcp",
     "sessionHeader": "X-Holosol-Session",
-    "solanaSessionRpcTemplate": "https://holosol.xyz/s/{token}/rpc",
+    "solanaSessionRpcTemplate": "https://holosol.xyz/s/{token}",
     "evmSessionRpcTemplate": "https://holosol.xyz/s/{token}/evm/{slug}"
   },
   "count": 14,
@@ -17,7 +17,7 @@
       "family": "solana",
       "caip2": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
       "rpcEndpoint": "https://holosol.xyz/rpc",
-      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}/rpc",
+      "zeroSdkRpcTemplate": "https://holosol.xyz/s/{token}",
       "wsEndpoint": "wss://rpc.holosol.xyz/ws",
       "grpcEndpoint": "https://grpc.holosol.xyz:443",
       "freeProbeMethod": "getVersion",

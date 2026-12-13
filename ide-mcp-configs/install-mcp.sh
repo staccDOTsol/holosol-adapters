@@ -12,7 +12,7 @@ DEFAULT_ENDPOINT="https://holosol.xyz/mcp"
 ENDPOINT="${HOLOSOL_MCP_ENDPOINT:-$DEFAULT_ENDPOINT}"
 SERVER_NAME="holosol-superrpc"
 SESSION_TOKEN="${HOLOSOL_SESSION_TOKEN:-}"
-SESSION_MODE="path"
+SESSION_MODE="header"
 WORKSPACE_DIR=""
 DRY_RUN=0
 UNINSTALL=0
@@ -49,7 +49,7 @@ Options:
   --workspace <dir>        Write workspace-scoped config (cursor, vscode)
   --endpoint <url>         Override MCP endpoint (default: https://holosol.xyz/mcp)
   --session-token <tok>    Zero-SDK session token from POST /x402/claim
-  --session-mode <mode>    path (default: /s/<token>/mcp) or header (X-Holosol-Session)
+  --session-mode <mode>    header (default: X-Holosol-Session on /mcp) or path (/s/<token>/mcp)
   --server-name <name>     MCP server key name (default: holosol-superrpc)
   --uninstall              Remove holosol-superrpc from selected client configs
   --dry-run                Show planned changes without modifying any files
@@ -278,7 +278,7 @@ with open(chains_path, "r", encoding="utf-8") as fh:
 tok_display = token if (token and reveal) else "{token}"
 print(f"Holosol SuperRPC ({data['registryId']}) - {data['count']} Chains")
 print(f"  MCP (x402 v2):      {data['mcpEndpoint']}")
-print(f"  MCP (Zero-SDK URL): {data['zeroSdkClaim']['sessionMcpTemplate'].replace('{token}', tok_display)}")
+print(f"  MCP (Zero-SDK Hdr): {data['zeroSdkClaim']['sessionMcpEndpoint']}  ({data['zeroSdkClaim']['sessionHeader']}: {tok_display})")
 print(f"  Zero-SDK Claim:     POST {data['zeroSdkClaim']['claimEndpoint']}")
 print(f"  x402 Manifest:      {data['x402Manifest']}")
 print("")

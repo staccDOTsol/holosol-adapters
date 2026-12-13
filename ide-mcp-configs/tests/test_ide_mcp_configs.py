@@ -109,7 +109,9 @@ class TestConfigFiles(unittest.TestCase):
         self.assertEqual(manifest["endpoint"], EXPECTED_ENDPOINT)
         self.assertEqual([c["id"] for c in manifest["clients"]], EXPECTED_CLIENTS)
         self.assertEqual(manifest["authModes"]["zeroSdkSession"]["claimEndpoint"], "https://holosol.xyz/x402/claim")
-        self.assertEqual(manifest["authModes"]["zeroSdkSession"]["sessionUrlTemplate"], "https://holosol.xyz/s/{token}/mcp")
+        self.assertEqual(manifest["authModes"]["zeroSdkSession"]["sessionMcpEndpoint"], "https://holosol.xyz/mcp")
+        self.assertEqual(manifest["authModes"]["zeroSdkSession"]["sessionHeader"], "X-Holosol-Session")
+        self.assertEqual(manifest["authModes"]["zeroSdkSession"]["solanaSessionRpcTemplate"], "https://holosol.xyz/s/{token}")
 
         # Validate Cursor base64 deeplink
         cursor_link = manifest["deeplinks"]["cursor"]
@@ -146,7 +148,7 @@ class TestConfigFiles(unittest.TestCase):
         for chain in chains_doc["chains"]:
             if chain["family"] == "solana":
                 self.assertEqual(chain["rpcEndpoint"], "https://holosol.xyz/rpc")
-                self.assertEqual(chain["zeroSdkRpcTemplate"], "https://holosol.xyz/s/{token}/rpc")
+                self.assertEqual(chain["zeroSdkRpcTemplate"], "https://holosol.xyz/s/{token}")
             else:
                 self.assertEqual(chain["rpcEndpoint"], f"https://holosol.xyz/evm/{chain['slug']}")
                 self.assertEqual(chain["zeroSdkRpcTemplate"], f"https://holosol.xyz/s/{{token}}/evm/{chain['slug']}")
@@ -311,17 +313,41 @@ class TestInstallerScript(unittest.TestCase):
 
     def test_zero_sdk_session_path_and_header_modes_plus_redaction(self):
         dummy_tok = "tok_synthetic_test_0000"
-        # Path mode (default): rewrites to /s/<token>/mcp across all 7 clients, sets 0600, redacts dry-run stdout
+        # Header mode (default): keeps https://holosol.xyz/mcp, sets X-Holosol-Session header, sets 0600, redacts dry-run stdout
         res_dry = run_installer(["--session-token", dummy_tok, "--dry-run", "cursor"], env=self.env)
         self.assertEqual(res_dry.returncode, 0, res_dry.stderr)
         self.assertNotIn(dummy_tok, res_dry.stdout)
-        self.assertIn("<redacted>", res_dry.stdout)
 
-        res_path = run_installer(["--session-token", dummy_tok, "--all", "--no-backup"], env=self.env)
+        res_hdr = run_installer(
+            ["--session-token", dummy_tok, "--all", "--no-backup"],
+            env=self.env,
+        )
+        self.assertEqual(res_hdr.returncode, 0, res_hdr.stderr)
+        self.assertNotIn(dummy_tok, res_hdr.stdout)
+
+        paths = self._expected_paths()
+        cd_args = json.loads(paths["claude-desktop"].read_text())["mcpServers"][EXPECTED_SERVER_KEY]["args"]
+        self.assertIn(EXPECTED_ENDPOINT, cd_args)
+        self.assertIn(f"X-Holosol-Session:{dummy_tok}", cd_args)
+        vs_entry = json.loads(paths["vscode"].read_text())["servers"][EXPECTED_SERVER_KEY]
+        self.assertEqual(vs_entry["url"], EXPECTED_ENDPOINT)
+        self.assertEqual(vs_entry["headers"]["X-Holosol-Session"], dummy_tok)
+        ws_entry = json.loads(paths["windsurf"].read_text())["mcpServers"][EXPECTED_SERVER_KEY]
+        self.assertEqual(ws_entry["serverUrl"], EXPECTED_ENDPOINT)
+        self.assertEqual(ws_entry["headers"]["X-Holosol-Session"], dummy_tok)
+        mode = stat.S_IMODE(paths["cursor"].stat().st_mode)
+        self.assertEqual(mode, 0o600, f"Expected 0600 permissions when token embedded, got {oct(mode)}")
+
+        # Explicit path mode: rewrites to /s/<token>/mcp and redacts dry-run stdout
+        res_dry_path = run_installer(["--session-token", dummy_tok, "--session-mode", "path", "--dry-run", "cursor"], env=self.env)
+        self.assertEqual(res_dry_path.returncode, 0, res_dry_path.stderr)
+        self.assertNotIn(dummy_tok, res_dry_path.stdout)
+        self.assertIn("<redacted>", res_dry_path.stdout)
+
+        res_path = run_installer(["--session-token", dummy_tok, "--session-mode", "path", "--all", "--no-backup"], env=self.env)
         self.assertEqual(res_path.returncode, 0, res_path.stderr)
         self.assertNotIn(dummy_tok, res_path.stdout)
 
-        paths = self._expected_paths()
         expected_zero_url = f"https://holosol.xyz/s/{dummy_tok}/mcp"
         self.assertEqual(
             json.loads(paths["cursor"].read_text())["mcpServers"][EXPECTED_SERVER_KEY]["url"],
@@ -335,31 +361,14 @@ class TestInstallerScript(unittest.TestCase):
             expected_zero_url,
             json.loads(paths["claude-desktop"].read_text())["mcpServers"][EXPECTED_SERVER_KEY]["args"],
         )
-        mode = stat.S_IMODE(paths["cursor"].stat().st_mode)
-        self.assertEqual(mode, 0o600, f"Expected 0600 permissions when token embedded, got {oct(mode)}")
-
-        # Header mode: keeps base URL and sets X-Holosol-Session header
-        res_hdr = run_installer(
-            ["--session-token", dummy_tok, "--session-mode", "header", "--no-backup", "claude-desktop", "vscode", "windsurf"],
-            env=self.env,
-        )
-        self.assertEqual(res_hdr.returncode, 0, res_hdr.stderr)
-        cd_args = json.loads(paths["claude-desktop"].read_text())["mcpServers"][EXPECTED_SERVER_KEY]["args"]
-        self.assertIn(EXPECTED_ENDPOINT, cd_args)
-        self.assertIn(f"X-Holosol-Session:{dummy_tok}", cd_args)
-        vs_entry = json.loads(paths["vscode"].read_text())["servers"][EXPECTED_SERVER_KEY]
-        self.assertEqual(vs_entry["url"], EXPECTED_ENDPOINT)
-        self.assertEqual(vs_entry["headers"]["X-Holosol-Session"], dummy_tok)
-        ws_entry = json.loads(paths["windsurf"].read_text())["mcpServers"][EXPECTED_SERVER_KEY]
-        self.assertEqual(ws_entry["serverUrl"], EXPECTED_ENDPOINT)
-        self.assertEqual(ws_entry["headers"]["X-Holosol-Session"], dummy_tok)
 
     def test_print_urls_lists_all_14_chains_and_keeps_token_redacted_by_default(self):
         dummy_tok = "tok_synthetic_print_9999"
         res = run_installer(["--session-token", dummy_tok, "--print-urls"], env=self.env)
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertNotIn(dummy_tok, res.stdout)
-        self.assertIn("https://holosol.xyz/s/{token}/rpc", res.stdout)
+        self.assertIn("https://holosol.xyz/s/{token}", res.stdout)
+        self.assertNotIn("https://holosol.xyz/s/{token}/rpc", res.stdout)
         for slug in EXPECTED_CHAINS:
             self.assertIn(slug, res.stdout)
 

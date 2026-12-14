@@ -566,7 +566,7 @@ def claim_zero_sdk_session(
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "holosol-web3py/0.2.0",
+        "User-Agent": "holosol-web3py/0.1.1",
     }
     transport = http_transport or default_urllib_transport
     resp = transport("POST", url, headers, body_bytes, timeout)
@@ -636,7 +636,7 @@ def claim_trial_key(
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "holosol-web3py/0.2.0",
+        "User-Agent": "holosol-web3py/0.1.1",
     }
     transport = http_transport or default_urllib_transport
     try:

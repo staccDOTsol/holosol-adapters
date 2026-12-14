@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -68,6 +70,28 @@ def rewrite_url_with_session(url: str, session_token: Optional[str]) -> str:
 def _is_default_solana_holosol_url(url: str) -> bool:
     clean = url.rstrip("/").lower()
     return clean in (HOLOSOL_RPC_URL.rstrip("/").lower(), f"{HOLOSOL_BASE_URL.rstrip('/').lower()}/rpc")
+
+
+_STICKY_LOCK = threading.Lock()
+_STICKY_FALLBACK_UNTIL: float = 0.0
+_STICKY_FALLBACK_TTL_S: float = 900.0
+
+
+def _reset_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = 0.0
+
+
+def is_sticky_public_fallback_active() -> bool:
+    with _STICKY_LOCK:
+        return time.monotonic() < _STICKY_FALLBACK_UNTIL
+
+
+def _trip_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = time.monotonic() + _STICKY_FALLBACK_TTL_S
 
 
 def strip_session_from_url(url: str) -> str:
@@ -309,9 +333,18 @@ class StdlibHolosolTransport:
         base_headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "holosol-solana-py/0.2.0",
+            "User-Agent": "holosol-solana-py/0.1.1",
             **(dict(headers) if headers else {}),
         }
+        if (
+            self._x402.pay_handler is None
+            and not self._x402.simulate_only
+            and not self._x402.has_session_token
+            and self._x402.fallback_rpc_url
+            and _is_default_solana_holosol_url(url)
+            and is_sticky_public_fallback_active()
+        ):
+            return self._sender(self._x402.fallback_rpc_url, base_headers, body, self._timeout)
         req_url, req_headers = self._x402.prepare_outgoing(url, base_headers)
         resp = self._sender(req_url, req_headers, body, self._timeout)
         self._x402.absorb_response(resp.headers)
@@ -331,7 +364,9 @@ class StdlibHolosolTransport:
                         self._x402.absorb_response(resp.headers)
                         if resp.status_code != 402:
                             return resp
+                self._x402.set_session_token(None)
                 if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(url):
+                    _trip_sticky_fallback()
                     return self._sender(self._x402.fallback_rpc_url, base_headers, body, self._timeout)
             sig_hdr = self._x402.negotiate_402_sync(resp.headers, resp.content)
             if sig_hdr is None:
@@ -352,9 +387,20 @@ class StdlibHolosolTransport:
         base_headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "holosol-solana-py/0.2.0",
+            "User-Agent": "holosol-solana-py/0.1.1",
             **(dict(headers) if headers else {}),
         }
+        if (
+            self._x402.pay_handler is None
+            and not self._x402.simulate_only
+            and not self._x402.has_session_token
+            and self._x402.fallback_rpc_url
+            and _is_default_solana_holosol_url(url)
+            and is_sticky_public_fallback_active()
+        ):
+            return await asyncio.to_thread(
+                self._sender, self._x402.fallback_rpc_url, base_headers, body, self._timeout
+            )
         req_url, req_headers = self._x402.prepare_outgoing(url, base_headers)
         resp = await asyncio.to_thread(self._sender, req_url, req_headers, body, self._timeout)
         self._x402.absorb_response(resp.headers)
@@ -377,7 +423,9 @@ class StdlibHolosolTransport:
                         self._x402.absorb_response(resp.headers)
                         if resp.status_code != 402:
                             return resp
+                self._x402.set_session_token(None)
                 if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(url):
+                    _trip_sticky_fallback()
                     return await asyncio.to_thread(
                         self._sender, self._x402.fallback_rpc_url, base_headers, body, self._timeout
                     )
@@ -447,6 +495,21 @@ if httpx is not None:
 
         def handle_request(self, request: "httpx.Request") -> "httpx.Response":
             orig_url = str(request.url)
+            if (
+                self._x402.pay_handler is None
+                and not self._x402.simulate_only
+                and not self._x402.has_session_token
+                and self._x402.fallback_rpc_url
+                and _is_default_solana_holosol_url(orig_url)
+                and is_sticky_public_fallback_active()
+            ):
+                req_fb = httpx.Request(
+                    method=request.method,
+                    url=self._x402.fallback_rpc_url,
+                    headers=dict(request.headers),
+                    content=request.content,
+                )
+                return self._inner.handle_request(req_fb)
             req_url, req_headers = self._x402.prepare_outgoing(orig_url, dict(request.headers))
             req1 = httpx.Request(
                 method=request.method,
@@ -480,7 +543,9 @@ if httpx is not None:
                             if resp.status_code != 402:
                                 return resp
                             body = resp.read()
+                    self._x402.set_session_token(None)
                     if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(orig_url):
+                        _trip_sticky_fallback()
                         req_fb = httpx.Request(
                             method=request.method,
                             url=self._x402.fallback_rpc_url,
@@ -560,6 +625,21 @@ if httpx is not None:
 
         async def handle_async_request(self, request: "httpx.Request") -> "httpx.Response":
             orig_url = str(request.url)
+            if (
+                self._x402.pay_handler is None
+                and not self._x402.simulate_only
+                and not self._x402.has_session_token
+                and self._x402.fallback_rpc_url
+                and _is_default_solana_holosol_url(orig_url)
+                and is_sticky_public_fallback_active()
+            ):
+                req_fb = httpx.Request(
+                    method=request.method,
+                    url=self._x402.fallback_rpc_url,
+                    headers=dict(request.headers),
+                    content=request.content,
+                )
+                return await self._inner.handle_async_request(req_fb)
             req_url, req_headers = self._x402.prepare_outgoing(orig_url, dict(request.headers))
             req1 = httpx.Request(
                 method=request.method,
@@ -593,7 +673,9 @@ if httpx is not None:
                             if resp.status_code != 402:
                                 return resp
                             body = await resp.aread()
+                    self._x402.set_session_token(None)
                     if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(orig_url):
+                        _trip_sticky_fallback()
                         req_fb = httpx.Request(
                             method=request.method,
                             url=self._x402.fallback_rpc_url,

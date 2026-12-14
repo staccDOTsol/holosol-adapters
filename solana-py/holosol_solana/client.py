@@ -480,7 +480,7 @@ class HolosolSolanaClient(_BaseHolosolSolanaClient):
             self._http = httpx.Client(
                 transport=self._httpx_transport,
                 timeout=self.timeout,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0", **self.extra_headers},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.1", **self.extra_headers},
             )
 
     @classmethod
@@ -949,7 +949,7 @@ class AsyncHolosolSolanaClient(_BaseHolosolSolanaClient):
             self._http = httpx.AsyncClient(
                 transport=self._httpx_transport,
                 timeout=self.timeout,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0", **self.extra_headers},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.1", **self.extra_headers},
             )
 
     @classmethod

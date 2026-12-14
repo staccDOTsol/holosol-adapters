@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import itertools
 import json
+import threading
+import time
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from .chains import (
@@ -40,6 +42,27 @@ from .x402 import (
 
 DEFAULT_MAX_LOG_BLOCK_RANGE = 500_000
 MAX_RPC_BATCH_SIZE = 500
+
+_STICKY_LOCK = threading.Lock()
+_STICKY_FALLBACK_UNTIL: float = 0.0
+_STICKY_FALLBACK_TTL_S: float = 900.0
+
+
+def _reset_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = 0.0
+
+
+def is_sticky_public_fallback_active() -> bool:
+    with _STICKY_LOCK:
+        return time.monotonic() < _STICKY_FALLBACK_UNTIL
+
+
+def _trip_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = time.monotonic() + _STICKY_FALLBACK_TTL_S
 
 _BLOCK_TAGS = frozenset({"latest", "safe", "finalized", "pending"})
 _RANGE_ERROR_CODES = frozenset({-32005, -32000, -32602})
@@ -364,7 +387,7 @@ class HolosolHTTPProvider(_Web3HTTPProvider):
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "holosol-web3py/0.2.0",
+            "User-Agent": "holosol-web3py/0.1.1",
         }
         headers.update(self._extra_headers)
         return headers
@@ -423,6 +446,16 @@ class HolosolHTTPProvider(_Web3HTTPProvider):
                 self.endpoint_uri = self.chain_spec.session_url(meta.session_token, base_url=self.base_url)
 
     def _send_http_with_x402(self, payload_bytes: bytes) -> HTTPResponse:
+        if (
+            self.pay_handler is None
+            and not self.simulate_only
+            and not self._session_token
+            and self._fallback_solana_rpc_url
+            and self.chain_spec is not None
+            and self.chain_spec.family == "solana"
+            and is_sticky_public_fallback_active()
+        ):
+            return self._post_raw(self._fallback_solana_rpc_url, self.get_request_headers(), payload_bytes)
         url = self._active_endpoint_uri()
         using_session_url = "/s/" in url
         headers = self.get_request_headers()
@@ -468,6 +501,8 @@ class HolosolHTTPProvider(_Web3HTTPProvider):
                 and self.chain_spec is not None
                 and self.chain_spec.family == "solana"
             ):
+                self._session_token = None
+                _trip_sticky_fallback()
                 return self._post_raw(self._fallback_solana_rpc_url, self.get_request_headers(), payload_bytes)
 
         required = parse_payment_required(resp.headers, resp.body)

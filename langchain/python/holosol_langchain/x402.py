@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -24,7 +25,28 @@ from .chains import (
     validate_session_token,
 )
 
-DEFAULT_USER_AGENT = "holosol-langchain-py/0.2.0"
+DEFAULT_USER_AGENT = "holosol-langchain-py/0.1.1"
+
+_STICKY_LOCK = threading.Lock()
+_STICKY_FALLBACK_UNTIL: float = 0.0
+_STICKY_FALLBACK_TTL_S: float = 900.0
+
+
+def _reset_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = 0.0
+
+
+def is_sticky_public_fallback_active() -> bool:
+    with _STICKY_LOCK:
+        return time.monotonic() < _STICKY_FALLBACK_UNTIL
+
+
+def _trip_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = time.monotonic() + _STICKY_FALLBACK_TTL_S
 
 
 @dataclass
@@ -323,6 +345,34 @@ def execute_holosol_rpc(
     if active_token and f"/s/{active_token}" not in endpoint:
         headers["X-Holosol-Session"] = active_token
 
+    if (
+        chain_spec.family == "solana"
+        and base == DEFAULT_HOLOSOL_BASE_URL
+        and not active_token
+        and not env_sol_rpc
+        and payment_signer is None
+        and fallback_solana_rpc_url
+        and is_sticky_public_fallback_active()
+    ):
+        fb_resp = http_transport("POST", fallback_solana_rpc_url, headers, rpc_body, timeout)
+        if 200 <= fb_resp.status < 300:
+            try:
+                parsed_fb = json.loads(fb_resp.body)
+            except Exception:
+                parsed_fb = {"raw": fb_resp.body}
+            return {
+                "ok": not parsed_fb.get("error"),
+                "status": fb_resp.status,
+                "chain": chain_spec.slug,
+                "endpoint": fallback_solana_rpc_url,
+                "authMode": "public-fallback",
+                "result": parsed_fb.get("result"),
+                "rpcError": parsed_fb.get("error"),
+                "creditsRemaining": None,
+                "sessionToken": None,
+                "paymentResponse": None,
+            }
+
     first = http_transport("POST", endpoint, headers, rpc_body, timeout)
     first_credits = _parse_optional_int(first.header("x-holosol-credits-remaining"))
     first_trial = _parse_optional_int(first.header("x-holosol-trial-remaining"))
@@ -414,6 +464,7 @@ def execute_holosol_rpc(
         if fallback_solana_rpc_url and chain_spec.family == "solana" and not active_token:
             fb_resp = http_transport("POST", fallback_solana_rpc_url, headers, rpc_body, timeout)
             if 200 <= fb_resp.status < 300:
+                _trip_sticky_fallback()
                 try:
                     parsed_fb = json.loads(fb_resp.body)
                 except Exception:

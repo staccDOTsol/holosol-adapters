@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "holosol-a2a-crewai"
-version = "0.2.0"
+version = "0.1.1"
 description = "Python A2A Agent Card auto-discovery client plus CrewAI and AutoGen tools for Holosol 14-chain SuperRPC (x402 v2 and Zero-SDK /x402/claim sessions)"
 readme = "README.md"
 requires-python = ">=3.10"

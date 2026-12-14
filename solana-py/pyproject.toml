@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "holosol-solana"
-version = "0.2.0"
+version = "0.1.1"
 description = "Drop-in Python HolosolSolanaClient & AsyncHolosolSolanaClient for solana-py and solders with 10k getMultipleAccounts, x402 v2 auto-pay, and Zero-SDK /x402/claim plain URLs across all 14 Holosol chains."
 readme = "README.md"
 requires-python = ">=3.9"

@@ -175,7 +175,7 @@ def claim_session(
             resp = client.post(
                 url,
                 json=body,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0"},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.1"},
             )
             status_code, content = resp.status_code, resp.content
     else:
@@ -218,7 +218,7 @@ async def async_claim_session(
             resp = await client.post(
                 url,
                 json=body,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0"},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.1"},
             )
             status_code, content = resp.status_code, resp.content
     else:
@@ -289,7 +289,7 @@ def claim_trial_key(
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "holosol-solana-py/0.2.0",
+        "User-Agent": "holosol-solana-py/0.1.1",
     }
     try:
         if transport is not None and httpx is not None:

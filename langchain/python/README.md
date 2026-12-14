@@ -1,4 +1,4 @@
-# holosol-langchain (v0.2.0)
+# holosol-langchain (v0.1.1)
 
 Zero-dependency LangChain and LangGraph tools for Holosol 14-chain SuperRPC, x402 v2 payment negotiation, Zero-SDK `/x402/claim` sessions, Holosol MCP, and FTL 37-DEX Solana LP firehose.
 

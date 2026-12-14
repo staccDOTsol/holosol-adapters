@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "holosol-web3py"
-version = "0.2.0"
+version = "0.1.1"
 description = "Drop-in web3.py HolosolHTTPProvider for Holosol SuperRPC (13 EVM chains, 500k eth_getLogs auto-chunk, x402 v2, Zero-SDK /x402/claim URLs, zero runtime deps)."
 readme = "README.md"
 requires-python = ">=3.9"

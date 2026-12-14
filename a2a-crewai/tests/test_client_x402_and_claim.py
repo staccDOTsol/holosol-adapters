@@ -339,7 +339,7 @@ class TestClientX402AndClaim(unittest.TestCase):
             resolve_solana_rpc_url,
         )
 
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.1.1")
         self.assertEqual(DEFAULT_SOLANA_RPC_URL, "https://rpc.holosol.xyz")
         self.assertEqual(FALLBACK_SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com")
         self.assertEqual(HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/api/trial-key")
@@ -376,9 +376,18 @@ class TestClientX402AndClaim(unittest.TestCase):
                 return HttpResponse(200, {}, b'{"jsonrpc":"2.0","id":1,"result":481270902}')
             return HttpResponse(402, {}, b'{"x402Version":2,"accepts":[]}')
 
+        from holosol_a2a import client as client_mod
+
+        client_mod._reset_sticky_fallback()
         c2 = HolosolA2AClient(http_transport=fb_transport)
         self.assertEqual(c2.rpc_call("solana", "getSlot", []).result, 481270902)
         self.assertEqual(seen_fb, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, FALLBACK_SOLANA_RPC_URL])
+        self.assertTrue(client_mod.is_sticky_public_fallback_active())
+        seen_fb.clear()
+        self.assertEqual(c2.rpc_call("solana", "getSlot", []).result, 481270902)
+        self.assertEqual(c2.rpc_call("solana", "getSlot", []).result, 481270902)
+        self.assertEqual(seen_fb, [FALLBACK_SOLANA_RPC_URL, FALLBACK_SOLANA_RPC_URL])
+        client_mod._reset_sticky_fallback()
 
 
 if __name__ == "__main__":

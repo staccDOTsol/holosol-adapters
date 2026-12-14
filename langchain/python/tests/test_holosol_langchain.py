@@ -423,7 +423,7 @@ class TestV020DefaultsAndTrialFallback(unittest.TestCase):
             resolve_solana_rpc_url,
         )
 
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.1.1")
         self.assertEqual(DEFAULT_SOLANA_RPC_URL, "https://rpc.holosol.xyz")
         self.assertEqual(FALLBACK_SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com")
         self.assertEqual(HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/api/trial-key")
@@ -464,12 +464,21 @@ class TestV020DefaultsAndTrialFallback(unittest.TestCase):
                 return HttpResponse(status=200, headers={}, body=json.dumps({"jsonrpc": "2.0", "id": 1, "result": 481270956}))
             return HttpResponse(status=402, headers={}, body=json.dumps({"error": "Payment required"}))
 
+        from holosol_langchain import x402 as x402_mod
+
+        x402_mod._reset_sticky_fallback()
         tr2, _ = make_mock_transport(fb_handler)
         r2 = execute_holosol_rpc("getSlot", http_transport=tr2)
         self.assertTrue(r2["ok"])
         self.assertEqual(r2["result"], 481270956)
         self.assertEqual(r2["authMode"], "public-fallback")
         self.assertEqual(seen_fb, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, FALLBACK_SOLANA_RPC_URL])
+        self.assertTrue(x402_mod.is_sticky_public_fallback_active())
+        seen_fb.clear()
+        self.assertEqual(execute_holosol_rpc("getSlot", http_transport=tr2)["result"], 481270956)
+        self.assertEqual(execute_holosol_rpc("getSlot", http_transport=tr2)["result"], 481270956)
+        self.assertEqual(seen_fb, [FALLBACK_SOLANA_RPC_URL, FALLBACK_SOLANA_RPC_URL])
+        x402_mod._reset_sticky_fallback()
 
 
 if __name__ == "__main__":

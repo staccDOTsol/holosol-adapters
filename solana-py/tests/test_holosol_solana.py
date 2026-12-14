@@ -746,7 +746,7 @@ class TestV020DefaultsAndTrialFallback(unittest.TestCase):
             resolve_solana_rpc_url,
         )
 
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.1.1")
         self.assertEqual(HOLOSOL_RPC_URL, "https://rpc.holosol.xyz")
         self.assertEqual(HOLOSOL_FALLBACK_SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com")
         self.assertEqual(HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/api/trial-key")
@@ -794,8 +794,18 @@ class TestV020DefaultsAndTrialFallback(unittest.TestCase):
             return httpx.Response(402, headers={HEADER_PAYMENT_REQUIRED: encode_base64_json(_sample_402_payload())}, json=_sample_402_payload())
 
         with HolosolSolanaClient(transport=httpx.MockTransport(fb_handler), parse_solders=False) as client:
+            from holosol_solana import transport as tr_mod
+
+            tr_mod._reset_sticky_fallback()
             self.assertEqual(client.get_slot().value, 481270666)
             self.assertEqual(seen_fb, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, HOLOSOL_FALLBACK_SOLANA_RPC_URL])
+            self.assertTrue(tr_mod.is_sticky_public_fallback_active())
+            # Call 2 and Call 3 go directly to public RPC with 0 requests to rpc.holosol.xyz or /api/trial-key
+            seen_fb.clear()
+            self.assertEqual(client.get_slot().value, 481270666)
+            self.assertEqual(client.get_slot().value, 481270666)
+            self.assertEqual(seen_fb, [HOLOSOL_FALLBACK_SOLANA_RPC_URL, HOLOSOL_FALLBACK_SOLANA_RPC_URL])
+            tr_mod._reset_sticky_fallback()
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -36,7 +37,28 @@ from .models import (
     ZeroSdkSpec,
 )
 
-USER_AGENT = "holosol-a2a-crewai/0.2.0 (+https://holosol.xyz)"
+USER_AGENT = "holosol-a2a-crewai/0.1.1 (+https://holosol.xyz)"
+
+_STICKY_LOCK = threading.Lock()
+_STICKY_FALLBACK_UNTIL: float = 0.0
+_STICKY_FALLBACK_TTL_S: float = 900.0
+
+
+def _reset_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = 0.0
+
+
+def is_sticky_public_fallback_active() -> bool:
+    with _STICKY_LOCK:
+        return time.monotonic() < _STICKY_FALLBACK_UNTIL
+
+
+def _trip_sticky_fallback() -> None:
+    global _STICKY_FALLBACK_UNTIL
+    with _STICKY_LOCK:
+        _STICKY_FALLBACK_UNTIL = time.monotonic() + _STICKY_FALLBACK_TTL_S
 
 
 @dataclass(frozen=True)
@@ -718,6 +740,25 @@ class HolosolA2AClient:
         if extra_headers:
             req_headers.update(extra_headers)
 
+        if (
+            self.payment_signer is None
+            and payment_signature is None
+            and not force_402
+            and not token
+            and self.fallback_solana_rpc_url
+            and chain.family == "solana"
+            and is_sticky_public_fallback_active()
+        ):
+            fb_resp = self._request("POST", self.fallback_solana_rpc_url, headers=extra_headers, json_body=payload)
+            return self._build_rpc_response(
+                fb_resp,
+                chain=chain,
+                method=method_label,
+                endpoint=self.fallback_solana_rpc_url,
+                auth_mode="public_fallback",
+                is_batch=is_batch,
+            )
+
         resp = self._request("POST", endpoint, headers=req_headers, json_body=payload)
 
         if resp.status_code == 402:
@@ -748,6 +789,8 @@ class HolosolA2AClient:
                                 is_batch=is_batch,
                             )
                 if self.fallback_solana_rpc_url and chain.family == "solana":
+                    self.session_token = None
+                    _trip_sticky_fallback()
                     fb_resp = self._request("POST", self.fallback_solana_rpc_url, headers=extra_headers, json_body=payload)
                     if 200 <= fb_resp.status_code < 300:
                         return self._build_rpc_response(

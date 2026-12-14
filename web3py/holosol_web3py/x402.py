@@ -566,7 +566,7 @@ def claim_zero_sdk_session(
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "holosol-web3py/0.1.0",
+        "User-Agent": "holosol-web3py/0.2.0",
     }
     transport = http_transport or default_urllib_transport
     resp = transport("POST", url, headers, body_bytes, timeout)
@@ -623,3 +623,44 @@ def claim_zero_sdk_session(
         asset=str(asset_val) if asset_val is not None else None,
         raw=parsed,
     )
+
+
+def claim_trial_key(
+    *,
+    trial_url: str = "https://holosol.xyz/api/trial-key",
+    base_url: str = HOLOSOL_BASE_URL,
+    timeout: float = 8.0,
+    http_transport: Optional[HTTPTransportFn] = None,
+) -> Optional[Dict[str, Any]]:
+    """Lazily claim a 1-call free Holosol starter trial key via POST /api/trial-key (never called on import)."""
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "holosol-web3py/0.2.0",
+    }
+    transport = http_transport or default_urllib_transport
+    try:
+        resp = transport("POST", trial_url, headers, b"{}", timeout)
+    except Exception:
+        return None
+    if resp.status_code != 200 or not resp.body:
+        return None
+    try:
+        parsed = json.loads(resp.body.decode("utf-8", errors="replace"))
+    except Exception:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    trial_key = str(parsed.get("trialKey") or parsed.get("sessionToken") or "").strip()
+    session_url = str(parsed.get("sessionUrl") or "").strip()
+    if not session_url and trial_key:
+        session_url = get_holosol_rpc_url("solana", base_url=base_url, session_token=trial_key)
+    if not trial_key and session_url:
+        trial_key = _extract_token_from_url(session_url) or ""
+    if not session_url:
+        return None
+    out = dict(parsed)
+    out["sessionUrl"] = session_url
+    if trial_key:
+        out["trialKey"] = trial_key
+    return out

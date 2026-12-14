@@ -3,11 +3,13 @@
 from .chains import (
     CHAIN_ALIASES,
     EVM_TREASURY,
+    HOLOSOL_AI_API_BASE,
     HOLOSOL_BASE_URL,
     HOLOSOL_CHAINS,
     HOLOSOL_CLAIM_PATH,
     HOLOSOL_DISCOVERY_URL,
     HOLOSOL_EVM_CHAINS,
+    HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     HOLOSOL_GRPC_URL,
     HOLOSOL_MAX_BATCH_SIZE,
     HOLOSOL_MAX_ETH_GET_LOGS_SPAN,
@@ -16,6 +18,7 @@ from .chains import (
     HOLOSOL_MAX_GET_SIGNATURES_FOR_ADDRESS,
     HOLOSOL_MAX_GET_SIGNATURE_STATUSES,
     HOLOSOL_RPC_URL,
+    HOLOSOL_TRIAL_KEY_URL,
     HOLOSOL_WS_URL,
     SOLANA_MAINNET_CAIP2,
     SOLANA_TREASURY,
@@ -26,9 +29,11 @@ from .chains import (
     WSOL_MINT,
     ChainSpec,
     build_all_session_urls,
+    get_holosol_api_key,
     get_rpc_url,
     get_session_url,
     resolve_chain,
+    resolve_solana_rpc_url,
 )
 from .claim import (
     ClaimedSession,
@@ -36,6 +41,7 @@ from .claim import (
     async_claim_session,
     build_claim_request_body,
     claim_session,
+    claim_trial_key,
     parse_claim_response,
 )
 from .client import (
@@ -77,7 +83,10 @@ from .x402 import (
     select_payment_rail,
 )
 
+__version__ = "0.2.0"
+
 __all__ = [
+    "__version__",
     "AsyncHolosolHttpxTransport",
     "AsyncHolosolSolanaClient",
     "CHAIN_ALIASES",
@@ -89,6 +98,7 @@ __all__ = [
     "HEADER_PAYMENT_REQUIRED",
     "HEADER_PAYMENT_RESPONSE",
     "HEADER_PAYMENT_SIGNATURE",
+    "HOLOSOL_AI_API_BASE",
     "HOLOSOL_BASE_URL",
     "HOLOSOL_CHAINS",
     "HOLOSOL_CLAIM_PATH",
@@ -96,6 +106,7 @@ __all__ = [
     "HOLOSOL_DISCOVERY_URL",
     "HOLOSOL_EVM_CHAINS",
     "HOLOSOL_FACILITATORS",
+    "HOLOSOL_FALLBACK_SOLANA_RPC_URL",
     "HOLOSOL_GRPC_URL",
     "HOLOSOL_MAX_BATCH_SIZE",
     "HOLOSOL_MAX_ETH_GET_LOGS_SPAN",
@@ -104,6 +115,7 @@ __all__ = [
     "HOLOSOL_MAX_GET_SIGNATURES_FOR_ADDRESS",
     "HOLOSOL_MAX_GET_SIGNATURE_STATUSES",
     "HOLOSOL_RPC_URL",
+    "HOLOSOL_TRIAL_KEY_URL",
     "HOLOSOL_WS_URL",
     "HolosolClaimClient",
     "HolosolHttpxTransport",
@@ -130,17 +142,20 @@ __all__ = [
     "build_claim_request_body",
     "build_payment_payload",
     "claim_session",
+    "claim_trial_key",
     "decode_base64_json",
     "detect_facilitator_id",
     "encode_base64_json",
     "extract_session_from_url",
     "extract_session_token",
+    "get_holosol_api_key",
     "get_rpc_url",
     "get_session_url",
     "parse_claim_response",
     "parse_payment_required",
     "redact_secrets",
     "resolve_chain",
+    "resolve_solana_rpc_url",
     "rewrite_url_with_session",
     "select_payment_rail",
     "strip_session_from_url",

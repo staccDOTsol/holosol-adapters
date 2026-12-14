@@ -11,7 +11,7 @@ Drop-in Python `HolosolSolanaClient` and `AsyncHolosolSolanaClient` for [Holosol
 
 | Family | Slugs / Aliases | Direct x402 URL | Zero-SDK Plain URL |
 | :--- | :--- | :--- | :--- |
-| Solana | `solana` (`sol`) | `https://holosol.xyz/rpc` | `https://holosol.xyz/s/<token>` |
+| Solana | `solana` (`sol`) | `https://rpc.holosol.xyz` | `https://holosol.xyz/s/<token>` |
 | EVM (13) | `ethereum` (`1`), `base` (`8453`), `arbitrum` (`42161`), `optimism` (`10`), `polygon` (`137`), `avalanche` (`43114`), `bnb` (`56`), `monad` (`143`), `sei` (`1329`), `xlayer` (`196`), `hyperevm` (`999`), `elysium` (`99901`), `robinhood` (`4663`) | `https://holosol.xyz/evm/<chain>` | `https://holosol.xyz/s/<token>/evm/<chain>` |
 
 ## Install
@@ -78,7 +78,7 @@ asyncio.run(main())
 from solana.rpc.api import Client
 from holosol_solana import attach_to_solana_client
 
-client = Client("https://holosol.xyz/rpc")
+client = Client("https://rpc.holosol.xyz")
 attach_to_solana_client(client, session_token="<token>", use_session_url=True)
 ```
 

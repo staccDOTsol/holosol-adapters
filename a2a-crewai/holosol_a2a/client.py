@@ -12,10 +12,13 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 from .catalog import (
     DEFAULT_BASE_URL,
+    FALLBACK_SOLANA_RPC_URL,
+    HOLOSOL_TRIAL_KEY_URL,
     default_chains,
     default_zero_sdk,
     estimate_batch_credits,
     estimate_rpc_credits,
+    get_holosol_api_key,
     parse_agent_card,
     resolve_chain,
 )
@@ -33,7 +36,7 @@ from .models import (
     ZeroSdkSpec,
 )
 
-USER_AGENT = "holosol-a2a-crewai/0.1.0 (+https://holosol.xyz)"
+USER_AGENT = "holosol-a2a-crewai/0.2.0 (+https://holosol.xyz)"
 
 
 @dataclass(frozen=True)
@@ -182,9 +185,13 @@ class HolosolA2AClient:
         timeout: float = 30.0,
         default_headers: Optional[Dict[str, str]] = None,
         http_transport: Optional[HttpTransport] = None,
+        auto_trial: bool = True,
+        trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+        fallback_solana_rpc_url: Optional[str] = FALLBACK_SOLANA_RPC_URL,
     ) -> None:
         self.base_url = base_url.rstrip("/")
-        self.session_token = session_token.strip() if session_token else None
+        env_tok = get_holosol_api_key() if session_token is None else session_token
+        self.session_token = env_tok.strip() if env_tok else None
         self.prefer_plain_session_url = prefer_plain_session_url
         self.payment_signer = payment_signer
         self.auto_cache_payment_session = auto_cache_payment_session
@@ -192,6 +199,10 @@ class HolosolA2AClient:
         self.timeout = timeout
         self.default_headers = dict(default_headers or {})
         self._transport: HttpTransport = http_transport or default_urllib_transport
+        self.auto_trial = bool(auto_trial)
+        self.trial_url = trial_url
+        self.fallback_solana_rpc_url = fallback_solana_rpc_url
+        self._trial_attempted = False
 
         self._agent_card: Optional[AgentCard] = None
         self._card_fetched_at: float = 0.0
@@ -203,6 +214,35 @@ class HolosolA2AClient:
     def _next_id(self) -> int:
         self._rpc_id += 1
         return self._rpc_id
+
+    def claim_trial_key(self, *, trial_url: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        """Lazily claim a 1-call free Holosol starter trial key via POST /api/trial-key (never called on import)."""
+        url = trial_url or self.trial_url
+        try:
+            resp = self._request("POST", url, json_body={})
+        except Exception:
+            return None
+        if resp.status_code != 200:
+            return None
+        try:
+            parsed = resp.json()
+        except Exception:
+            return None
+        if not isinstance(parsed, dict):
+            return None
+        trial_key = str(parsed.get("trialKey") or parsed.get("sessionToken") or "").strip()
+        session_url = str(parsed.get("sessionUrl") or "").strip()
+        if not session_url and trial_key:
+            session_url = f"{self.base_url}/s/{trial_key}"
+        if not trial_key and "/s/" in session_url:
+            trial_key = session_url.split("/s/", 1)[1].split("/", 1)[0].strip()
+        if not session_url:
+            return None
+        out = dict(parsed)
+        out["sessionUrl"] = session_url
+        if trial_key:
+            out["trialKey"] = trial_key
+        return out
 
     def _request(
         self,
@@ -681,6 +721,43 @@ class HolosolA2AClient:
         resp = self._request("POST", endpoint, headers=req_headers, json_body=payload)
 
         if resp.status_code == 402:
+            if (
+                self.payment_signer is None
+                and payment_signature is None
+                and not force_402
+            ):
+                if self.auto_trial and not self._trial_attempted:
+                    self._trial_attempted = True
+                    trial = self.claim_trial_key()
+                    if trial and trial.get("trialKey"):
+                        tok = str(trial["trialKey"])
+                        self.session_token = tok
+                        trial_endpoint = (
+                            f"{self.base_url}/s/{tok}"
+                            if chain.family == "solana"
+                            else f"{self.base_url}/s/{tok}/evm/{chain.slug}"
+                        )
+                        trial_resp = self._request("POST", trial_endpoint, headers=extra_headers, json_body=payload)
+                        if trial_resp.status_code != 402:
+                            return self._build_rpc_response(
+                                trial_resp,
+                                chain=chain,
+                                method=method_label,
+                                endpoint=trial_endpoint,
+                                auth_mode="trial_session_url",
+                                is_batch=is_batch,
+                            )
+                if self.fallback_solana_rpc_url and chain.family == "solana":
+                    fb_resp = self._request("POST", self.fallback_solana_rpc_url, headers=extra_headers, json_body=payload)
+                    if 200 <= fb_resp.status_code < 300:
+                        return self._build_rpc_response(
+                            fb_resp,
+                            chain=chain,
+                            method=method_label,
+                            endpoint=self.fallback_solana_rpc_url,
+                            auth_mode="public_fallback",
+                            is_batch=is_batch,
+                        )
             details = self._parse_402(resp, chain, method_label)
             if self.payment_signer is not None and payment_signature is None:
                 signed = self.payment_signer(

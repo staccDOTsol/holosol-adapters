@@ -13,6 +13,7 @@ from .chains import (
     HOLOSOL_BASE_URL,
     HOLOSOL_CLAIM_PATH,
     HOLOSOL_EVM_CHAINS,
+    HOLOSOL_TRIAL_KEY_URL,
     ChainSpec,
     build_all_session_urls,
     get_session_url,
@@ -174,7 +175,7 @@ def claim_session(
             resp = client.post(
                 url,
                 json=body,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.0"},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0"},
             )
             status_code, content = resp.status_code, resp.content
     else:
@@ -217,7 +218,7 @@ async def async_claim_session(
             resp = await client.post(
                 url,
                 json=body,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.0"},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0"},
             )
             status_code, content = resp.status_code, resp.content
     else:
@@ -275,3 +276,48 @@ class HolosolClaimClient:
             timeout=self.timeout,
             transport=self._async_transport,
         )
+
+
+def claim_trial_key(
+    *,
+    trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+    timeout: float = 8.0,
+    base_url: str = HOLOSOL_BASE_URL,
+    transport: Optional[Any] = None,
+) -> Optional[Dict[str, Any]]:
+    """Lazily claim a 1-call free Holosol starter trial key via POST /api/trial-key (never called on import)."""
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "holosol-solana-py/0.2.0",
+    }
+    try:
+        if transport is not None and httpx is not None:
+            with httpx.Client(transport=transport, timeout=timeout) as client:
+                resp = client.post(trial_url, json={}, headers=headers)
+                if resp.status_code != 200:
+                    return None
+                payload = resp.json()
+        else:
+            req = urllib.request.Request(trial_url, data=b"{}", headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if int(resp.status) != 200:
+                    return None
+                payload = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    trial_key = str(payload.get("trialKey") or payload.get("sessionToken") or "").strip()
+    session_url = str(payload.get("sessionUrl") or "").strip()
+    if not session_url and trial_key:
+        session_url = get_session_url(trial_key, "solana", base_url=base_url)
+    if not trial_key and session_url:
+        trial_key = _extract_token_from_url(session_url) or ""
+    if not session_url:
+        return None
+    out = dict(payload)
+    out["sessionUrl"] = session_url
+    if trial_key:
+        out["trialKey"] = trial_key
+    return out

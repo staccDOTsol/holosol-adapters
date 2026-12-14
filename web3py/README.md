@@ -85,7 +85,7 @@ except PaymentRequiredError as err:
 
 | Chain | Slug | Chain ID | Direct RPC URL | Zero-SDK Session URL |
 | :--- | :--- | :--- | :--- | :--- |
-| Solana Mainnet | `solana` | `solana:5eykt4...` | `https://holosol.xyz/rpc` | `https://holosol.xyz/s/<token>` |
+| Solana Mainnet | `solana` | `solana:5eykt4...` | `https://rpc.holosol.xyz` | `https://holosol.xyz/s/<token>` |
 | Ethereum | `ethereum` | `1` (`0x1`) | `https://holosol.xyz/evm/ethereum` | `https://holosol.xyz/s/<token>/evm/ethereum` |
 | Base | `base` | `8453` (`0x2105`) | `https://holosol.xyz/evm/base` | `https://holosol.xyz/s/<token>/evm/base` |
 | Arbitrum One | `arbitrum` | `42161` (`0xa4b1`) | `https://holosol.xyz/evm/arbitrum` | `https://holosol.xyz/s/<token>/evm/arbitrum` |

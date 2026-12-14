@@ -121,7 +121,7 @@ class TestChainRegistry(unittest.TestCase):
 
         sol = resolve_chain("solana")
         self.assertEqual(sol.family, "solana")
-        self.assertEqual(get_holosol_rpc_url("sol"), "https://holosol.xyz/rpc")
+        self.assertEqual(get_holosol_rpc_url("sol"), "https://rpc.holosol.xyz")
         self.assertEqual(
             get_holosol_rpc_url("solana", session_token="hk_demo123456"),
             "https://holosol.xyz/s/hk_demo123456",
@@ -666,6 +666,69 @@ class TestLoopbackStdlibHTTPIntegration(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=2.0)
+
+
+class TestV020DefaultsAndTrialFallback(unittest.TestCase):
+    def test_defaults_lazy_402_trial_and_zero_import_calls(self) -> None:
+        import importlib
+        import os
+        import urllib.request
+        from unittest import mock
+
+        from holosol_web3py import (
+            HOLOSOL_AI_API_BASE,
+            HOLOSOL_FALLBACK_SOLANA_RPC_URL,
+            HOLOSOL_SOLANA_RPC_URL,
+            HOLOSOL_TRIAL_KEY_URL,
+            __version__,
+            chains as chains_mod,
+            resolve_solana_rpc_url,
+        )
+
+        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(HOLOSOL_SOLANA_RPC_URL, "https://rpc.holosol.xyz")
+        self.assertEqual(HOLOSOL_FALLBACK_SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com")
+        self.assertEqual(HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/api/trial-key")
+        self.assertEqual(HOLOSOL_AI_API_BASE, "https://aichat.fyi/v1")
+
+        with mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("network call on import")):
+            importlib.reload(chains_mod)
+            with mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop("SOLANA_RPC_URL", None)
+                os.environ.pop("HOLOSOL_API_KEY", None)
+                self.assertEqual(resolve_solana_rpc_url(), "https://rpc.holosol.xyz")
+
+        with mock.patch.dict(os.environ, {"HOLOSOL_API_KEY": "hs_web3_key"}, clear=False):
+            os.environ.pop("SOLANA_RPC_URL", None)
+            self.assertEqual(resolve_solana_rpc_url(), "https://holosol.xyz/s/hs_web3_key")
+
+        seen: List[str] = []
+
+        def fake_transport(method: str, url: str, headers: Mapping[str, str], body: bytes, timeout: float) -> HTTPResponse:
+            seen.append(url)
+            if url == HOLOSOL_TRIAL_KEY_URL:
+                return HTTPResponse(200, {}, json.dumps({"ok": True, "trialKey": "hs_trial_w3", "sessionUrl": "https://holosol.xyz/s/hs_trial_w3"}).encode())
+            if url == "https://holosol.xyz/s/hs_trial_w3":
+                return HTTPResponse(200, {}, b'{"jsonrpc":"2.0","id":1,"result":481270777}')
+            return HTTPResponse(402, {HEADER_PAYMENT_REQUIRED: encode_base64_json(_sample_payment_required())}, b"{}")
+
+        prov = HolosolHTTPProvider("solana", http_transport=fake_transport)
+        self.assertEqual(prov.make_request("getSlot", [])["result"], 481270777)
+        self.assertEqual(seen, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/s/hs_trial_w3"])
+
+        seen_fb: List[str] = []
+
+        def fb_transport(method: str, url: str, headers: Mapping[str, str], body: bytes, timeout: float) -> HTTPResponse:
+            seen_fb.append(url)
+            if url == HOLOSOL_TRIAL_KEY_URL:
+                return HTTPResponse(503, {}, b"{}")
+            if url == HOLOSOL_FALLBACK_SOLANA_RPC_URL:
+                return HTTPResponse(200, {}, b'{"jsonrpc":"2.0","id":1,"result":481270888}')
+            return HTTPResponse(402, {HEADER_PAYMENT_REQUIRED: encode_base64_json(_sample_payment_required())}, b"{}")
+
+        prov2 = HolosolHTTPProvider("solana", http_transport=fb_transport)
+        self.assertEqual(prov2.make_request("getSlot", [])["result"], 481270888)
+        self.assertEqual(seen_fb, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, HOLOSOL_FALLBACK_SOLANA_RPC_URL])
 
 
 if __name__ == "__main__":

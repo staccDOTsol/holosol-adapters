@@ -10,7 +10,15 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Dict, Mapping, Optional, Union
 
-from .chains import HOLOSOL_BASE_URL, HOLOSOL_CLAIM_PATH
+from .chains import (
+    HOLOSOL_BASE_URL,
+    HOLOSOL_CLAIM_PATH,
+    HOLOSOL_FALLBACK_SOLANA_RPC_URL,
+    HOLOSOL_RPC_URL,
+    HOLOSOL_TRIAL_KEY_URL,
+    get_holosol_api_key,
+)
+from .claim import claim_trial_key
 from .x402 import (
     HEADER_HOLOSOL_SESSION,
     HEADER_PAYMENT_SIGNATURE,
@@ -37,7 +45,7 @@ QuoteCallback = Callable[[SelectedRail, Dict[str, Any]], None]
 
 
 def rewrite_url_with_session(url: str, session_token: Optional[str]) -> str:
-    """Rewrite /rpc or /evm/<chain> to /s/<token> or /s/<token>/evm/<chain>."""
+    """Rewrite rpc.holosol.xyz, /rpc, or /evm/<chain> to https://holosol.xyz/s/<token>."""
     if not session_token:
         return url
     parsed = urllib.parse.urlsplit(url)
@@ -45,13 +53,21 @@ def rewrite_url_with_session(url: str, session_token: Optional[str]) -> str:
     if path.startswith("/s/"):
         return url
     tok = session_token.strip()
+    netloc = parsed.netloc
     if path in ("", "/", "/rpc"):
+        if netloc.lower() == "rpc.holosol.xyz":
+            netloc = "holosol.xyz"
         new_path = f"/s/{tok}"
     elif path.startswith("/evm/"):
         new_path = f"/s/{tok}{path}"
     else:
         return url
-    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, new_path, parsed.query, parsed.fragment))
+    return urllib.parse.urlunsplit((parsed.scheme, netloc, new_path, parsed.query, parsed.fragment))
+
+
+def _is_default_solana_holosol_url(url: str) -> bool:
+    clean = url.rstrip("/").lower()
+    return clean in (HOLOSOL_RPC_URL.rstrip("/").lower(), f"{HOLOSOL_BASE_URL.rstrip('/').lower()}/rpc")
 
 
 def strip_session_from_url(url: str) -> str:
@@ -96,9 +112,13 @@ class _X402SessionState:
         simulate_only: bool = False,
         on_quote: Optional[QuoteCallback] = None,
         claim_base_url: str = HOLOSOL_BASE_URL,
+        auto_trial: bool = True,
+        trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+        fallback_rpc_url: Optional[str] = HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     ) -> None:
         self.pay_handler = pay_handler
-        self.session_token = session_token.strip() if isinstance(session_token, str) and session_token.strip() else None
+        env_key = get_holosol_api_key(session_token) if session_token is None else session_token
+        self.session_token = env_key.strip() if isinstance(env_key, str) and env_key.strip() else None
         self.use_session_url = use_session_url
         self.payment_network = payment_network
         self.asset = asset
@@ -106,6 +126,10 @@ class _X402SessionState:
         self.simulate_only = simulate_only
         self.on_quote = on_quote
         self.claim_base_url = claim_base_url.rstrip("/")
+        self.auto_trial = bool(auto_trial)
+        self.trial_url = trial_url
+        self.fallback_rpc_url = fallback_rpc_url
+        self._trial_attempted = False
         self.last_telemetry: Optional[HolosolTelemetry] = None
 
     @property
@@ -231,6 +255,9 @@ class StdlibHolosolTransport:
         timeout: float = 30.0,
         sender: Optional[Callable[[str, Dict[str, str], bytes, float], RawHttpResponse]] = None,
         claim_base_url: str = HOLOSOL_BASE_URL,
+        auto_trial: bool = True,
+        trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+        fallback_rpc_url: Optional[str] = HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     ) -> None:
         self._timeout = timeout
         self._sender = sender or self._urllib_send
@@ -244,6 +271,9 @@ class StdlibHolosolTransport:
             simulate_only=simulate_only,
             on_quote=on_quote,
             claim_base_url=claim_base_url,
+            auto_trial=auto_trial,
+            trial_url=trial_url,
+            fallback_rpc_url=fallback_rpc_url,
         )
 
     @staticmethod
@@ -279,13 +309,30 @@ class StdlibHolosolTransport:
         base_headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "holosol-solana-py/0.1.0",
+            "User-Agent": "holosol-solana-py/0.2.0",
             **(dict(headers) if headers else {}),
         }
         req_url, req_headers = self._x402.prepare_outgoing(url, base_headers)
         resp = self._sender(req_url, req_headers, body, self._timeout)
         self._x402.absorb_response(resp.headers)
         if resp.status_code == 402:
+            if self._x402.pay_handler is None and not self._x402.simulate_only:
+                if self._x402.auto_trial and not self._x402._trial_attempted:
+                    self._x402._trial_attempted = True
+                    trial = claim_trial_key(
+                        trial_url=self._x402.trial_url,
+                        timeout=min(self._timeout, 8.0),
+                        base_url=self._x402.claim_base_url,
+                    )
+                    if trial and trial.get("sessionUrl"):
+                        if trial.get("trialKey"):
+                            self._x402.set_session_token(str(trial["trialKey"]))
+                        resp = self._sender(str(trial["sessionUrl"]), base_headers, body, self._timeout)
+                        self._x402.absorb_response(resp.headers)
+                        if resp.status_code != 402:
+                            return resp
+                if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(url):
+                    return self._sender(self._x402.fallback_rpc_url, base_headers, body, self._timeout)
             sig_hdr = self._x402.negotiate_402_sync(resp.headers, resp.content)
             if sig_hdr is None:
                 return resp
@@ -305,13 +352,35 @@ class StdlibHolosolTransport:
         base_headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "holosol-solana-py/0.1.0",
+            "User-Agent": "holosol-solana-py/0.2.0",
             **(dict(headers) if headers else {}),
         }
         req_url, req_headers = self._x402.prepare_outgoing(url, base_headers)
         resp = await asyncio.to_thread(self._sender, req_url, req_headers, body, self._timeout)
         self._x402.absorb_response(resp.headers)
         if resp.status_code == 402:
+            if self._x402.pay_handler is None and not self._x402.simulate_only:
+                if self._x402.auto_trial and not self._x402._trial_attempted:
+                    self._x402._trial_attempted = True
+                    trial = await asyncio.to_thread(
+                        claim_trial_key,
+                        trial_url=self._x402.trial_url,
+                        timeout=min(self._timeout, 8.0),
+                        base_url=self._x402.claim_base_url,
+                    )
+                    if trial and trial.get("sessionUrl"):
+                        if trial.get("trialKey"):
+                            self._x402.set_session_token(str(trial["trialKey"]))
+                        resp = await asyncio.to_thread(
+                            self._sender, str(trial["sessionUrl"]), base_headers, body, self._timeout
+                        )
+                        self._x402.absorb_response(resp.headers)
+                        if resp.status_code != 402:
+                            return resp
+                if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(url):
+                    return await asyncio.to_thread(
+                        self._sender, self._x402.fallback_rpc_url, base_headers, body, self._timeout
+                    )
             sig_hdr = await self._x402.negotiate_402_async(resp.headers, resp.content)
             if sig_hdr is None:
                 return resp
@@ -345,6 +414,9 @@ if httpx is not None:
             simulate_only: bool = False,
             on_quote: Optional[QuoteCallback] = None,
             claim_base_url: str = HOLOSOL_BASE_URL,
+            auto_trial: bool = True,
+            trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+            fallback_rpc_url: Optional[str] = HOLOSOL_FALLBACK_SOLANA_RPC_URL,
         ) -> None:
             self._inner = inner or httpx.HTTPTransport()
             self._x402 = _X402SessionState(
@@ -357,6 +429,9 @@ if httpx is not None:
                 simulate_only=simulate_only,
                 on_quote=on_quote,
                 claim_base_url=claim_base_url,
+                auto_trial=auto_trial,
+                trial_url=trial_url,
+                fallback_rpc_url=fallback_rpc_url,
             )
 
         @property
@@ -383,6 +458,36 @@ if httpx is not None:
             self._x402.absorb_response(resp.headers)
             if resp.status_code == 402:
                 body = resp.read()
+                if self._x402.pay_handler is None and not self._x402.simulate_only:
+                    if self._x402.auto_trial and not self._x402._trial_attempted:
+                        self._x402._trial_attempted = True
+                        trial = claim_trial_key(
+                            trial_url=self._x402.trial_url,
+                            base_url=self._x402.claim_base_url,
+                            transport=self._inner if not isinstance(self._inner, httpx.HTTPTransport) else None,
+                        )
+                        if trial and trial.get("sessionUrl"):
+                            if trial.get("trialKey"):
+                                self._x402.set_session_token(str(trial["trialKey"]))
+                            req_trial = httpx.Request(
+                                method=request.method,
+                                url=str(trial["sessionUrl"]),
+                                headers=dict(request.headers),
+                                content=request.content,
+                            )
+                            resp = self._inner.handle_request(req_trial)
+                            self._x402.absorb_response(resp.headers)
+                            if resp.status_code != 402:
+                                return resp
+                            body = resp.read()
+                    if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(orig_url):
+                        req_fb = httpx.Request(
+                            method=request.method,
+                            url=self._x402.fallback_rpc_url,
+                            headers=dict(request.headers),
+                            content=request.content,
+                        )
+                        return self._inner.handle_request(req_fb)
                 sig_hdr = self._x402.negotiate_402_sync(resp.headers, body)
                 if sig_hdr is None:
                     return resp
@@ -422,6 +527,9 @@ if httpx is not None:
             simulate_only: bool = False,
             on_quote: Optional[QuoteCallback] = None,
             claim_base_url: str = HOLOSOL_BASE_URL,
+            auto_trial: bool = True,
+            trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+            fallback_rpc_url: Optional[str] = HOLOSOL_FALLBACK_SOLANA_RPC_URL,
         ) -> None:
             self._inner = inner or httpx.AsyncHTTPTransport()
             self._x402 = _X402SessionState(
@@ -434,6 +542,9 @@ if httpx is not None:
                 simulate_only=simulate_only,
                 on_quote=on_quote,
                 claim_base_url=claim_base_url,
+                auto_trial=auto_trial,
+                trial_url=trial_url,
+                fallback_rpc_url=fallback_rpc_url,
             )
 
         @property
@@ -460,6 +571,36 @@ if httpx is not None:
             self._x402.absorb_response(resp.headers)
             if resp.status_code == 402:
                 body = await resp.aread()
+                if self._x402.pay_handler is None and not self._x402.simulate_only:
+                    if self._x402.auto_trial and not self._x402._trial_attempted:
+                        self._x402._trial_attempted = True
+                        trial = await asyncio.to_thread(
+                            claim_trial_key,
+                            trial_url=self._x402.trial_url,
+                            base_url=self._x402.claim_base_url,
+                        )
+                        if trial and trial.get("sessionUrl"):
+                            if trial.get("trialKey"):
+                                self._x402.set_session_token(str(trial["trialKey"]))
+                            req_trial = httpx.Request(
+                                method=request.method,
+                                url=str(trial["sessionUrl"]),
+                                headers=dict(request.headers),
+                                content=request.content,
+                            )
+                            resp = await self._inner.handle_async_request(req_trial)
+                            self._x402.absorb_response(resp.headers)
+                            if resp.status_code != 402:
+                                return resp
+                            body = await resp.aread()
+                    if self._x402.fallback_rpc_url and _is_default_solana_holosol_url(orig_url):
+                        req_fb = httpx.Request(
+                            method=request.method,
+                            url=self._x402.fallback_rpc_url,
+                            headers=dict(request.headers),
+                            content=request.content,
+                        )
+                        return await self._inner.handle_async_request(req_fb)
                 sig_hdr = await self._x402.negotiate_402_async(resp.headers, body)
                 if sig_hdr is None:
                     return resp

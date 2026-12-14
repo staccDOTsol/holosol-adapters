@@ -405,5 +405,72 @@ class TestFtlFeedToolAndLangGraphNode(unittest.TestCase):
         self.assertEqual(len(toolkit.mcp_tools), 1)
 
 
+class TestV020DefaultsAndTrialFallback(unittest.TestCase):
+    def test_defaults_lazy_402_trial_and_mainnet_fallback(self) -> None:
+        import importlib
+        import urllib.request
+        from unittest import mock
+
+        from holosol_langchain import (
+            DEFAULT_AI_API_BASE,
+            DEFAULT_SOLANA_RPC_URL,
+            FALLBACK_SOLANA_RPC_URL,
+            HOLOSOL_TRIAL_KEY_URL,
+            __version__,
+            build_holosol_rpc_url,
+            chains as chains_mod,
+            execute_holosol_rpc,
+            resolve_solana_rpc_url,
+        )
+
+        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(DEFAULT_SOLANA_RPC_URL, "https://rpc.holosol.xyz")
+        self.assertEqual(FALLBACK_SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com")
+        self.assertEqual(HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/api/trial-key")
+        self.assertEqual(DEFAULT_AI_API_BASE, "https://aichat.fyi/v1")
+        self.assertEqual(build_holosol_rpc_url("solana"), "https://rpc.holosol.xyz")
+
+        with mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("network call on import")):
+            importlib.reload(chains_mod)
+            with mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop("SOLANA_RPC_URL", None)
+                os.environ.pop("HOLOSOL_API_KEY", None)
+                self.assertEqual(resolve_solana_rpc_url(), "https://rpc.holosol.xyz")
+
+        seen: List[str] = []
+
+        def trial_handler(_m: str, url: str, _h: Dict[str, str], _b: Optional[str]) -> HttpResponse:
+            seen.append(url)
+            if url == HOLOSOL_TRIAL_KEY_URL:
+                return HttpResponse(status=200, headers={}, body=json.dumps({"ok": True, "trialKey": "hs_trial_lg1", "sessionUrl": "https://holosol.xyz/s/hs_trial_lg1"}))
+            if url == "https://holosol.xyz/s/hs_trial_lg1":
+                return HttpResponse(status=200, headers={}, body=json.dumps({"jsonrpc": "2.0", "id": 1, "result": 481270955}))
+            return HttpResponse(status=402, headers={}, body=json.dumps({"error": "Payment required"}))
+
+        tr1, _ = make_mock_transport(trial_handler)
+        r1 = execute_holosol_rpc("getSlot", http_transport=tr1)
+        self.assertTrue(r1["ok"])
+        self.assertEqual(r1["result"], 481270955)
+        self.assertEqual(r1["authMode"], "trial-key")
+        self.assertEqual(seen, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/s/hs_trial_lg1"])
+
+        seen_fb: List[str] = []
+
+        def fb_handler(_m: str, url: str, _h: Dict[str, str], _b: Optional[str]) -> HttpResponse:
+            seen_fb.append(url)
+            if url == HOLOSOL_TRIAL_KEY_URL:
+                return HttpResponse(status=503, headers={}, body="{}")
+            if url == FALLBACK_SOLANA_RPC_URL:
+                return HttpResponse(status=200, headers={}, body=json.dumps({"jsonrpc": "2.0", "id": 1, "result": 481270956}))
+            return HttpResponse(status=402, headers={}, body=json.dumps({"error": "Payment required"}))
+
+        tr2, _ = make_mock_transport(fb_handler)
+        r2 = execute_holosol_rpc("getSlot", http_transport=tr2)
+        self.assertTrue(r2["ok"])
+        self.assertEqual(r2["result"], 481270956)
+        self.assertEqual(r2["authMode"], "public-fallback")
+        self.assertEqual(seen_fb, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, FALLBACK_SOLANA_RPC_URL])
+
+
 if __name__ == "__main__":
     unittest.main()

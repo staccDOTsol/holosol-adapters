@@ -8,16 +8,22 @@ from .autogen_tools import (
 )
 from .catalog import (
     CHAIN_ALIASES,
+    DEFAULT_AI_API_BASE,
     DEFAULT_BASE_URL,
+    DEFAULT_SOLANA_RPC_URL,
     EVM_TREASURY,
+    FALLBACK_SOLANA_RPC_URL,
+    HOLOSOL_TRIAL_KEY_URL,
     SOLANA_SOL_TREASURY,
     SOLANA_USDC_ATA,
     default_chains,
     default_zero_sdk,
     estimate_batch_credits,
     estimate_rpc_credits,
+    get_holosol_api_key,
     parse_agent_card,
     resolve_chain,
+    resolve_solana_rpc_url,
 )
 from .client import (
     HolosolA2AClient,
@@ -50,12 +56,19 @@ from .models import (
     ZeroSdkSpec,
 )
 
+__version__ = "0.2.0"
+
 __all__ = [
+    "__version__",
     "AUTOGEN_V04_AVAILABLE",
     "CREWAI_AVAILABLE",
     "CHAIN_ALIASES",
+    "DEFAULT_AI_API_BASE",
     "DEFAULT_BASE_URL",
+    "DEFAULT_SOLANA_RPC_URL",
     "EVM_TREASURY",
+    "FALLBACK_SOLANA_RPC_URL",
+    "HOLOSOL_TRIAL_KEY_URL",
     "SOLANA_SOL_TREASURY",
     "SOLANA_USDC_ATA",
     "AgentCard",
@@ -88,6 +101,8 @@ __all__ = [
     "estimate_rpc_credits",
     "get_autogen_tools",
     "get_crewai_tools",
+    "get_holosol_api_key",
     "parse_agent_card",
     "resolve_chain",
+    "resolve_solana_rpc_url",
 ]

@@ -1,21 +1,26 @@
 """holosol_web3py: Zero-dependency drop-in web3.py HTTPProvider for Holosol SuperRPC."""
 
 from .chains import (
+    HOLOSOL_AI_API_BASE,
     HOLOSOL_ALL_CHAINS,
     HOLOSOL_BASE_URL,
     HOLOSOL_EVM_CHAINS,
+    HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     HOLOSOL_SOLANA_RPC_URL,
+    HOLOSOL_TRIAL_KEY_URL,
     SOLANA_CHAIN,
     SOLANA_MAINNET_CAIP2,
     ChainSpec,
     all_chain_slugs,
     all_evm_chain_slugs,
     evm_chain_metadata,
+    get_holosol_api_key,
     get_holosol_evm_url,
     get_holosol_rpc_url,
     parse_holosol_endpoint,
     resolve_chain,
     resolve_evm_chain,
+    resolve_solana_rpc_url,
 )
 from .provider import (
     DEFAULT_MAX_LOG_BLOCK_RANGE,
@@ -52,6 +57,7 @@ from .x402 import (
     SelectedRail,
     build_payment_payload,
     build_solana_payment_payload,
+    claim_trial_key,
     claim_zero_sdk_session,
     decode_base64_json,
     default_urllib_transport,
@@ -64,7 +70,7 @@ from .x402 import (
     select_payment_rail,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -79,11 +85,14 @@ __all__ = [
     "HEADER_PAYMENT_RESPONSE",
     "HEADER_PAYMENT_SIGNATURE",
     "HEADER_TRIAL_REMAINING",
+    "HOLOSOL_AI_API_BASE",
     "HOLOSOL_ALL_CHAINS",
     "HOLOSOL_BASE_URL",
     "HOLOSOL_EVM_CHAINS",
     "HOLOSOL_FACILITATORS",
+    "HOLOSOL_FALLBACK_SOLANA_RPC_URL",
     "HOLOSOL_SOLANA_RPC_URL",
+    "HOLOSOL_TRIAL_KEY_URL",
     "HTTPResponse",
     "HolosolError",
     "HolosolHTTPProvider",
@@ -107,6 +116,7 @@ __all__ = [
     "all_evm_chain_slugs",
     "build_payment_payload",
     "build_solana_payment_payload",
+    "claim_trial_key",
     "claim_zero_sdk_session",
     "create_web3",
     "decode_base64_json",
@@ -115,6 +125,7 @@ __all__ = [
     "encode_base64_json",
     "evm_chain_metadata",
     "extract_session_token",
+    "get_holosol_api_key",
     "get_holosol_evm_url",
     "get_holosol_rpc_url",
     "has_web3",
@@ -124,5 +135,6 @@ __all__ = [
     "redact_secrets",
     "resolve_chain",
     "resolve_evm_chain",
+    "resolve_solana_rpc_url",
     "select_payment_rail",
 ]

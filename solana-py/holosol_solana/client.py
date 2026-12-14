@@ -6,18 +6,22 @@ import asyncio
 import base64
 import itertools
 import json
+import os
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Type, Union
 
 from .chains import (
     HOLOSOL_BASE_URL,
+    HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     HOLOSOL_MAX_BATCH_SIZE,
     HOLOSOL_MAX_GET_BLOCKS_SPAN,
     HOLOSOL_MAX_GET_MULTIPLE_ACCOUNTS,
     HOLOSOL_MAX_GET_SIGNATURES_FOR_ADDRESS,
     HOLOSOL_MAX_GET_SIGNATURE_STATUSES,
     HOLOSOL_RPC_URL,
+    HOLOSOL_TRIAL_KEY_URL,
     ChainSpec,
+    get_holosol_api_key,
     get_rpc_url,
     resolve_chain,
 )
@@ -264,10 +268,12 @@ class _BaseHolosolSolanaClient:
         self._id_counter = itertools.count(1)
 
         url_token = extract_session_from_url(endpoint) if endpoint else None
-        effective_token = session_token or url_token
-        resolved_base = (base_url or (_derive_base_url(endpoint) if endpoint else HOLOSOL_BASE_URL)).rstrip("/")
+        effective_token = session_token or url_token or (None if endpoint else get_holosol_api_key())
+        env_rpc = (os.environ.get("SOLANA_RPC_URL") or "").strip() if endpoint is None else ""
+        chosen_endpoint = endpoint or (env_rpc or None)
+        resolved_base = (base_url or (_derive_base_url(chosen_endpoint) if chosen_endpoint else HOLOSOL_BASE_URL)).rstrip("/")
         self.base_url = resolved_base
-        self._raw_endpoint = endpoint or get_rpc_url(
+        self._raw_endpoint = chosen_endpoint or get_rpc_url(
             "solana",
             base_url=resolved_base,
             session_token=effective_token if use_session_url else None,
@@ -408,6 +414,9 @@ class HolosolSolanaClient(_BaseHolosolSolanaClient):
         max_gss_per_request: int = HOLOSOL_MAX_GET_SIGNATURE_STATUSES,
         transport: Optional[Any] = None,
         use_stdlib: bool = False,
+        auto_trial: bool = True,
+        trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+        fallback_rpc_url: Optional[str] = HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     ) -> None:
         super().__init__(
             endpoint=endpoint,
@@ -442,6 +451,9 @@ class HolosolSolanaClient(_BaseHolosolSolanaClient):
                     on_quote=on_quote,
                     timeout=self.timeout,
                     claim_base_url=self.base_url,
+                    auto_trial=auto_trial,
+                    trial_url=trial_url,
+                    fallback_rpc_url=fallback_rpc_url,
                 )
             self._httpx_transport = None
             self._http = None
@@ -460,12 +472,15 @@ class HolosolSolanaClient(_BaseHolosolSolanaClient):
                     simulate_only=simulate_only,
                     on_quote=on_quote,
                     claim_base_url=self.base_url,
+                    auto_trial=auto_trial,
+                    trial_url=trial_url,
+                    fallback_rpc_url=fallback_rpc_url,
                 )
             self._stdlib_transport = None
             self._http = httpx.Client(
                 transport=self._httpx_transport,
                 timeout=self.timeout,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.0", **self.extra_headers},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0", **self.extra_headers},
             )
 
     @classmethod
@@ -868,6 +883,9 @@ class AsyncHolosolSolanaClient(_BaseHolosolSolanaClient):
         max_gss_per_request: int = HOLOSOL_MAX_GET_SIGNATURE_STATUSES,
         transport: Optional[Any] = None,
         use_stdlib: bool = False,
+        auto_trial: bool = True,
+        trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+        fallback_rpc_url: Optional[str] = HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     ) -> None:
         super().__init__(
             endpoint=endpoint,
@@ -902,6 +920,9 @@ class AsyncHolosolSolanaClient(_BaseHolosolSolanaClient):
                     on_quote=on_quote,
                     timeout=self.timeout,
                     claim_base_url=self.base_url,
+                    auto_trial=auto_trial,
+                    trial_url=trial_url,
+                    fallback_rpc_url=fallback_rpc_url,
                 )
             self._httpx_transport = None
             self._http = None
@@ -920,12 +941,15 @@ class AsyncHolosolSolanaClient(_BaseHolosolSolanaClient):
                     simulate_only=simulate_only,
                     on_quote=on_quote,
                     claim_base_url=self.base_url,
+                    auto_trial=auto_trial,
+                    trial_url=trial_url,
+                    fallback_rpc_url=fallback_rpc_url,
                 )
             self._stdlib_transport = None
             self._http = httpx.AsyncClient(
                 transport=self._httpx_transport,
                 timeout=self.timeout,
-                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.1.0", **self.extra_headers},
+                headers={"Accept": "application/json", "User-Agent": "holosol-solana-py/0.2.0", **self.extra_headers},
             )
 
     @classmethod

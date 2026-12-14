@@ -8,7 +8,10 @@ from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Seque
 
 from .chains import (
     HOLOSOL_BASE_URL,
+    HOLOSOL_FALLBACK_SOLANA_RPC_URL,
+    HOLOSOL_TRIAL_KEY_URL,
     ChainSpec,
+    get_holosol_api_key,
     get_holosol_evm_url,
     get_holosol_rpc_url,
     parse_holosol_endpoint,
@@ -25,6 +28,7 @@ from .x402 import (
     HTTPTransportFn,
     PaymentRequiredError,
     SelectedRail,
+    claim_trial_key,
     claim_zero_sdk_session,
     default_urllib_transport,
     encode_base64_json,
@@ -213,13 +217,21 @@ class HolosolHTTPProvider(_Web3HTTPProvider):
         request_kwargs: Optional[Dict[str, Any]] = None,
         session: Optional[Any] = None,
         http_transport: Optional[HTTPTransportFn] = None,
+        auto_trial: bool = True,
+        trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+        fallback_solana_rpc_url: Optional[str] = HOLOSOL_FALLBACK_SOLANA_RPC_URL,
     ) -> None:
         if max_log_block_range < 1:
             raise ValueError("max_log_block_range must be >= 1")
 
         self.base_url = base_url.rstrip("/")
         self.chain_spec: Optional[ChainSpec] = None
-        self._session_token: Optional[str] = session_token.strip() if session_token else None
+        env_tok = get_holosol_api_key() if session_token is None else session_token
+        self._session_token: Optional[str] = env_tok.strip() if env_tok else None
+        self._auto_trial = bool(auto_trial)
+        self._trial_url = trial_url
+        self._fallback_solana_rpc_url = fallback_solana_rpc_url
+        self._trial_attempted = False
         self._use_session_url = bool(use_session_url)
         self._direct_endpoint_uri: str
 
@@ -352,7 +364,7 @@ class HolosolHTTPProvider(_Web3HTTPProvider):
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "holosol-web3py/0.1.0",
+            "User-Agent": "holosol-web3py/0.2.0",
         }
         headers.update(self._extra_headers)
         return headers
@@ -427,6 +439,36 @@ class HolosolHTTPProvider(_Web3HTTPProvider):
             self._session_token = None
             if self.chain_spec is not None:
                 self.endpoint_uri = self._direct_endpoint_uri
+
+        if self.pay_handler is None and not self.simulate_only:
+            if self._auto_trial and not self._trial_attempted:
+                self._trial_attempted = True
+                trial = claim_trial_key(
+                    trial_url=self._trial_url,
+                    base_url=self.base_url,
+                    timeout=min(self.timeout, 8.0),
+                    http_transport=self._http_transport,
+                )
+                if trial and trial.get("trialKey"):
+                    tok = str(trial["trialKey"])
+                    self._session_token = tok
+                    retry_target = (
+                        self.chain_spec.session_url(tok, base_url=self.base_url)
+                        if self.chain_spec is not None
+                        else str(trial["sessionUrl"])
+                    )
+                    if self._use_session_url and self.chain_spec is not None:
+                        self.endpoint_uri = retry_target
+                    trial_resp = self._post_raw(retry_target, self.get_request_headers(), payload_bytes)
+                    self._absorb_meta(trial_resp.headers)
+                    if trial_resp.status_code != 402:
+                        return trial_resp
+            if (
+                self._fallback_solana_rpc_url
+                and self.chain_spec is not None
+                and self.chain_spec.family == "solana"
+            ):
+                return self._post_raw(self._fallback_solana_rpc_url, self.get_request_headers(), payload_bytes)
 
         required = parse_payment_required(resp.headers, resp.body)
         selected = select_payment_rail(

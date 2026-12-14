@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -12,15 +13,18 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 from .chains import (
     DEFAULT_HOLOSOL_BASE_URL,
+    FALLBACK_SOLANA_RPC_URL,
     HOLOSOL_TREASURY,
+    HOLOSOL_TRIAL_KEY_URL,
     build_all_session_urls,
     build_holosol_rpc_url,
+    get_holosol_api_key,
     normalize_base_url,
     resolve_holosol_chain,
     validate_session_token,
 )
 
-DEFAULT_USER_AGENT = "holosol-langchain-py/0.1.0"
+DEFAULT_USER_AGENT = "holosol-langchain-py/0.2.0"
 
 
 @dataclass
@@ -218,6 +222,47 @@ def _parse_payment_response(resp: HttpResponse) -> Optional[Union[Dict[str, Any]
         return raw
 
 
+def claim_trial_key(
+    *,
+    trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+    base_url: str = DEFAULT_HOLOSOL_BASE_URL,
+    http_transport: HttpTransport = default_http_transport,
+    timeout: float = 8.0,
+    user_agent: str = DEFAULT_USER_AGENT,
+) -> Optional[Dict[str, Any]]:
+    """Lazily claim a 1-call free Holosol starter trial key via POST /api/trial-key (never called on import)."""
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": user_agent,
+    }
+    try:
+        resp = http_transport("POST", trial_url, headers, "{}", timeout)
+    except Exception:
+        return None
+    if resp.status != 200 or not resp.body:
+        return None
+    try:
+        parsed = json.loads(resp.body)
+    except Exception:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    trial_key = str(parsed.get("trialKey") or parsed.get("sessionToken") or "").strip()
+    session_url = str(parsed.get("sessionUrl") or "").strip()
+    if not session_url and trial_key:
+        session_url = build_holosol_rpc_url("solana", base_url=base_url, session_token=trial_key)
+    if not trial_key and "/s/" in session_url:
+        trial_key = session_url.split("/s/", 1)[1].split("/", 1)[0].strip()
+    if not session_url:
+        return None
+    out = dict(parsed)
+    out["sessionUrl"] = session_url
+    if trial_key:
+        out["trialKey"] = trial_key
+    return out
+
+
 def execute_holosol_rpc(
     method: str,
     params: Optional[List[Any]] = None,
@@ -235,13 +280,29 @@ def execute_holosol_rpc(
     rpc_id: Union[int, str] = 1,
     user_agent: str = DEFAULT_USER_AGENT,
     extra_headers: Optional[Dict[str, str]] = None,
+    auto_trial: bool = True,
+    trial_url: str = HOLOSOL_TRIAL_KEY_URL,
+    fallback_solana_rpc_url: Optional[str] = FALLBACK_SOLANA_RPC_URL,
 ) -> Dict[str, Any]:
     chain_spec = resolve_holosol_chain(chain)
     base = normalize_base_url(base_url)
-    active_token = session_token or (session_store.get_token() if session_store else None)
-    endpoint = build_holosol_rpc_url(
-        chain_spec.slug, base_url=base, session_token=active_token
+    active_token = (
+        session_token
+        or (session_store.get_token() if session_store else None)
+        or get_holosol_api_key()
     )
+    env_sol_rpc = (os.environ.get("SOLANA_RPC_URL") or "").strip()
+    if (
+        chain_spec.family == "solana"
+        and base == DEFAULT_HOLOSOL_BASE_URL
+        and not active_token
+        and env_sol_rpc
+    ):
+        endpoint = env_sol_rpc
+    else:
+        endpoint = build_holosol_rpc_url(
+            chain_spec.slug, base_url=base, session_token=active_token
+        )
 
     rpc_body = json.dumps(
         {
@@ -313,6 +374,62 @@ def execute_holosol_rpc(
                 "sessionToken": retry_session or active_token,
                 "paymentResponse": _parse_payment_response(retry),
             }
+
+        if auto_trial and not active_token:
+            trial = claim_trial_key(
+                trial_url=trial_url,
+                base_url=base,
+                http_transport=http_transport,
+                timeout=min(timeout, 8.0),
+                user_agent=user_agent,
+            )
+            if trial and trial.get("trialKey"):
+                tok = str(trial["trialKey"])
+                if session_store:
+                    session_store.set_token(tok)
+                trial_endpoint = build_holosol_rpc_url(
+                    chain_spec.slug, base_url=base, session_token=tok
+                )
+                trial_resp = http_transport("POST", trial_endpoint, headers, rpc_body, timeout)
+                if 200 <= trial_resp.status < 300:
+                    try:
+                        parsed_trial = json.loads(trial_resp.body)
+                    except Exception:
+                        parsed_trial = {"raw": trial_resp.body}
+                    return {
+                        "ok": not parsed_trial.get("error"),
+                        "status": trial_resp.status,
+                        "chain": chain_spec.slug,
+                        "endpoint": trial_endpoint,
+                        "authMode": "trial-key",
+                        "result": parsed_trial.get("result"),
+                        "rpcError": parsed_trial.get("error"),
+                        "creditsRemaining": _parse_optional_int(
+                            trial_resp.header("x-holosol-credits-remaining")
+                        ),
+                        "sessionToken": tok,
+                        "paymentResponse": _parse_payment_response(trial_resp),
+                    }
+
+        if fallback_solana_rpc_url and chain_spec.family == "solana" and not active_token:
+            fb_resp = http_transport("POST", fallback_solana_rpc_url, headers, rpc_body, timeout)
+            if 200 <= fb_resp.status < 300:
+                try:
+                    parsed_fb = json.loads(fb_resp.body)
+                except Exception:
+                    parsed_fb = {"raw": fb_resp.body}
+                return {
+                    "ok": not parsed_fb.get("error"),
+                    "status": fb_resp.status,
+                    "chain": chain_spec.slug,
+                    "endpoint": fallback_solana_rpc_url,
+                    "authMode": "public-fallback",
+                    "result": parsed_fb.get("result"),
+                    "rpcError": parsed_fb.get("error"),
+                    "creditsRemaining": None,
+                    "sessionToken": None,
+                    "paymentResponse": None,
+                }
 
         return {
             "ok": False,

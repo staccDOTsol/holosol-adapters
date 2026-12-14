@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 from .models import (
@@ -15,9 +16,42 @@ from .models import (
 )
 
 DEFAULT_BASE_URL = "https://holosol.xyz"
+DEFAULT_SOLANA_RPC_URL = "https://rpc.holosol.xyz"
+FALLBACK_SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
+HOLOSOL_TRIAL_KEY_URL = "https://holosol.xyz/api/trial-key"
+DEFAULT_AI_API_BASE = "https://aichat.fyi/v1"
 SOLANA_SOL_TREASURY = "EimgziyPcdpPeQArPdAf1FBLh8G4Mtw8payWdEaXn7cv"
 SOLANA_USDC_ATA = "GpbdS3gc7c78u9GdYehUiSnTQEoF52wsdXrpXTWa2dXK"
 EVM_TREASURY = "0x8A193833B5a78dB53E70e3a4a4f9bbb5975F3FC1"
+
+
+def get_holosol_api_key(explicit: Optional[str] = None) -> Optional[str]:
+    """Read explicit or HOLOSOL_API_KEY env token (strips optional Bearer prefix)."""
+    raw = explicit if explicit is not None else os.environ.get("HOLOSOL_API_KEY")
+    if not raw:
+        return None
+    cleaned = str(raw).strip()
+    if cleaned.lower().startswith("bearer "):
+        cleaned = cleaned[7:].strip()
+    return cleaned or None
+
+
+def resolve_solana_rpc_url(
+    explicit: Optional[str] = None,
+    *,
+    api_key: Optional[str] = None,
+    base_url: str = DEFAULT_BASE_URL,
+) -> str:
+    """Resolve Solana RPC without network calls: explicit > SOLANA_RPC_URL > HOLOSOL_API_KEY (/s/<key>) > https://rpc.holosol.xyz."""
+    if explicit and str(explicit).strip():
+        return str(explicit).strip()
+    env_rpc = (os.environ.get("SOLANA_RPC_URL") or "").strip()
+    if env_rpc:
+        return env_rpc
+    key = get_holosol_api_key(api_key)
+    if key:
+        return f"{base_url.rstrip('/')}/s/{key}"
+    return DEFAULT_SOLANA_RPC_URL if base_url.rstrip("/") == DEFAULT_BASE_URL else f"{base_url.rstrip('/')}/rpc"
 
 
 def default_chains(base_url: str = DEFAULT_BASE_URL) -> List[ChainSpec]:
@@ -29,7 +63,7 @@ def default_chains(base_url: str = DEFAULT_BASE_URL) -> List[ChainSpec]:
             name="Solana Mainnet",
             family="solana",
             caip2="solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-            rpc_endpoint=f"{base}/rpc",
+            rpc_endpoint=DEFAULT_SOLANA_RPC_URL if base == DEFAULT_BASE_URL else f"{base}/rpc",
             bare_metal_endpoint="https://rpc.holosol.xyz",
             ws_endpoint="wss://rpc.holosol.xyz/ws",
             grpc_endpoint="https://grpc.holosol.xyz:443",

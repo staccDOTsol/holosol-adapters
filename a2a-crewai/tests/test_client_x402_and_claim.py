@@ -323,6 +323,63 @@ class TestClientX402AndClaim(unittest.TestCase):
             client.rpc_call("solana", "badMethod", [])
         self.assertEqual(ctx.exception.code, -32601)
 
+    def test_v020_defaults_lazy_402_trial_and_mainnet_fallback(self) -> None:
+        import importlib
+        import os
+        import urllib.request
+        from unittest import mock
+
+        from holosol_a2a import (
+            DEFAULT_AI_API_BASE,
+            DEFAULT_SOLANA_RPC_URL,
+            FALLBACK_SOLANA_RPC_URL,
+            HOLOSOL_TRIAL_KEY_URL,
+            __version__,
+            catalog as catalog_mod,
+            resolve_solana_rpc_url,
+        )
+
+        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(DEFAULT_SOLANA_RPC_URL, "https://rpc.holosol.xyz")
+        self.assertEqual(FALLBACK_SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com")
+        self.assertEqual(HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/api/trial-key")
+        self.assertEqual(DEFAULT_AI_API_BASE, "https://aichat.fyi/v1")
+
+        with mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("network call on import")):
+            importlib.reload(catalog_mod)
+            with mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop("SOLANA_RPC_URL", None)
+                os.environ.pop("HOLOSOL_API_KEY", None)
+                self.assertEqual(resolve_solana_rpc_url(), "https://rpc.holosol.xyz")
+
+        seen: List[str] = []
+
+        def trial_transport(method: str, url: str, headers: Dict[str, str], body: Optional[bytes], timeout: float) -> HttpResponse:
+            seen.append(url)
+            if url == HOLOSOL_TRIAL_KEY_URL:
+                return HttpResponse(200, {}, json.dumps({"ok": True, "trialKey": "hs_trial_a2a", "sessionUrl": "https://holosol.xyz/s/hs_trial_a2a"}).encode())
+            if url == "https://holosol.xyz/s/hs_trial_a2a":
+                return HttpResponse(200, {}, b'{"jsonrpc":"2.0","id":1,"result":481270901}')
+            return HttpResponse(402, {}, b'{"x402Version":2,"accepts":[]}')
+
+        c1 = HolosolA2AClient(http_transport=trial_transport)
+        self.assertEqual(c1.rpc_call("solana", "getSlot", []).result, 481270901)
+        self.assertEqual(seen, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/s/hs_trial_a2a"])
+
+        seen_fb: List[str] = []
+
+        def fb_transport(method: str, url: str, headers: Dict[str, str], body: Optional[bytes], timeout: float) -> HttpResponse:
+            seen_fb.append(url)
+            if url == HOLOSOL_TRIAL_KEY_URL:
+                return HttpResponse(503, {}, b"{}")
+            if url == FALLBACK_SOLANA_RPC_URL:
+                return HttpResponse(200, {}, b'{"jsonrpc":"2.0","id":1,"result":481270902}')
+            return HttpResponse(402, {}, b'{"x402Version":2,"accepts":[]}')
+
+        c2 = HolosolA2AClient(http_transport=fb_transport)
+        self.assertEqual(c2.rpc_call("solana", "getSlot", []).result, 481270902)
+        self.assertEqual(seen_fb, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, FALLBACK_SOLANA_RPC_URL])
+
 
 if __name__ == "__main__":
     unittest.main()

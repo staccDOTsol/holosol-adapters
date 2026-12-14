@@ -7,17 +7,23 @@ from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from .base import HolosolToolBase, create_holosol_tool_node
 from .chains import (
+    DEFAULT_AI_API_BASE,
     DEFAULT_FTL_BASE_URL,
     DEFAULT_HOLOSOL_BASE_URL,
     DEFAULT_HOLOSOL_MCP_URL,
+    DEFAULT_SOLANA_RPC_URL,
+    FALLBACK_SOLANA_RPC_URL,
     HOLOSOL_CHAINS,
     HOLOSOL_CHAIN_SLUGS,
     HOLOSOL_TREASURY,
+    HOLOSOL_TRIAL_KEY_URL,
     HolosolChainSpec,
     build_all_session_urls,
     build_holosol_rpc_url,
+    get_holosol_api_key,
     normalize_base_url,
     resolve_holosol_chain,
+    resolve_solana_rpc_url,
     validate_session_token,
 )
 from .claim_tool import HolosolClaimTool
@@ -31,6 +37,7 @@ from .x402 import (
     HttpResponse,
     HttpTransport,
     PaymentSigner,
+    claim_trial_key,
     decode_base64_json,
     default_http_transport,
     encode_base64_json,
@@ -111,16 +118,23 @@ def create_holosol_toolkit(
     )
 
 
+__version__ = "0.2.0"
+
 __all__ = [
+    "__version__",
+    "DEFAULT_AI_API_BASE",
     "DEFAULT_FTL_BASE_URL",
     "DEFAULT_HOLOSOL_BASE_URL",
     "DEFAULT_HOLOSOL_MCP_URL",
+    "DEFAULT_SOLANA_RPC_URL",
     "DEFAULT_USER_AGENT",
+    "FALLBACK_SOLANA_RPC_URL",
     "FTL_ACTIONS",
     "FtlFeedTool",
     "HOLOSOL_CHAINS",
     "HOLOSOL_CHAIN_SLUGS",
     "HOLOSOL_TREASURY",
+    "HOLOSOL_TRIAL_KEY_URL",
     "HolosolChainSpec",
     "HolosolClaimTool",
     "HolosolLangGraphToolkit",
@@ -135,6 +149,7 @@ __all__ = [
     "PaymentSigner",
     "build_all_session_urls",
     "build_holosol_rpc_url",
+    "claim_trial_key",
     "create_holosol_tool_node",
     "create_holosol_toolkit",
     "decode_base64_json",
@@ -142,9 +157,11 @@ __all__ = [
     "encode_base64_json",
     "encode_payment_signature_header",
     "execute_holosol_rpc",
+    "get_holosol_api_key",
     "normalize_base_url",
     "parse_payment_required",
     "resolve_holosol_chain",
+    "resolve_solana_rpc_url",
     "select_preferred_accept",
     "validate_session_token",
 ]

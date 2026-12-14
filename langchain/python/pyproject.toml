@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "holosol-langchain"
-version = "0.1.0"
+version = "0.2.0"
 description = "LangChain and LangGraph tools for Holosol 14-chain x402 v2 SuperRPC, Zero-SDK /x402/claim sessions, Holosol MCP, and FTL 37-DEX Solana LP firehose."
 requires-python = ">=3.10"
 license = { text = "MIT" }

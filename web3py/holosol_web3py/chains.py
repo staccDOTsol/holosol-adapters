@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from typing import Dict, Mapping, Optional, Tuple, Union
 from urllib.parse import urlparse
 
 HOLOSOL_BASE_URL = "https://holosol.xyz"
-HOLOSOL_SOLANA_RPC_URL = "https://holosol.xyz/rpc"
+HOLOSOL_SOLANA_RPC_URL = "https://rpc.holosol.xyz"
+HOLOSOL_FALLBACK_SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
+HOLOSOL_TRIAL_KEY_URL = "https://holosol.xyz/api/trial-key"
+HOLOSOL_AI_API_BASE = "https://aichat.fyi/v1"
 SOLANA_MAINNET_CAIP2 = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
 
 
@@ -24,7 +28,10 @@ class ChainSpec:
     max_logs_range: Optional[int] = None
 
     def rpc_url(self, base_url: str = HOLOSOL_BASE_URL) -> str:
-        return f"{base_url.rstrip('/')}{self.rpc_path}"
+        root = base_url.rstrip("/")
+        if self.family == "solana" and root == HOLOSOL_BASE_URL:
+            return HOLOSOL_SOLANA_RPC_URL
+        return f"{root}{self.rpc_path}"
 
     def session_url(self, session_token: str, base_url: str = HOLOSOL_BASE_URL) -> str:
         token = _validate_session_token(session_token)
@@ -290,11 +297,42 @@ def get_holosol_evm_url(
     return spec.rpc_url(base_url=base_url)
 
 
+def get_holosol_api_key(explicit: Optional[str] = None) -> Optional[str]:
+    """Read explicit or HOLOSOL_API_KEY env token (strips optional Bearer prefix)."""
+    raw = explicit if explicit is not None else os.environ.get("HOLOSOL_API_KEY")
+    if not raw:
+        return None
+    cleaned = str(raw).strip()
+    if cleaned.lower().startswith("bearer "):
+        cleaned = cleaned[7:].strip()
+    return cleaned or None
+
+
+def resolve_solana_rpc_url(
+    explicit: Optional[str] = None,
+    *,
+    api_key: Optional[str] = None,
+    base_url: str = HOLOSOL_BASE_URL,
+) -> str:
+    """Resolve Solana RPC without network calls: explicit > SOLANA_RPC_URL > HOLOSOL_API_KEY (/s/<key>) > https://rpc.holosol.xyz."""
+    if explicit and str(explicit).strip():
+        return str(explicit).strip()
+    env_rpc = (os.environ.get("SOLANA_RPC_URL") or "").strip()
+    if env_rpc:
+        return env_rpc
+    key = get_holosol_api_key(api_key)
+    if key:
+        return get_holosol_rpc_url("solana", base_url=base_url, session_token=key)
+    return get_holosol_rpc_url("solana", base_url=base_url)
+
+
 def parse_holosol_endpoint(endpoint_uri: str) -> Tuple[Optional[ChainSpec], Optional[str]]:
     """Inspect a Holosol URL and extract (ChainSpec, session_token) if recognizable."""
     parsed = urlparse(endpoint_uri)
     parts = [p for p in parsed.path.split("/") if p]
     if not parts:
+        if (parsed.netloc or "").lower() == "rpc.holosol.xyz":
+            return SOLANA_CHAIN, None
         return None, None
     if parts[0] == "rpc":
         return SOLANA_CHAIN, None

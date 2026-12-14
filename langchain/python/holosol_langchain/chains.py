@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple, Union
 
 DEFAULT_HOLOSOL_BASE_URL = "https://holosol.xyz"
+DEFAULT_SOLANA_RPC_URL = "https://rpc.holosol.xyz"
+FALLBACK_SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
+HOLOSOL_TRIAL_KEY_URL = "https://holosol.xyz/api/trial-key"
+DEFAULT_AI_API_BASE = "https://aichat.fyi/v1"
 DEFAULT_HOLOSOL_MCP_URL = "https://holosol.xyz/mcp"
 DEFAULT_FTL_BASE_URL = "https://ftl.holosol.xyz"
 
@@ -246,6 +251,17 @@ def resolve_holosol_chain(chain_input: Union[str, int] = "solana") -> HolosolCha
     return found
 
 
+def get_holosol_api_key(explicit: Optional[str] = None) -> Optional[str]:
+    """Read explicit or HOLOSOL_API_KEY env token (strips optional Bearer prefix)."""
+    raw = explicit if explicit is not None else os.environ.get("HOLOSOL_API_KEY")
+    if not raw:
+        return None
+    cleaned = str(raw).strip()
+    if cleaned.lower().startswith("bearer "):
+        cleaned = cleaned[7:].strip()
+    return cleaned or None
+
+
 def build_holosol_rpc_url(
     chain_input: Union[str, int] = "solana",
     base_url: str = DEFAULT_HOLOSOL_BASE_URL,
@@ -258,7 +274,27 @@ def build_holosol_rpc_url(
         if chain.family == "solana":
             return f"{base}/s/{token}"
         return f"{base}/s/{token}/evm/{chain.slug}"
+    if chain.family == "solana" and base == DEFAULT_HOLOSOL_BASE_URL:
+        return DEFAULT_SOLANA_RPC_URL
     return f"{base}{chain.rpc_path}"
+
+
+def resolve_solana_rpc_url(
+    explicit: Optional[str] = None,
+    *,
+    api_key: Optional[str] = None,
+    base_url: str = DEFAULT_HOLOSOL_BASE_URL,
+) -> str:
+    """Resolve Solana RPC without network calls: explicit > SOLANA_RPC_URL > HOLOSOL_API_KEY (/s/<key>) > https://rpc.holosol.xyz."""
+    if explicit and str(explicit).strip():
+        return str(explicit).strip()
+    env_rpc = (os.environ.get("SOLANA_RPC_URL") or "").strip()
+    if env_rpc:
+        return env_rpc
+    key = get_holosol_api_key(api_key)
+    if key:
+        return build_holosol_rpc_url("solana", base_url=base_url, session_token=key)
+    return build_holosol_rpc_url("solana", base_url=base_url)
 
 
 def build_all_session_urls(

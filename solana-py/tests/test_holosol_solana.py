@@ -152,7 +152,7 @@ class TestChainsAndSecrets(unittest.TestCase):
         self.assertEqual(resolve_chain("eth").slug, "ethereum")
         self.assertEqual(resolve_chain("eip155:99901").slug, "elysium")
 
-        self.assertEqual(get_rpc_url("solana"), "https://holosol.xyz/rpc")
+        self.assertEqual(get_rpc_url("solana"), "https://rpc.holosol.xyz")
         self.assertEqual(get_rpc_url("robinhood"), "https://holosol.xyz/evm/robinhood")
         self.assertEqual(get_session_url("hk_demo_tok123", "solana"), "https://holosol.xyz/s/hk_demo_tok123")
         self.assertEqual(
@@ -354,7 +354,7 @@ class TestSyncClientX402AndUncapped(unittest.TestCase):
             r3 = client.get_slot()
             self.assertEqual(r3.value, 481000003)
             self.assertEqual(paid_count, 2)
-            self.assertEqual(calls[-1]["url"], "https://holosol.xyz/rpc")
+            self.assertEqual(calls[-1]["url"], "https://rpc.holosol.xyz")
 
             # Subsequent call uses refreshed session hk_live_session_2
             r4 = client.get_slot()
@@ -540,7 +540,7 @@ class TestSyncClientX402AndUncapped(unittest.TestCase):
             self.assertEqual(client.get_slot().value, 999)
             self.assertEqual(client.last_telemetry.trial_remaining, 4)
             self.assertEqual(client.get_slot().value, 999)
-            self.assertEqual(calls, ["https://holosol.xyz/rpc", "https://holosol.xyz/rpc", "https://holosol.xyz/s/hk_stdlib_tok_777"])
+            self.assertEqual(calls, ["https://rpc.holosol.xyz", "https://rpc.holosol.xyz", "https://holosol.xyz/s/hk_stdlib_tok_777"])
 
         # Test attach_to_solana_client on a mock solana-py Client shape
         fake_solana_client = SimpleNamespace(_provider=SimpleNamespace(session=httpx.Client()))
@@ -727,6 +727,75 @@ class TestAsyncClient(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(HolosolRpcError) as ctx:
             await async_claim_session("solana", "5replayTx", transport=err_mock)
         self.assertEqual(ctx.exception.status_code, 409)
+
+
+class TestV020DefaultsAndTrialFallback(unittest.TestCase):
+    def test_defaults_env_overrides_lazy_402_trial_and_mainnet_fallback(self) -> None:
+        import importlib
+        import os
+        import urllib.request
+        from unittest import mock
+
+        from holosol_solana import (
+            HOLOSOL_AI_API_BASE,
+            HOLOSOL_FALLBACK_SOLANA_RPC_URL,
+            HOLOSOL_RPC_URL,
+            HOLOSOL_TRIAL_KEY_URL,
+            __version__,
+            chains as chains_mod,
+            resolve_solana_rpc_url,
+        )
+
+        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(HOLOSOL_RPC_URL, "https://rpc.holosol.xyz")
+        self.assertEqual(HOLOSOL_FALLBACK_SOLANA_RPC_URL, "https://api.mainnet-beta.solana.com")
+        self.assertEqual(HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/api/trial-key")
+        self.assertEqual(HOLOSOL_AI_API_BASE, "https://aichat.fyi/v1")
+
+        # 0 network calls on import or URL resolution
+        with mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("network call on import")):
+            importlib.reload(chains_mod)
+            with mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop("SOLANA_RPC_URL", None)
+                os.environ.pop("HOLOSOL_API_KEY", None)
+                self.assertEqual(resolve_solana_rpc_url(), "https://rpc.holosol.xyz")
+
+        with mock.patch.dict(os.environ, {"HOLOSOL_API_KEY": "hs_env_sol_7"}, clear=False):
+            os.environ.pop("SOLANA_RPC_URL", None)
+            self.assertEqual(resolve_solana_rpc_url(), "https://holosol.xyz/s/hs_env_sol_7")
+
+        with mock.patch.dict(os.environ, {"SOLANA_RPC_URL": "https://custom.sol.example"}, clear=False):
+            self.assertEqual(resolve_solana_rpc_url(), "https://custom.sol.example")
+
+        # Lazy 402 -> trial key -> retry -> 200
+        seen: List[str] = []
+
+        def trial_handler(request: httpx.Request) -> httpx.Response:
+            seen.append(str(request.url))
+            if str(request.url) == HOLOSOL_TRIAL_KEY_URL:
+                return httpx.Response(200, json={"ok": True, "trialKey": "hs_trial_sol_9", "sessionUrl": "https://holosol.xyz/s/hs_trial_sol_9"})
+            if str(request.url) == "https://holosol.xyz/s/hs_trial_sol_9":
+                return httpx.Response(200, json={"jsonrpc": "2.0", "id": 1, "result": 481270555})
+            return httpx.Response(402, headers={HEADER_PAYMENT_REQUIRED: encode_base64_json(_sample_402_payload())}, json=_sample_402_payload())
+
+        with HolosolSolanaClient(transport=httpx.MockTransport(trial_handler), parse_solders=False) as client:
+            self.assertEqual(client.get_slot().value, 481270555)
+            self.assertEqual(seen, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, "https://holosol.xyz/s/hs_trial_sol_9"])
+
+        # Trial unavailable -> graceful fallback to api.mainnet-beta.solana.com
+        seen_fb: List[str] = []
+
+        def fb_handler(request: httpx.Request) -> httpx.Response:
+            seen_fb.append(str(request.url))
+            if str(request.url) == HOLOSOL_TRIAL_KEY_URL:
+                return httpx.Response(503, json={"error": "unavailable"})
+            if str(request.url) == HOLOSOL_FALLBACK_SOLANA_RPC_URL:
+                return httpx.Response(200, json={"jsonrpc": "2.0", "id": 1, "result": 481270666})
+            return httpx.Response(402, headers={HEADER_PAYMENT_REQUIRED: encode_base64_json(_sample_402_payload())}, json=_sample_402_payload())
+
+        with HolosolSolanaClient(transport=httpx.MockTransport(fb_handler), parse_solders=False) as client:
+            self.assertEqual(client.get_slot().value, 481270666)
+            self.assertEqual(seen_fb, ["https://rpc.holosol.xyz", HOLOSOL_TRIAL_KEY_URL, HOLOSOL_FALLBACK_SOLANA_RPC_URL])
 
 
 if __name__ == "__main__":

@@ -1,3 +1,9 @@
+<a href="https://fullstacc.fun"><img src="https://fullstacc.fun/hero.svg" alt="FullStacc Radio — Night Shift 24/7. Listen live." width="100%"></a>
+
+▶ **[Listen live — FullStacc Radio 24/7](https://fullstacc.fun)** · [Embed the player](https://fullstacc.fun/embed) · [Stream URL](https://fullstacc.fun/stream)
+
+---
+
 # Holosol SuperRPC Adapters & Ecosystem Integrations
 
 Drop-in adapters, CLI kits, agent plugins, IDE MCP configs, and API collections for **[Holosol SuperRPC](https://holosol.xyz)**: zero-signup 14-chain Solana + EVM JSON-RPC with 100x+ auto-chunked limits (`10k gMA`, `10k gSFA`, `5M getBlocks`, `500k eth_getLogs`, `500` batch).
